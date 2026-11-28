@@ -203,7 +203,7 @@ if(!(n>=0&&n<=6))n=0;document.documentElement.classList.add('fs-'+n);}catch(e){d
    (it lands four above), with no step stretched thinner to get there. The paper's type is set in px throughout, so levels scale the whole page
    with CSS zoom on <html>; the choice persists in localStorage ('fg-font-size', scale version
    'fg-font-size-v2'). WIDENED (Dave, Fri Nov 27, 2026): the +.08 cadence felt too subtle tap to tap, so the steps now compound at about +15% a level — 1 / 1.15 / 1.32 / 1.52 / 1.75 / 2 / 2.3 — the same widened scale on both papers; the control and the persistence are unchanged. WIDENED AGAIN the same evening (Dave, Fri Nov 27, 2026): even the +15% steps felt too subtle to Dave, who asked the desk to think of older readers with really poor eyesight — the steps now compound at about +25% a level and the ladder tops out at 380%: 1 / 1.25 / 1.55 / 1.95 / 2.45 / 3.05 / 3.8. MECHANISM CHANGED (Dave, Sat Nov 28, 2026): the control now scales BODY COPY ONLY — each level sets the font-size of the content container named in the scale rules; headers, the masthead, the top bar and the tip jar keep their designed size and position at every level, so the sticky furniture and the jar crossings are never disturbed by a size change. (The whole-page CSS-zoom era, Nov 5–28, 2026, ended when the enlarged zooms broke exactly that furniture.) Standing element — preserve in every rebuild. */
-html.fs-0 :is(.grid,.footer){font-size:16px}html.fs-1 :is(.grid,.footer){font-size:20px}html.fs-2 :is(.grid,.footer){font-size:24.8px}html.fs-3 :is(.grid,.footer){font-size:31.2px}html.fs-4 :is(.grid,.footer){font-size:39.2px}html.fs-5 :is(.grid,.footer){font-size:48.8px}html.fs-6 :is(.grid,.footer){font-size:60.8px}
+html.fs-0 :is(.grid,.footer){font-size:16px}html.fs-1 :is(.grid,.footer){font-size:20.7px}html.fs-2 :is(.grid,.footer){font-size:25.3px}html.fs-3 :is(.grid,.footer){font-size:30px}html.fs-4 :is(.grid,.footer){font-size:34.7px}html.fs-5 :is(.grid,.footer){font-size:39.3px}html.fs-6 :is(.grid,.footer){font-size:44px}
 /* iOS TEXT AUTOSIZER — the real reason the control "didn't feel" like it worked (Dave's screenshot, Fri Nov 27, 2026, 7:51 PM: control at MAX, top bar and forecast panel enormous, the lead PARAGRAPH still at reading size). iOS Safari's automatic text-size adjustment analyzes long text blocks and re-pins them to its own idea of a readable size, quietly overriding the zoom above for exactly the text a reader reads most; short strings (buttons, labels, headlines) scale freely, which is why the chrome grew and the articles didn't. text-size-adjust:none hands sizing back to the page, so the control's zoom scales the article text like everything else. */
 html{-webkit-text-size-adjust:none;text-size-adjust:none}
  /* Feature-block pins (Dave's refinement, Sat Nov 28, 2026): composed panels, data tables, directory listings and boxed feature cards keep their designed size at every level — scaling them makes them wrap weird. Only flowing prose scales. (Named on sight by Dave: the weather block and the top summary — both already fixed, the Lead living outside the scaling container.) */
@@ -219,42 +219,42 @@ html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.grid,.footer) :is(p,li,td,div,
 .fs-dot.on{background:var(--gold);border-color:var(--gold)}
 @media (max-width:640px){.fsctl{gap:5px}.fs-dot{width:8px;height:8px}}
 
-/* MARKS — built as marked by Dave, Sat Nov 28, 2026 (GO 08:01 PT; #2/#3 provisional, shipped as marked): #1 the .weatherbug conditions line scales · #2 the Lead's body prose scales · #3 event-card title/venue/description scale. Card time label + SOURCE meta pinned at their natural sizes. */
+/* MARKS — built as marked by Dave, Sat Nov 28, 2026 (GO 08:01 PT; #2/#3 provisional, shipped as marked): #1 the .weatherbug conditions line scales · #2 the Lead's body prose scales · #3 event-card title/venue/description scale. Card time label + SOURCE meta pinned at their natural sizes. RANGE (Dave, Nov 28, 08:03 PT): the ladder now tops out at 44px body size (≈ the old step 4–5), steps redistributed evenly 16 → 44. */
 html.fs-0 .weatherbug{font-size:13.5px}
-html.fs-1 .weatherbug{font-size:16.9px}
-html.fs-2 .weatherbug{font-size:20.9px}
-html.fs-3 .weatherbug{font-size:26.3px}
-html.fs-4 .weatherbug{font-size:33.1px}
-html.fs-5 .weatherbug{font-size:41.2px}
-html.fs-6 .weatherbug{font-size:51.3px}
-html.fs-0 #the-lead>p:not(.meta){font-size:16px}
-html.fs-1 #the-lead>p:not(.meta){font-size:20.0px}
-html.fs-2 #the-lead>p:not(.meta){font-size:24.8px}
-html.fs-3 #the-lead>p:not(.meta){font-size:31.2px}
-html.fs-4 #the-lead>p:not(.meta){font-size:39.2px}
-html.fs-5 #the-lead>p:not(.meta){font-size:48.8px}
-html.fs-6 #the-lead>p:not(.meta){font-size:60.8px}
-html.fs-0 .ev-body h3{font-size:17px}
-html.fs-1 .ev-body h3{font-size:21.2px}
-html.fs-2 .ev-body h3{font-size:26.4px}
-html.fs-3 .ev-body h3{font-size:33.1px}
-html.fs-4 .ev-body h3{font-size:41.7px}
-html.fs-5 .ev-body h3{font-size:51.8px}
-html.fs-6 .ev-body h3{font-size:64.6px}
-html.fs-0 .ev-venue{font-size:15px}
-html.fs-1 .ev-venue{font-size:18.8px}
-html.fs-2 .ev-venue{font-size:23.2px}
-html.fs-3 .ev-venue{font-size:29.2px}
-html.fs-4 .ev-venue{font-size:36.8px}
-html.fs-5 .ev-venue{font-size:45.8px}
-html.fs-6 .ev-venue{font-size:57.0px}
-html.fs-0 .ev-body>p:not(.meta):not(.ev-venue){font-size:15px}
-html.fs-1 .ev-body>p:not(.meta):not(.ev-venue){font-size:18.8px}
-html.fs-2 .ev-body>p:not(.meta):not(.ev-venue){font-size:23.2px}
-html.fs-3 .ev-body>p:not(.meta):not(.ev-venue){font-size:29.2px}
-html.fs-4 .ev-body>p:not(.meta):not(.ev-venue){font-size:36.8px}
-html.fs-5 .ev-body>p:not(.meta):not(.ev-venue){font-size:45.8px}
-html.fs-6 .ev-body>p:not(.meta):not(.ev-venue){font-size:57.0px}
+html.fs-1 .weatherbug{font-size:17.5px}
+html.fs-2 .weatherbug{font-size:21.3px}
+html.fs-3 .weatherbug{font-size:25.3px}
+html.fs-4 .weatherbug{font-size:29.3px}
+html.fs-5 .weatherbug{font-size:33.2px}
+html.fs-6 .weatherbug{font-size:37.1px}
+html.fs-0 #the-lead>p:not(.meta){font-size:16.0px}
+html.fs-1 #the-lead>p:not(.meta){font-size:20.7px}
+html.fs-2 #the-lead>p:not(.meta){font-size:25.3px}
+html.fs-3 #the-lead>p:not(.meta){font-size:30.0px}
+html.fs-4 #the-lead>p:not(.meta){font-size:34.7px}
+html.fs-5 #the-lead>p:not(.meta){font-size:39.3px}
+html.fs-6 #the-lead>p:not(.meta){font-size:44.0px}
+html.fs-0 .ev-body h3{font-size:17.0px}
+html.fs-1 .ev-body h3{font-size:22.0px}
+html.fs-2 .ev-body h3{font-size:26.9px}
+html.fs-3 .ev-body h3{font-size:31.9px}
+html.fs-4 .ev-body h3{font-size:36.9px}
+html.fs-5 .ev-body h3{font-size:41.8px}
+html.fs-6 .ev-body h3{font-size:46.8px}
+html.fs-0 .ev-venue{font-size:15.0px}
+html.fs-1 .ev-venue{font-size:19.4px}
+html.fs-2 .ev-venue{font-size:23.7px}
+html.fs-3 .ev-venue{font-size:28.1px}
+html.fs-4 .ev-venue{font-size:32.5px}
+html.fs-5 .ev-venue{font-size:36.8px}
+html.fs-6 .ev-venue{font-size:41.2px}
+html.fs-0 .ev-body>p:not(.meta):not(.ev-venue){font-size:15.0px}
+html.fs-1 .ev-body>p:not(.meta):not(.ev-venue){font-size:19.4px}
+html.fs-2 .ev-body>p:not(.meta):not(.ev-venue){font-size:23.7px}
+html.fs-3 .ev-body>p:not(.meta):not(.ev-venue){font-size:28.1px}
+html.fs-4 .ev-body>p:not(.meta):not(.ev-venue){font-size:32.5px}
+html.fs-5 .ev-body>p:not(.meta):not(.ev-venue){font-size:36.8px}
+html.fs-6 .ev-body>p:not(.meta):not(.ev-venue){font-size:41.2px}
 .ev-time{font-size:14px}
 .ev-body p.meta{font-size:15px}
 </style>
