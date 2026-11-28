@@ -28,6 +28,13 @@ error-recovering parse, NOT a text grep) and verifies:
      N mod 4 → fx-smoke · fx-twinkle · fx-leaves · fx-snow.
      A build that carries the previous edition's class forward
      unchanged fails here — the rotation is the point.
+  6. Sierra Passes table integrity — when the .passes-table is present
+     it must hold 22 <tr>s (header + all 21 crossings) as real rows,
+     and no literal \g<N> regex replacement fragments may appear in
+     body text. (The Sat Nov 28, 2026 Morning build shipped a table
+     whose row markup had been eaten by a replacement template —
+     tag balance passed while the table was a header row and loose
+     status text. The row count sees what balance cannot.)
 
 Usage: python3 tools/dom_gate.py [file-or-url ...]
 Default: index.html in the repo root. Exit 0 = PASS, 1 = FAIL.
@@ -151,6 +158,14 @@ def check(html, label):
                 fails.append(f"masthead effect rotation: header fx classes are {fx}, expected exactly ['{expected}'] for edition {y}-{mo:02d}-{d:02d}-{m.group(4)} (N = 3×{days} + {ed}) — set the class from the rotation formula, never carry it forward")
             else:
                 fx_note = f" · masthead fx {expected} ✓"
+    # 6. Sierra Passes table integrity (see docstring).
+    tables = [n for n in nodes if n.tag == "table" and "passes-table" in (n.attrs.get("class") or "").split()]
+    if tables:
+        trs = [n for n in walk(tables[0]) if n.tag == "tr"]
+        if len(trs) != 22:
+            fails.append(f"passes table holds {len(trs)} <tr>s, expected 22 (header + 21 crossings) — row markup missing or mangled")
+    if re.search(r"\\g<\d+>", body):
+        fails.append("literal \\g<N> regex replacement fragment(s) in body text — a splice ran markup through a replacement template")
     if fails:
         print(f"DOM GATE FAIL — {label}")
         for f in fails:

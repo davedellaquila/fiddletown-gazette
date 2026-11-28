@@ -206,6 +206,8 @@ if(!(n>=0&&n<=6))n=0;document.documentElement.classList.add('fs-'+n);}catch(e){d
 html.fs-0 :is(.grid,.footer){font-size:16px}html.fs-1 :is(.grid,.footer){font-size:20px}html.fs-2 :is(.grid,.footer){font-size:24.8px}html.fs-3 :is(.grid,.footer){font-size:31.2px}html.fs-4 :is(.grid,.footer){font-size:39.2px}html.fs-5 :is(.grid,.footer){font-size:48.8px}html.fs-6 :is(.grid,.footer){font-size:60.8px}
 /* iOS TEXT AUTOSIZER — the real reason the control "didn't feel" like it worked (Dave's screenshot, Fri Nov 27, 2026, 7:51 PM: control at MAX, top bar and forecast panel enormous, the lead PARAGRAPH still at reading size). iOS Safari's automatic text-size adjustment analyzes long text blocks and re-pins them to its own idea of a readable size, quietly overriding the zoom above for exactly the text a reader reads most; short strings (buttons, labels, headlines) scale freely, which is why the chrome grew and the articles didn't. text-size-adjust:none hands sizing back to the page, so the control's zoom scales the article text like everything else. */
 html{-webkit-text-size-adjust:none;text-size-adjust:none}
+ /* Feature-block pins (Dave's refinement, Sat Nov 28, 2026): composed panels, data tables, directory listings and boxed feature cards keep their designed size at every level — scaling them makes them wrap weird. Only flowing prose scales. (Named on sight by Dave: the weather block and the top summary — both already fixed, the Lead living outside the scaling container.) */
+#sierra-passes .passes-table, #pass-cams{font-size:16px}
 html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-wrap:break-word}
 .fsctl{display:flex;align-items:center;gap:7px;flex:none}
 .fs-btn{background:none;border:none;color:var(--text);cursor:pointer;font-family:Georgia,serif;font-weight:700;line-height:1;padding:4px 2px;-webkit-tap-highlight-color:transparent}
@@ -756,29 +758,29 @@ html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.grid,.footer) :is(p,li,td,div,
   <p>The desk re-checked the crossings this morning — <b>SR-88 carries no chain control</b> and no restriction of any kind: Caltrans&#8217; 6:08 AM web report lists no restrictions on SR-88, and the CHP CAD board (updated 6:09 AM today) holds one incident, down in Stockton — none on SR-88 (see the Safety Wire). The whole table was refreshed from this morning&#8217;s Caltrans reads and Nevada 511: the winter closures hold on SR-4, SR-108, SR-120, and Monitor Pass; every other crossing reads open; and the Nevada-side passes are marked Check before you go where NDOT posts no current condition report. Elevations from <a href="https://davedellaquila.github.io/sierra-crest-passes/">Dave&#8217;s Sierra Crest Passes tracker</a>.</p>
   <p class="passes-sort" role="group" aria-label="Sort the passes">Sort: <button type="button" data-sort="alpha" aria-pressed="false">A&#8211;Z</button><button type="button" data-sort="geo" aria-pressed="false">North to South</button><button type="button" data-sort="alt" aria-pressed="false">Altitude</button><button type="button" data-sort="status" aria-pressed="true">Status</button></p>
   <table class="passes-table">
-    <tr><th>Pass</th><th>Road</th><th>Status</th></tr>
-    \g<1><b>Open</b> — no restrictions at the pass; one-way controlled traffic on SR-36&#8217;s coast stretch near US 101 (slide removal)\g<3>
-    \g<1><b>Open</b> — no restrictions reported on SR-44\g<3>
-    \g<1><b>Open</b> — no restrictions reported on SR-70\g<3>
-    \g<1><b>Open</b> — no restrictions reported on SR-49\g<3>
-    \g<1><b>Open</b> — no restrictions reported on SR-89 north of Truckee\g<3>
-    \g<1><b>Open</b> — no chain control on I-80; westbound trucks stop at the Nyack brake check\g<3>
-    \g<1><b>Closed</b> — gate shut at Donner Lake (CHP report, Wed Nov 18)\g<3>
-    \g<1><b>Check before you go</b> — NDOT lists no current condition report for SR-431 this morning (segments last updated Nov 3–21); no chain control or closure posted\g<3>
-    \g<1><b>Open</b> — no restrictions reported on SR-267\g<3>
-    \g<1><b>Check before you go</b> — no fresh NDOT read for the Nevada side this morning; Caltrans lists no restrictions on US-50\g<3>
-    \g<1><b>Check before you go</b> — NDOT lists no current condition report for SR-207 this morning (last updated Nov 20); no chain control or closure posted\g<3>
-    \g<1><b>Open</b> — no restrictions reported on US-50\g<3>
-    \g<1><b>Open</b> — no restrictions reported on SR-89\g<3>
-    \g<1><b>Open</b> — no chain control reported on SR-88 (CHP CAD + Caltrans, 6:08 AM today); no closure listed\g<3>
-    \g<1><b>Closed</b> — for the winter, US 395 to SR-4 (Caltrans)\g<3>
-    \g<1><b>Closed</b> — for the winter, Mt. Reba turnoff to SR-89 (Caltrans)\g<3>
-    \g<1><b>Closed</b> — for the winter, same SR-4 closure\g<3>
-    \g<1><b>Closed</b> — for the winter, east of Strawberry toward US 395 (Caltrans)\g<3>
-    \g<1><b>Closed</b> — for the winter, same SR-108 closure; chain control on the open lower stretch, 5 mi west of Long Barn to 6 mi east of Strawberry\g<3>
-    \g<1><b>Open</b> — no restrictions reported on US-395\g<3>
-    \g<1><b>Closed</b> — closed for the season (Yosemite / Caltrans)\g<3>
-  </table>
+<tr><th>Pass</th><th>Road</th><th>Status</th></tr>
+<tr><td><b>Morgan Summit</b> · 5,760 ft</td><td>SR-36</td><td><b>Open</b> — no restrictions at the pass; one-way controlled traffic on SR-36&#8217;s coast stretch near US 101 (slide removal)</td></tr>
+<tr><td><b>Fredonyer Pass</b> · 5,748 ft</td><td>SR-44</td><td><b>Open</b> — no restrictions reported on SR-44</td></tr>
+<tr><td><b>Beckwourth Pass</b> · 5,212 ft</td><td>SR-70</td><td><b>Open</b> — no restrictions reported on SR-70</td></tr>
+<tr><td><b>Yuba Pass</b> · 6,709 ft</td><td>SR-49</td><td><b>Open</b> — no restrictions reported on SR-49</td></tr>
+<tr><td><b>Little Truckee Summit</b> · 6,400 ft</td><td>SR-89</td><td><b>Open</b> — no restrictions reported on SR-89 north of Truckee</td></tr>
+<tr><td><b>Donner Summit</b> · 7,239 ft</td><td>I-80</td><td><b>Open</b> — no chain control on I-80; westbound trucks stop at the Nyack brake check</td></tr>
+<tr><td><b>Donner Pass</b> · 7,088 ft</td><td>Old US-40</td><td><b>Closed</b> — gate shut at Donner Lake (CHP report, Wed Nov 18)</td></tr>
+<tr><td><b>Mount Rose Summit</b> · 8,946 ft</td><td>SR-431 (Nev.)</td><td><b>Check before you go</b> — NDOT lists no current condition report for SR-431 this morning (segments last updated Nov 3–21); no chain control or closure posted</td></tr>
+<tr><td><b>Brockway Summit</b> · 7,199 ft</td><td>SR-267</td><td><b>Open</b> — no restrictions reported on SR-267</td></tr>
+<tr><td><b>Spooner Summit</b> · 7,158 ft</td><td>US-50 (Nev.)</td><td><b>Check before you go</b> — no fresh NDOT read for the Nevada side this morning; Caltrans lists no restrictions on US-50</td></tr>
+<tr><td><b>Daggett Pass</b> · 7,339 ft</td><td>SR-207 (Nev.)</td><td><b>Check before you go</b> — NDOT lists no current condition report for SR-207 this morning (last updated Nov 20); no chain control or closure posted</td></tr>
+<tr><td><b>Echo Summit</b> · 7,377 ft</td><td>US-50</td><td><b>Open</b> — no restrictions reported on US-50</td></tr>
+<tr><td><b>Luther Pass</b> · 7,735 ft</td><td>SR-89</td><td><b>Open</b> — no restrictions reported on SR-89</td></tr>
+<tr><td><b>Carson Pass</b> · 8,573 ft</td><td>SR-88</td><td><b>Open</b> — no chain control reported on SR-88 (CHP CAD + Caltrans, 6:08 AM today); no closure listed</td></tr>
+<tr><td><b>Monitor Pass</b> · 8,321 ft</td><td>SR-89</td><td><b>Closed</b> — for the winter, US 395 to SR-4 (Caltrans)</td></tr>
+<tr><td><b>Ebbetts Pass</b> · 8,732 ft</td><td>SR-4</td><td><b>Closed</b> — for the winter, Mt. Reba turnoff to SR-89 (Caltrans)</td></tr>
+<tr><td><b>Pacific Grade Summit</b> · 8,051 ft</td><td>SR-4</td><td><b>Closed</b> — for the winter, same SR-4 closure</td></tr>
+<tr><td><b>Devil&#8217;s Gate Pass</b> · 7,519 ft</td><td>SR-108</td><td><b>Closed</b> — for the winter, east of Strawberry toward US 395 (Caltrans)</td></tr>
+<tr><td><b>Sonora Pass</b> · 9,624 ft</td><td>SR-108</td><td><b>Closed</b> — for the winter, same SR-108 closure; chain control on the open lower stretch, 5 mi west of Long Barn to 6 mi east of Strawberry</td></tr>
+<tr><td><b>Conway Summit</b> · 8,143 ft</td><td>US-395</td><td><b>Open</b> — no restrictions reported on US-395</td></tr>
+<tr><td><b>Tioga Pass</b> · 9,943 ft</td><td>SR-120</td><td><b>Closed</b> — closed for the season (Yosemite / Caltrans)</td></tr>
+</table>
 <script id="passes-sort-script">
 (function () {
   var card = document.getElementById("sierra-passes");
