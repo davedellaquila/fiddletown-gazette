@@ -218,6 +218,45 @@ html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.grid,.footer) :is(p,li,td,div,
 .fs-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted,#6b6259);background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fs-dot.on{background:var(--gold);border-color:var(--gold)}
 @media (max-width:640px){.fsctl{gap:5px}.fs-dot{width:8px;height:8px}}
+
+/* MARKS — built as marked by Dave, Sat Nov 28, 2026 (GO 08:01 PT; #2/#3 provisional, shipped as marked): #1 the .weatherbug conditions line scales · #2 the Lead's body prose scales · #3 event-card title/venue/description scale. Card time label + SOURCE meta pinned at their natural sizes. */
+html.fs-0 .weatherbug{font-size:13.5px}
+html.fs-1 .weatherbug{font-size:16.9px}
+html.fs-2 .weatherbug{font-size:20.9px}
+html.fs-3 .weatherbug{font-size:26.3px}
+html.fs-4 .weatherbug{font-size:33.1px}
+html.fs-5 .weatherbug{font-size:41.2px}
+html.fs-6 .weatherbug{font-size:51.3px}
+html.fs-0 #the-lead>p:not(.meta){font-size:16px}
+html.fs-1 #the-lead>p:not(.meta){font-size:20.0px}
+html.fs-2 #the-lead>p:not(.meta){font-size:24.8px}
+html.fs-3 #the-lead>p:not(.meta){font-size:31.2px}
+html.fs-4 #the-lead>p:not(.meta){font-size:39.2px}
+html.fs-5 #the-lead>p:not(.meta){font-size:48.8px}
+html.fs-6 #the-lead>p:not(.meta){font-size:60.8px}
+html.fs-0 .ev-body h3{font-size:17px}
+html.fs-1 .ev-body h3{font-size:21.2px}
+html.fs-2 .ev-body h3{font-size:26.4px}
+html.fs-3 .ev-body h3{font-size:33.1px}
+html.fs-4 .ev-body h3{font-size:41.7px}
+html.fs-5 .ev-body h3{font-size:51.8px}
+html.fs-6 .ev-body h3{font-size:64.6px}
+html.fs-0 .ev-venue{font-size:15px}
+html.fs-1 .ev-venue{font-size:18.8px}
+html.fs-2 .ev-venue{font-size:23.2px}
+html.fs-3 .ev-venue{font-size:29.2px}
+html.fs-4 .ev-venue{font-size:36.8px}
+html.fs-5 .ev-venue{font-size:45.8px}
+html.fs-6 .ev-venue{font-size:57.0px}
+html.fs-0 .ev-body>p:not(.meta):not(.ev-venue){font-size:15px}
+html.fs-1 .ev-body>p:not(.meta):not(.ev-venue){font-size:18.8px}
+html.fs-2 .ev-body>p:not(.meta):not(.ev-venue){font-size:23.2px}
+html.fs-3 .ev-body>p:not(.meta):not(.ev-venue){font-size:29.2px}
+html.fs-4 .ev-body>p:not(.meta):not(.ev-venue){font-size:36.8px}
+html.fs-5 .ev-body>p:not(.meta):not(.ev-venue){font-size:45.8px}
+html.fs-6 .ev-body>p:not(.meta):not(.ev-venue){font-size:57.0px}
+.ev-time{font-size:14px}
+.ev-body p.meta{font-size:15px}
 </style>
 <style id="fg-wrap-style">
 /* Text wraps around partial-width article photos on wide layouts (Dave, Nov 8, 2026 — house pattern).
