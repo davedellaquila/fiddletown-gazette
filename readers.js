@@ -93,4 +93,8 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { fill(); setupTip(); setupNewToday(); });
   else { fill(); setupTip(); setupNewToday(); }
   setInterval(fill, 300000);
+  /* Refresh on return (Nov 29, 2026): a bfcache restore shows the numbers
+     as they were when the reader left; re-read so the returning page is
+     current as well as clean. */
+  window.addEventListener("pageshow", fill);
 })();
