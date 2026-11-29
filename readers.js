@@ -45,20 +45,34 @@
     tip.id = "fg-rc-tip"; tip.hidden = true; tip.textContent = TIP_TEXT;
     document.body.appendChild(tip);
     var hideTimer = null;
-    function hide() { tip.hidden = true; if (hideTimer) clearTimeout(hideTimer); }
-    function toggle(anchor) {
-      if (!tip.hidden) { hide(); return; }
+    function hide() { tip.hidden = true; if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } }
+    function show(anchor) {
       var r = anchor.getBoundingClientRect();
       tip.hidden = false;
       var x = Math.max(8, Math.min(r.left, window.innerWidth - 306));
       tip.style.left = x + "px";
       tip.style.top = (r.bottom + 8) + "px";
+      if (hideTimer) clearTimeout(hideTimer);
       hideTimer = setTimeout(hide, 7000);
     }
+    /* Show on mouse hover only (Dave's fix, Sun Nov 29, 2026). The counters
+       are links to the Stats page (since Nov 24): a tap/click NAVIGATES, so
+       it must never leave the tip standing — the Nov 20 click-toggle did
+       exactly that, and a bfcache restore brought the open tip back with
+       the page (Dave's iPad screenshot, Nov 29). The explanation's home is
+       the Stats page's Readership card; the tip is a hover courtesy.
+       Dismissal net: click, pagehide, pageshow (bfcache return), scroll,
+       and any tap elsewhere all hide it. */
     Array.prototype.forEach.call(spots, function (el) {
-      el.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(el); });
+      el.addEventListener("pointerenter", function (ev) { if (ev.pointerType === "mouse") show(el); });
+      el.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") hide(); });
+      el.addEventListener("click", function () { hide(); });
     });
     document.addEventListener("click", function () { if (!tip.hidden) hide(); });
+    document.addEventListener("scroll", hide, { capture: true, passive: true });
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", hide);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) hide(); });
   }
 
   /* First-visit red (Dave, Sat Nov 21, 2026): when this visitor's arrival

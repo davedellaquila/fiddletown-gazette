@@ -186,4 +186,55 @@ body img{cursor:zoom-in}
     .catch(function () {});
 })();
 </script>
+
+<script id="stats-live-readers">
+/* Live readership (Dave's fix, Sun Nov 29, 2026): the Readership card's
+   today / all-time figures and today's bar in the Visitors-per-day chart
+   refresh from the SAME live counter the masthead reads (the Worker's
+   /counts for the front-page path), so this page never shows a stale
+   baked snapshot to a reader who just tapped the count. The baked
+   figures are the no-script / fetch-failure fallback and stay
+   edition-stamped. Preserve this block verbatim in stats rebuilds. */
+(function () {
+  "use strict";
+  var PATH = "/fiddletown-gazette/";
+  fetch("https://visitor-counter.dave-5d7.workers.dev/counts?site=fiddletown-gazette&paths=" + encodeURIComponent(PATH))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (res) {
+      if (!res || !res.counts || !res.counts[PATH]) return;
+      var c = res.counts[PATH];
+      var t = document.getElementById("st-today"), tot = document.getElementById("st-total");
+      if (t) t.textContent = c.today;
+      if (tot) tot.textContent = c.total;
+      if (t) {
+        var stat = t.closest ? t.closest(".stat") : null;
+        var note = stat ? stat.querySelector(".what span") : null;
+        if (note) {
+          var day = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "short", day: "numeric" });
+          note.textContent = day + " · live count, refreshed when this page loaded";
+        }
+      }
+      var blocks = document.querySelectorAll(".chart-block");
+      for (var i = 0; i < blocks.length; i++) {
+        var title = blocks[i].querySelector(".chart-title");
+        if (!title || title.textContent.indexOf("Visitors per day") < 0) continue;
+        var rows = blocks[i].querySelectorAll(".bar-row");
+        if (!rows.length) break;
+        var lastNum = rows[rows.length - 1].querySelector(".bar-num");
+        if (lastNum) lastNum.textContent = c.today;
+        var mx = 0;
+        Array.prototype.forEach.call(blocks[i].querySelectorAll(".bar-num"), function (n) {
+          var v = parseInt(n.textContent, 10); if (!isNaN(v) && v > mx) mx = v;
+        });
+        if (mx > 0) Array.prototype.forEach.call(rows, function (row) {
+          var n = row.querySelector(".bar-num"), f = row.querySelector(".bar-fill");
+          var v = parseInt(n ? n.textContent : "", 10);
+          if (f && !isNaN(v)) f.style.width = Math.round(v / mx * 100) + "%";
+        });
+        break;
+      }
+    })
+    .catch(function () { /* baked edition figures stand */ });
+})();
+</script>
 </body></html>
