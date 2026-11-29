@@ -150,7 +150,12 @@ def check(html, label):
             ed = {"morning": 0, "midday": 1, "evening": 2}[m.group(4)]
             days = (datetime.date(y, mo, d) - datetime.date(2026, 11, 27)).days
             pool = ["fx-smoke", "fx-twinkle", "fx-leaves", "fx-snow"]
-            expected = pool[(3 * days + ed) % 4]
+            n = 3 * days + ed
+            if datetime.date(2026, 11, 28) <= datetime.date(y, mo, d) <= datetime.date(2026, 12, 26):
+                # Christmas season (Dave, Nov 28, 2026): a fifth effect, fx-yule, joins the pool.
+                expected = (pool + ["fx-yule"])[n % 5]
+            else:
+                expected = pool[n % 4]
             hm = re.search(r'<header class="([^"]*)"', html)
             classes = hm.group(1).split() if hm else []
             fx = [c for c in classes if c.startswith("fx-")]

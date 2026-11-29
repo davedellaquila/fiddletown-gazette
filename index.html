@@ -308,7 +308,7 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
 
 <div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="background:none;border:none;font:inherit;color:inherit;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">🗞️ The Fiddletown Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="archive.html">Editions Archive</a><a href="#colophon">About</a></nav><span class="tb-tools"><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="3" aria-label="Text size level 4 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="4" aria-label="Text size level 5 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="5" aria-label="Text size level 6 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="6" aria-label="Text size level 7 of 7" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><a class="tb-readers" href="https://fiddletowngazette.com/stats.html" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today>14</span> / <span data-rc-total>277</span></a><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></span></div>
 
-<header class="masthead fx-smoke">
+<header class="masthead fx-yule">
 <!-- ============================================================
      MASTHEAD TREATMENT — the rotating effects (Dave's direction,
      Wed Nov 25, 2026, superseding the single fixed treatment).
@@ -349,6 +349,7 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
 .masthead.fx-twinkle .fx-layer[data-fx="twinkle"],
 .masthead.fx-leaves .fx-layer[data-fx="leaves"],
 .masthead.fx-snow .fx-layer[data-fx="snow"]{display:block}
+.masthead.fx-yule .fx-layer[data-fx="yule"]{display:block}
 /* smoke */
 .masthead .fx-puff{fill:#d9d3c5;opacity:0;transform-box:fill-box;transform-origin:center;animation-name:fxRise;animation-duration:7.5s;animation-timing-function:linear;animation-iteration-count:infinite}
 .masthead .fx-puff.p2{animation-delay:-1.9s}
@@ -426,6 +427,31 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
   <path d="M48 89v14 M41 96h14" stroke="#1c1917" stroke-width="1.2"/>
   <!-- the door -->
   <path d="M66 116 v-16 a12 12 0 0 1 24 0 v16 z" fill="#3a2418"/>
+  <!-- EFFECT · Christmas (fx-yule, seasonal — see header note) -->
+  <g class="fx-layer" data-fx="yule">
+    <path d="M25 78.5 L78 55.5 L131 78.5" stroke="#f7faf9" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".9"/>
+    <rect x="98.5" y="42.4" width="16" height="3.6" rx="1.8" fill="#f7faf9"/>
+    <path d="M24 78 L78 52 L132 78" stroke="#1c1917" stroke-width="1" fill="none" opacity=".4"/>
+    <path d="M31 85 Q78 98 125 85" stroke="#2e5d3a" stroke-width="2.2" fill="none" opacity=".85"/>
+    <g class="fx-bulb b1"><circle cx="44" cy="69.5" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="44" cy="69.5" r="2.7" fill="#d94f3d"/></g>
+    <g class="fx-bulb b2"><circle cx="67" cy="59.5" r="5.6" fill="#ffca6a" opacity=".28"/><circle cx="67" cy="59.5" r="2.7" fill="#ffca6a"/></g>
+    <g class="fx-bulb b3"><circle cx="89" cy="59.5" r="5.6" fill="#4f9e63" opacity=".28"/><circle cx="89" cy="59.5" r="2.7" fill="#4f9e63"/></g>
+    <g class="fx-bulb b1"><circle cx="112" cy="69.5" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="112" cy="69.5" r="2.7" fill="#d94f3d"/></g>
+    <g class="fx-bulb b2"><circle cx="44" cy="90" r="5.6" fill="#4f9e63" opacity=".28"/><circle cx="44" cy="90" r="2.7" fill="#4f9e63"/></g>
+    <g class="fx-bulb b3"><circle cx="60" cy="93" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="60" cy="93" r="2.7" fill="#d94f3d"/></g>
+    <g class="fx-bulb b1"><circle cx="78" cy="94" r="5.6" fill="#ffca6a" opacity=".28"/><circle cx="78" cy="94" r="2.7" fill="#ffca6a"/></g>
+    <g class="fx-bulb b2"><circle cx="96" cy="93" r="5.6" fill="#4f9e63" opacity=".28"/><circle cx="96" cy="93" r="2.7" fill="#4f9e63"/></g>
+    <g class="fx-bulb b3"><circle cx="112" cy="90" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="112" cy="90" r="2.7" fill="#d94f3d"/></g>
+    <circle cx="78" cy="105" r="8" fill="none" stroke="#2e5d3a" stroke-width="3.4"/>
+    <circle cx="78" cy="97" r="1.35" fill="#b3342a"/>
+    <circle cx="84.9" cy="101" r="1.35" fill="#b3342a"/>
+    <circle cx="84.9" cy="109" r="1.35" fill="#b3342a"/>
+    <circle cx="71.1" cy="109" r="1.35" fill="#b3342a"/>
+    <circle cx="71.1" cy="101" r="1.35" fill="#b3342a"/>
+    <path d="M78 113.4 L73.8 110.8 L74.6 115.4 Z" fill="#b3342a"/>
+    <path d="M78 113.4 L82.2 110.8 L81.4 115.4 Z" fill="#b3342a"/>
+    <circle cx="78" cy="112.8" r="1.4" fill="#b3342a"/>
+  </g>
   <!-- the beagle, atop the doghouse -->
   <path d="M39 59 q-9 -1 -11 -11" stroke="#1c1917" stroke-width="3" fill="none" stroke-linecap="round"/>
   <path d="M44 64 C40 46 48 34 60 33 C72 32 78 42 76 54 L75 64 Z" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>

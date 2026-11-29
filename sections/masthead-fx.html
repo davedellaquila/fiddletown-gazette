@@ -15,6 +15,20 @@
      smoke / twinkle / leaves; Sat Nov 28 = snow / smoke / twinkle;
      Sun Nov 29 = leaves / snow / smoke; Mon Nov 30 = twinkle /
      leaves / snow; then the 4-day pattern repeats.)
+     CHRISTMAS SEASON (Dave's direction, Sat Nov 28, 2026 —
+     Fiddletown paper only): for edition dates Nov 28 through
+     Dec 26, 2026, the pool gains a fifth effect, fx-yule — the
+     doghouse dressed for Christmas: a wreath on the door, a
+     garland swag with red/gold/green bulbs twinkling on the
+     usual rhythm, and a dusting of snow on the roof and chimney
+     cap. In the window the formula is N mod 5 with the pool
+     ordered smoke · twinkle · leaves · snow · yule (so yule
+     falls whenever N mod 5 = 4 — first on the Sat Nov 28 Midday
+     edition, N = 4). Outside the window the pool is the original
+     four and the formula is N mod 4 again; the yule layer stays
+     in the fragment, dormant. The DOM gate's rotation check
+     carries the same window. Lenwood's fragment and rotation
+     are unchanged.
      Install: splice this whole fragment as the first child of
      <header class="masthead"> AND set the edition's fx-* class on
      that header. Editions preserve the fragment verbatim; only the
@@ -38,6 +52,7 @@
 .masthead.fx-twinkle .fx-layer[data-fx="twinkle"],
 .masthead.fx-leaves .fx-layer[data-fx="leaves"],
 .masthead.fx-snow .fx-layer[data-fx="snow"]{display:block}
+.masthead.fx-yule .fx-layer[data-fx="yule"]{display:block}
 /* smoke */
 .masthead .fx-puff{fill:#d9d3c5;opacity:0;transform-box:fill-box;transform-origin:center;animation-name:fxRise;animation-duration:7.5s;animation-timing-function:linear;animation-iteration-count:infinite}
 .masthead .fx-puff.p2{animation-delay:-1.9s}
@@ -115,6 +130,31 @@
   <path d="M48 89v14 M41 96h14" stroke="#1c1917" stroke-width="1.2"/>
   <!-- the door -->
   <path d="M66 116 v-16 a12 12 0 0 1 24 0 v16 z" fill="#3a2418"/>
+  <!-- EFFECT · Christmas (fx-yule, seasonal — see header note) -->
+  <g class="fx-layer" data-fx="yule">
+    <path d="M25 78.5 L78 55.5 L131 78.5" stroke="#f7faf9" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".9"/>
+    <rect x="98.5" y="42.4" width="16" height="3.6" rx="1.8" fill="#f7faf9"/>
+    <path d="M24 78 L78 52 L132 78" stroke="#1c1917" stroke-width="1" fill="none" opacity=".4"/>
+    <path d="M31 85 Q78 98 125 85" stroke="#2e5d3a" stroke-width="2.2" fill="none" opacity=".85"/>
+    <g class="fx-bulb b1"><circle cx="44" cy="69.5" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="44" cy="69.5" r="2.7" fill="#d94f3d"/></g>
+    <g class="fx-bulb b2"><circle cx="67" cy="59.5" r="5.6" fill="#ffca6a" opacity=".28"/><circle cx="67" cy="59.5" r="2.7" fill="#ffca6a"/></g>
+    <g class="fx-bulb b3"><circle cx="89" cy="59.5" r="5.6" fill="#4f9e63" opacity=".28"/><circle cx="89" cy="59.5" r="2.7" fill="#4f9e63"/></g>
+    <g class="fx-bulb b1"><circle cx="112" cy="69.5" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="112" cy="69.5" r="2.7" fill="#d94f3d"/></g>
+    <g class="fx-bulb b2"><circle cx="44" cy="90" r="5.6" fill="#4f9e63" opacity=".28"/><circle cx="44" cy="90" r="2.7" fill="#4f9e63"/></g>
+    <g class="fx-bulb b3"><circle cx="60" cy="93" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="60" cy="93" r="2.7" fill="#d94f3d"/></g>
+    <g class="fx-bulb b1"><circle cx="78" cy="94" r="5.6" fill="#ffca6a" opacity=".28"/><circle cx="78" cy="94" r="2.7" fill="#ffca6a"/></g>
+    <g class="fx-bulb b2"><circle cx="96" cy="93" r="5.6" fill="#4f9e63" opacity=".28"/><circle cx="96" cy="93" r="2.7" fill="#4f9e63"/></g>
+    <g class="fx-bulb b3"><circle cx="112" cy="90" r="5.6" fill="#d94f3d" opacity=".28"/><circle cx="112" cy="90" r="2.7" fill="#d94f3d"/></g>
+    <circle cx="78" cy="105" r="8" fill="none" stroke="#2e5d3a" stroke-width="3.4"/>
+    <circle cx="78" cy="97" r="1.35" fill="#b3342a"/>
+    <circle cx="84.9" cy="101" r="1.35" fill="#b3342a"/>
+    <circle cx="84.9" cy="109" r="1.35" fill="#b3342a"/>
+    <circle cx="71.1" cy="109" r="1.35" fill="#b3342a"/>
+    <circle cx="71.1" cy="101" r="1.35" fill="#b3342a"/>
+    <path d="M78 113.4 L73.8 110.8 L74.6 115.4 Z" fill="#b3342a"/>
+    <path d="M78 113.4 L82.2 110.8 L81.4 115.4 Z" fill="#b3342a"/>
+    <circle cx="78" cy="112.8" r="1.4" fill="#b3342a"/>
+  </g>
   <!-- the beagle, atop the doghouse -->
   <path d="M39 59 q-9 -1 -11 -11" stroke="#1c1917" stroke-width="3" fill="none" stroke-linecap="round"/>
   <path d="M44 64 C40 46 48 34 60 33 C72 32 78 42 76 54 L75 64 Z" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>
