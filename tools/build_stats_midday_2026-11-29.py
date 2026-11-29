@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+import re
+p="stats.html"; s=open(p,encoding="utf-8").read()
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label}")
+    return new
+s=sub(r'Figures as of Sun Nov 29, 2026, about 6:00 AM PT\.','Figures as of Sun Nov 29, 2026, about 12:30 PM PT.',s,label="stamp")
+s=sub(r'<div class="num" id="st-total">288</div>','<div class="num" id="st-total">293</div>',s,label="total")
+s=sub(r'<div class="num" id="st-today">0</div>','<div class="num" id="st-today">5</div>',s,label="today")
+s=sub(r'<div class="num">87</div><div class="what"><b>Editions published</b>','<div class="num">88</div><div class="what"><b>Editions published</b>',s,label="editions")
+s=sub(r'<div class="bar-row"><span class="bar-label">Sun Nov 29</span><span class="bar-track"><span class="bar-fill partial" style="width:0%"></span></span><span class="bar-num">0</span></div>',
+      '<div class="bar-row"><span class="bar-label">Sun Nov 29</span><span class="bar-track"><span class="bar-fill partial" style="width:12%"></span></span><span class="bar-num">5</span></div>',s,label="today bar")
+s=sub(r'<span>A forecast, not a measurement: NWS, via the Morning Edition \(Sun night, Nov 29\) — showers and thunderstorms, then rain and patchy fog, low near 50</span>','<span>A forecast, not a measurement: NWS, via the Midday Edition (Sun night, Nov 29) — showers and thunderstorms before 10 PM, then rain, low near 49</span>',s,label="low")
+s=sub(r'<div class="num">50°</div>','<div class="num">49°</div>',s,label="low num")
+s=sub(r'<b>Restrictions on the foothill routes this morning</b><span>Caltrans, 6:02 AM, Sun Nov 29: SR-49, SR-88, SR-124 and SR-104 all report no restrictions — no closures, no one-way control, and no chain control</span>','<b>Restrictions on the foothill routes at midday</b><span>Caltrans, 12:30 PM, Sun Nov 29: SR-49, SR-88, SR-124, SR-104 and SR-26 all report no restrictions — no closures, no one-way control, and no chain control</span>',s,label="restrictions")
+s=sub(r'The table as carried in the Morning Edition \(Sun Nov 29\) — 21 crossings, Morgan Summit to Tioga; the table stands as refreshed from yesterday&#8217;s Caltrans reads and Nevada 511, with SR-88 re-checked clear this morning \(6:02 AM\);','The table as carried in the Midday Edition (Sun Nov 29) — 21 crossings, Morgan Summit to Tioga; the table stands as refreshed from yesterday&#8217;s Caltrans reads and Nevada 511, with SR-88 re-checked clear at midday (12:30 PM);',s,label="passes wording")
+s=sub(r'<div class="num">2</div><div class="what"><b>Incidents on the CHP board at the morning read</b><span>6:02 AM, Sun Nov 29 — two incidents on the Stockton board: a no-injury collision at New Chicago Rd / Spanish St in Drytown \(reported 3:35 AM\) and a minor-injury collision at 118 N Oro Ave in Stockton \(reported 5:37 AM\); last night&#8217;s SR-49 / SR-26 collision is off the board; no chain control</span>','<div class="num">3</div><div class="what"><b>Incidents on the CHP board at the midday read</b><span>12:30 PM, Sun Nov 29 — three incidents on the Stockton board: a traffic hazard on I-5 at the Eighth St offramp in Stockton (reported 12:15 PM), a no-injury collision at Copper Cove Dr / Black Creek Dr in the San Andreas area (reported 12:00 PM), and a traffic hazard at Garner Pl / Baldwin St in the San Andreas area (reported 9:40 AM); none in the beat, and no chain control</span>',s,label="chp")
+s=sub(r'<span>One, at the morning read — the no-injury collision at New Chicago Rd / Spanish St in Drytown \(reported 3:35 AM, Sun Nov 29\); the board&#8217;s only other incident is in Stockton</span>','<span>One, at the morning read — the no-injury collision at New Chicago Rd / Spanish St in Drytown (reported 3:35 AM, Sun Nov 29), which had cleared the board by the midday read; the midday board carries no collision in the beat</span>',s,label="beat")
+s=sub(r'<div class="num">4</div><div class="what"><b>Items in Around Town</b>','<div class="num">5</div><div class="what"><b>Items in Around Town</b>',s,label="around count")
+open(p,"w",encoding="utf-8").write(s); print("stats ok")
