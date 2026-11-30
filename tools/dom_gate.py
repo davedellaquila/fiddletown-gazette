@@ -48,9 +48,9 @@ VOID = {"area","base","br","col","embed","hr","img","input","link","meta",
         "polyline","polygon","stop","use"}
 
 RAIL_IDS = ["around-town","community-wire","editors-desk","free-stuff",
-            "carl","kathys-corner",
+            # "carl","kathys-corner" suppressed Nov 30, 2026 (standby) — restore this line when they return
             "more-gazette","resources"]
-EXPECTED_RAIL_H2 = 8
+EXPECTED_RAIL_H2 = 6  # 8 until Nov 30, 2026 — Dave suppressed Carl + Kathy (standby, see PUBLISHING.md); back to 8 when both return
 
 class Node:
     __slots__ = ("tag","attrs","children","parent")
