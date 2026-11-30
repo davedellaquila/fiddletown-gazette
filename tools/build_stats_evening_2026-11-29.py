@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+import re
+p="stats.html"; s=open(p,encoding="utf-8").read()
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label}")
+    return new
+s=sub(r'Figures as of Sun Nov 29, 2026, about 12:30 PM PT\.','Figures as of Sun Nov 29, 2026, about 5:30 PM PT.',s,label="stamp")
+s=sub(r'<div class="num" id="st-total">293</div>','<div class="num" id="st-total">301</div>',s,label="total")
+s=sub(r'<div class="num" id="st-today">5</div>','<div class="num" id="st-today">13</div>',s,label="today")
+s=sub(r'<div class="num">88</div><div class="what"><b>Editions published</b>','<div class="num">89</div><div class="what"><b>Editions published</b>',s,label="editions")
+s=sub(r'<div class="bar-row"><span class="bar-label">Sun Nov 29</span><span class="bar-track"><span class="bar-fill partial" style="width:12%"></span></span><span class="bar-num">5</span></div>',
+      '<div class="bar-row"><span class="bar-label">Sun Nov 29</span><span class="bar-track"><span class="bar-fill partial" style="width:32%"></span></span><span class="bar-num">13</span></div>',s,label="today bar")
+s=sub(r'<span>A forecast, not a measurement: NWS, via the Midday Edition \(Sun night, Nov 29\) — showers and thunderstorms before 10 PM, then rain, low near 49</span>','<span>A forecast, not a measurement: NWS, via the Evening Edition (Sun night, Nov 29) — showers and thunderstorms before 10 PM, then rain, low near 49</span>',s,label="low")
+s=sub(r'<b>Restrictions on the foothill routes at midday</b><span>Caltrans, 12:30 PM, Sun Nov 29: SR-49, SR-88, SR-124, SR-104 and SR-26 all report no restrictions — no closures, no one-way control, and no chain control</span>','<b>Restrictions on the foothill routes at the evening read</b><span>Caltrans, 5:27 PM, Sun Nov 29: SR-49, SR-88, SR-124, SR-104 and SR-26 all report no restrictions — no closures, no one-way control, and no chain control</span>',s,label="restrictions")
+s=sub(r'The table as carried in the Midday Edition \(Sun Nov 29\) — 21 crossings, Morgan Summit to Tioga; the table stands as refreshed from yesterday&#8217;s Caltrans reads and Nevada 511, with SR-88 re-checked clear at midday \(12:30 PM\);','The table as carried in the Evening Edition (Sun Nov 29) — 21 crossings, Morgan Summit to Tioga; the table stands as refreshed from yesterday&#8217;s Caltrans reads and Nevada 511, with SR-88 re-checked clear this evening (5:28 PM);',s,label="passes wording")
+s=sub(r'<div class="num">3</div><div class="what"><b>Incidents on the CHP board at the midday read</b><span>12:30 PM, Sun Nov 29 — three incidents on the Stockton board: a traffic hazard on I-5 at the Eighth St offramp in Stockton \(reported 12:15 PM\), a no-injury collision at Copper Cove Dr / Black Creek Dr in the San Andreas area \(reported 12:00 PM\), and a traffic hazard at Garner Pl / Baldwin St in the San Andreas area \(reported 9:40 AM\); none in the beat, and no chain control</span>','<div class="num">0</div><div class="what"><b>Incidents on the CHP board at the evening read</b><span>5:28 PM, Sun Nov 29 — the Stockton board is empty: zero incidents, confirmed on repeated reads 5:26–5:28 PM; the midday items have all cleared, and no chain control is listed</span>',s,label="chp")
+s=sub(r'<span>One, at the morning read — the no-injury collision at New Chicago Rd / Spanish St in Drytown \(reported 3:35 AM, Sun Nov 29\), which had cleared the board by the midday read; the midday board carries no collision in the beat</span>','<span>One, at the morning read — the no-injury collision at New Chicago Rd / Spanish St in Drytown (reported 3:35 AM, Sun Nov 29), which had cleared the board by the midday read; the evening board is empty and carries no collision in the beat</span>',s,label="beat")
+open(p,"w",encoding="utf-8").write(s); print("stats ok")

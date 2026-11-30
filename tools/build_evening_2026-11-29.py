@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+import re
+p="index.html"
+html=open(p,encoding="utf-8").read()
+def block_span(html,id_attr,tag="div"):
+    m=re.search(r'(<%s[^>]*id="%s"[^>]*>)'%(tag,re.escape(id_attr)),html)
+    if not m: raise SystemExit(f"not found {id_attr}")
+    start=m.end(); depth=1; pat=re.compile(r'</?%s\b[^>]*>'%tag)
+    for mm in pat.finditer(html,start):
+        if mm.group(0).startswith('</'):
+            depth-=1
+            if depth==0: return start,mm.start()
+        elif not mm.group(0).endswith('/>'): depth+=1
+    raise SystemExit("unbalanced")
+def replace_block(html,id_attr,new_inner,tag="div"):
+    s,e=block_span(html,id_attr,tag); return html[:s]+new_inner+html[e:]
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label or pattern[:90]}")
+    return new
+
+html=sub(r'<meta name="fg-edition" content="2026-11-29-midday">','<meta name="fg-edition" content="2026-11-29-evening">',html,label="fg-edition")
+html=sub(r'<header class="masthead fx-leaves">','<header class="masthead fx-snow">',html,label="fx")
+html=sub(r'<!-- EDITION:NAME -->.*?<!-- /EDITION:NAME -->','<!-- EDITION:NAME --> Evening Edition — published 5:30 PM PT <!-- /EDITION:NAME -->',html,flags=re.S,label="edition")
+html=sub(r'<!-- WEATHER:BUG -->.*?<!-- /WEATHER:BUG -->','<!-- WEATHER:BUG --> 🌧 Storm Sunday evening in the foothills: showers &amp; thunderstorms before 10 PM, then rain — chance 100%, low 49°, gusts to 31 mph; roads clear — no restrictions on SR-49, SR-88, SR-124 or SR-104, no chain control; CHP Stockton board empty at the evening read; no NWS alert (NWS / CHP / Caltrans) <!-- /WEATHER:BUG -->',html,flags=re.S,label="bug")
+html=sub(r'<!-- LEAD:HEADLINE -->.*?<!-- /LEAD:HEADLINE -->','<!-- LEAD:HEADLINE --> Storm Sunday closes wet — the stages have played, Jackson stays lit through the rain, and tonight brings the storm&#8217;s main rain: three quarters to an inch possible, gusts to 31 mph <!-- /LEAD:HEADLINE -->',html,flags=re.S,label="headline")
+html=sub(r'<p><!-- LEAD:BODY -->.*?</p>','<p><!-- LEAD:BODY --> Evening on storm Sunday, and the day the morning promised has played out on schedule. The afternoon brought the thundery turn — <b>showers and thunderstorms likely, chance of precipitation about 70%, with a quarter to a half inch possible</b> — and <b>tonight is the storm&#8217;s main act: showers and thunderstorms before 10 PM, then rain, chance of precipitation 100%, low near 49, south gusts to 31 mph, and three quarters to an inch of new rain possible</b>. No National Weather Service alert is in effect for the Fiddletown point, and no storm totals are in hand at press time — the rain gauge story belongs to tomorrow&#8217;s editions. The roads close the day clean: <b>Caltrans&#8217; evening reports list no restrictions on SR-49, SR-88, SR-124, or SR-104</b> — no closures, <b>no chain control</b> — and the <b>CHP Stockton board, updated 5:28 PM, is empty: zero incidents</b>, the midday items all cleared (see the Safety Wire). From the events database&#8217;s eight in-beat events, the day has run: Plymouth&#8217;s <b>49er RV Village Christmas Market</b>, the closing Black Friday weekend wine sales at <b>Avio</b> and <b>Terre Rouge &amp; Easton</b>, the two 2:00 PM stages — <b>Tiny Tim&#8217;s Christmas Carol</b> in Jackson and the <b>Farce Day of Christmas matinee</b> in Volcano — and the <b>Shire Punks at Feist Wines</b> in Drytown at 4:00 PM. Still shining tonight, rain or no: Jackson&#8217;s <b>Tunnel of Lights</b> and <b>Great Christmas Light Show</b>, lit through Dec 31 — a wet drive home, so take it easy. Tomorrow: a chance of rain into the afternoon, then rain likely again Monday night before the week dries out. <!-- /LEAD:BODY --></p>',html,flags=re.S,label="lead body")
+
+safety='''
+    <div class="item"><p><b>Weather — no alert in effect at the evening check; tonight is the storm&#8217;s main rain.</b> At the evening check (5:28 PM), the National Weather Service alert feed carries <b>no watch, warning, or advisory for the Fiddletown point</b>. <b>Tonight:</b> showers and thunderstorms before 10 PM, then rain — <b>chance of precipitation 100%</b>, low near 49 rising to around 51 overnight, south wind 5 to 13 mph gusting to 31 mph, with <b>three quarters to an inch of new rain possible</b>. <b>Monday:</b> a chance of rain into the afternoon (about 50%), high near 56, then rain likely again Monday night before the week dries out Tuesday. No storm totals are in hand at press time — today&#8217;s weather event closes with the rain still falling, and totals belong to tomorrow&#8217;s editions. Secure loose decorations against the gusts, and expect wet roads all night.</p><p class="meta">Source: National Weather Service Sacramento — alerts &amp; forecast for the Fiddletown point, checked 5:27–5:28 PM PT, Nov 29</p></div>
+    <div class="item"><p><b>Roads — clear on every route the paper checks at the evening read.</b> Caltrans&#8217; evening reports list <b>no traffic restrictions</b> on <b>SR-49, SR-88, SR-124, SR-104, or SR-26</b> — no closures, no one-way control, and <b>no chain control</b> anywhere on the five. Wet pavement overnight is the road story; nothing is posted against any route at press time.</p><p class="meta">Source: Caltrans road reports for SR-49, SR-88, SR-124, SR-104 &amp; SR-26, checked 5:27 PM PT, Nov 29</p></div>
+    <div class="item"><p><b>CHP board — empty at the evening read.</b> The Stockton center&#8217;s board, updated <b>5:28 PM</b>, holds <b>zero incidents</b> — the desk confirmed the empty board on repeated reads between 5:26 and 5:28 PM. The midday items (the I-5 hazard in Stockton and the two San Andreas-area items) have all cleared, and <b>no chain control</b> is listed anywhere. A statewide cross-check at 5:28 PM shows no incident in Amador County or on the foothill routes; the nearest is a no-injury collision on US-50 at Cameron Park Dr in Placerville, outside the beat.</p><p class="meta">Source: <a href="https://cad.chp.ca.gov/Traffic.aspx">CHP CAD Traffic — Stockton center</a>, read 5:26–5:28 PM PT, Nov 29</p></div>
+    <div class="item"><p><b>Fire — quiet in the foothills at the evening check.</b> No fire incident in the beat appears on the CHP board this evening — the board is empty. Burn-day status: the paper does not state it — the recorded Burn Day Line (updated daily 4–5 PM) is the authority; call before lighting any outdoor fire (see the Burn Day Line in the rail).</p><p class="meta">Source: CHP CAD Traffic — Stockton center, read 5:26–5:28 PM PT, Nov 29</p></div>
+  '''
+html=replace_block(html,"safety-wire",safety)
+
+s,e=block_span(html,"today-events"); blk=html[s:e]
+blk2,n=re.subn(r'<p><b>A wet Sunday at midday —.*?</p>','<p><b>A wet Sunday, closing — eight in-beat events, and the day has run.</b> Today in the Foothills is built only from the events database&#8217;s published feed, the same feed the public events viewer reads — <b>eight in-beat events span today</b>, listed below as cards, verified against the feed this evening and unchanged from the morning and midday editions. Plymouth&#8217;s <b>49er RV Village Christmas Market</b> ran its second day; the Black Friday weekend wine sales closed at <b>Avio</b> and <b>Terre Rouge &amp; Easton</b>; the two 2:00 PM stages played — <b>Tiny Tim&#8217;s Christmas Carol</b> in Jackson and the <b>Farce Day of Christmas Sunday matinee</b> in Volcano — and Drytown heard the <b>Shire Punks at Feist Wines</b> at <b>4:00 PM</b>. Still lit tonight: Jackson&#8217;s <b>Tunnel of Lights</b> and <b>Great Christmas Light Show</b>, running through Dec 31 — worth the wet drive, taken easy. Out of the beat but worth a line: the driving club DWA! — a standing source — held its <b>Morning Motors</b> gathering in Santa Cruz at 8:00 AM. Tonight brings the storm&#8217;s main rain — see the Lead and the Safety Wire. Tomorrow, Mon Nov 30, is a quiet Monday in the beat (see The Week Ahead).</p>',blk,count=1,flags=re.S)
+if n==0: raise SystemExit("today intro not found")
+html=html[:s]+blk2+html[e:]
+
+html=sub(r'The desk re-checked the home crossing at midday — <b>SR-88 carries no chain control</b> and no restriction of any kind: Caltrans&#8217; midday web report lists no restrictions on SR-88, and the CHP CAD board \(updated 12:30 PM today\) holds three incidents — none in the beat and none on SR-88 \(see the Safety Wire\)\.','The desk re-checked the home crossing this evening — <b>SR-88 carries no chain control</b> and no restriction of any kind: Caltrans&#8217; evening web report lists no restrictions on SR-88, and the CHP CAD board (updated 5:28 PM today) is empty — no incidents at all, and none on SR-88 (see the Safety Wire).',html,label="passes intro")
+html=sub(r'\(CHP CAD \+ Caltrans, 12:30 PM today\)','(CHP CAD + Caltrans, 5:28 PM today)',html,label="carson row")
+html=sub(r'<p><b>Viewing note \(honest\):</b>.*?</p>','<p><b>Viewing note (honest, evening check):</b> tonight brings <b>showers and thunderstorms before 10 PM, then rain — chance of precipitation 100%, low near 49</b>. The sky is covered; there is no viewing to sell tonight. The chart above shows where everything would be, for the next clear night — the planets keep their appointments even when the clouds keep theirs.</p>',html,flags=re.S,label="star note")
+
+open(p,"w",encoding="utf-8").write(html)
+print("evening build ok",len(html))
