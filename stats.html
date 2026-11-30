@@ -133,15 +133,26 @@ body img{cursor:zoom-in}
 .bar-num{flex:0 0 34px;font-weight:700}
 </style>
 
-<style id="stats-cum-style">
+<style id="stats-daily-style">
 .chart-block{position:relative}
-.cum-svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.cum-legend{margin:2px 0 8px;font-size:12.5px;color:var(--muted)}
+.cum-swatch{display:inline-block;width:22px;border-top:3px solid #b8860b;vertical-align:middle;margin-right:7px}
+#daily-chart svg,#weekly-chart svg{width:100%;height:auto;display:block}
+.col{fill:#7d94a8;cursor:pointer}
+.col.today{fill:#b4532a}
+.col.sel{stroke:var(--ink);stroke-width:1.6}
+.col:focus{outline:none;stroke:var(--ink);stroke-width:1.6}
+.grid{stroke:var(--border);stroke-width:1;opacity:.55}
+.axis{stroke:var(--border);stroke-width:1}
+.tick{font:10px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif;fill:var(--muted)}
+.tickval{font:9.5px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif;fill:var(--muted)}
+.wk-val{font:700 12px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif;fill:var(--ink)}
 .cum-line{fill:none;stroke:#b8860b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .cum-dot{fill:#b8860b}
 .cum-last{fill:var(--card);stroke:#b8860b;stroke-width:2}
 .cum-val{font:700 11.5px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif;fill:var(--ink)}
-.cum-legend{margin:2px 0 8px;font-size:12.5px;color:var(--muted)}
-.cum-swatch{display:inline-block;width:22px;border-top:3px solid #b8860b;vertical-align:middle;margin-right:7px}
+.chart-readout{margin:6px 0 0;font-size:13.5px}
+@media (prefers-color-scheme: dark){ .col{fill:#8fa8bc}.col.today{fill:#e0885a} }
 </style>
 <style id="stats-dark-style">
 /* Cumulative line — brighter gold on the night paper (Nov 29, 2026). */
@@ -177,7 +188,13 @@ body img{cursor:zoom-in}
 <header class="masthead"><p class="kicker">THE PAPER, BY THE NUMBERS</p><h1 style="font-size:40px">📊 Stats for Nerds</h1>
 <p class="dateline">Figures as of Mon Nov 30, 2026, about 12:30 PM PT. Every number is labeled with its window and its source, and where a series is young, this page says so rather than dressing it up.</p></header>
 <main style="max-width:760px;margin:0 auto">
-<div class="rcard"><div class="rcard-body"><h3>👁 Readership</h3><p class="meta" style="margin:0 0 4px">Source: the paper&#8217;s own visitor counter, kept by Analytics Buddy — each reader counted once a day by a scrambled code that is discarded nightly. No names, no tracking.</p><div class="stat"><div class="num" id="st-total">317</div><div class="what"><b>Readers since counting began</b><span>Window: Nov 15 – Nov 30, 2026 · counted in reader-days — a faithful daily reader counts once per day, because the daily codes are discarded nightly, by design; it is not a count of distinct people</span></div></div><div class="stat"><div class="num" id="st-today">12</div><div class="what"><b>Readers so far today</b><span>Mon Nov 30, as of the stamp above</span></div></div><div class="stat"><div class="num">41</div><div class="what"><b>Readers per day — the best day so far (Thu Nov 19)</b><span>The full daily series is charted below. All three editions share one front door, so the counter honestly sees a day&#8217;s readers, not an edition&#8217;s. Source: Analytics Buddy&#8217;s canonical daily series</span></div></div><div class="stat"><div class="num">91</div><div class="what"><b>Editions published</b><span>Sat Oct 31 – Mon Nov 30, 2026 · morning, midday, and evening, in the Editions Archive</span></div></div><div class="stat"><div class="num" id="st-thumbs">0</div><div class="what"><b>👍 on today&#8217;s board</b><span>The thumbs test began Thu Nov 19, 2026; today&#8217;s board clears at day&#8217;s end</span></div></div><div class="chart-block"><p class="chart-title"><b>Visitors per day</b> <span class="meta">Counting began Nov 15, 2026 · front-page readers per Pacific day · Sun Nov 15 is a partial first day — the counter switched on mid-afternoon · counted in reader-days (each day&#8217;s uniques, summed) — not a count of distinct people ·  &#183; The gold line is the running total &#8212; cumulative reader-days since counting began Nov 15, 2026 (each day&#8217;s uniques, summed &#8212; not distinct people), on its own scale; today&#8217;s point is the day so far, like today&#8217;s bar</span></p><p class="cum-legend"><span class="cum-swatch"></span>Cumulative reader-days &#8212; the number at the line&#8217;s end is the running total</p><div class="bar-row"><span class="bar-label">Sun Nov 15</span><span class="bar-track"><span class="bar-fill" style="width:15%"></span></span><span class="bar-num">6</span></div><div class="bar-row"><span class="bar-label">Mon Nov 16</span><span class="bar-track"><span class="bar-fill" style="width:83%"></span></span><span class="bar-num">34</span></div><div class="bar-row"><span class="bar-label">Tue Nov 17</span><span class="bar-track"><span class="bar-fill" style="width:29%"></span></span><span class="bar-num">12</span></div><div class="bar-row"><span class="bar-label">Wed Nov 18</span><span class="bar-track"><span class="bar-fill" style="width:22%"></span></span><span class="bar-num">9</span></div><div class="bar-row"><span class="bar-label">Thu Nov 19</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-num">41</span></div><div class="bar-row"><span class="bar-label">Fri Nov 20</span><span class="bar-track"><span class="bar-fill" style="width:83%"></span></span><span class="bar-num">34</span></div><div class="bar-row"><span class="bar-label">Sat Nov 21</span><span class="bar-track"><span class="bar-fill" style="width:51%"></span></span><span class="bar-num">21</span></div><div class="bar-row"><span class="bar-label">Sun Nov 22</span><span class="bar-track"><span class="bar-fill" style="width:59%"></span></span><span class="bar-num">24</span></div><div class="bar-row"><span class="bar-label">Mon Nov 23</span><span class="bar-track"><span class="bar-fill" style="width:37%"></span></span><span class="bar-num">15</span></div><div class="bar-row"><span class="bar-label">Tue Nov 24</span><span class="bar-track"><span class="bar-fill" style="width:39%"></span></span><span class="bar-num">16</span></div><div class="bar-row"><span class="bar-label">Wed Nov 25</span><span class="bar-track"><span class="bar-fill" style="width:41%"></span></span><span class="bar-num">17</span></div><div class="bar-row"><span class="bar-label">Thu Nov 26</span><span class="bar-track"><span class="bar-fill" style="width:41%"></span></span><span class="bar-num">17</span></div><div class="bar-row"><span class="bar-label">Fri Nov 27</span><span class="bar-track"><span class="bar-fill" style="width:32%"></span></span><span class="bar-num">13</span></div><div class="bar-row"><span class="bar-label">Sat Nov 28</span><span class="bar-track"><span class="bar-fill" style="width:61%"></span></span><span class="bar-num">25</span></div><div class="bar-row"><span class="bar-label">Sun Nov 29</span><span class="bar-track"><span class="bar-fill" style="width:41%"></span></span><span class="bar-num">17</span></div><div class="bar-row"><span class="bar-label">Mon Nov 30</span><span class="bar-track"><span class="bar-fill partial" style="width:29%"></span></span><span class="bar-num">12</span></div></div><div class="chart-block"><p class="chart-title"><b>Sections voted on</b> <span class="meta">👍 per section, all-time — 23 👍 across 18 sections · per-section voting began Thu Nov 20, 2026 · the first day (Thu Nov 19) was per-article and isn&#8217;t in this chart · a section&#8217;s bar gathers its 👍 from every day it ran</span></p><div class="bar-row"><span class="bar-label" style="flex-basis:210px">📜 Featured Story</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-num">3</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🚨 Need to Know — the Safety Wire</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-num">2</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">Today in the Foothills</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-num">2</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🧘 Zen for Today</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-num">2</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">💿 Album of the Day</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🌅 The Almanac</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🎻 At the Fiddletown Community Center</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🌲 The Wild Side</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🎄 Christmas in the Gold Country</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">This Day in History</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">😂 A Joke a Day</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🪧 Road Marker of the Day</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">✉️ Nan&#8217;s Corner</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🏔️ Sierra Passes</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🍇 From the Tasting Room</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🗂️ The Trading Post</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">The Week Ahead</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🧺 Talk of the Table</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div></div></div></div>
+<div class="rcard"><div class="rcard-body"><h3>👁 Readership</h3><p class="meta" style="margin:0 0 4px">Source: the paper&#8217;s own visitor counter, kept by Analytics Buddy — each reader counted once a day by a scrambled code that is discarded nightly. No names, no tracking.</p><div class="stat"><div class="num" id="st-total">317</div><div class="what"><b>Readers since counting began</b><span>Window: Nov 15 – Nov 30, 2026 · counted in reader-days — a faithful daily reader counts once per day, because the daily codes are discarded nightly, by design; it is not a count of distinct people</span></div></div><div class="stat"><div class="num" id="st-today">12</div><div class="what"><b>Readers so far today</b><span>Mon Nov 30, as of the stamp above</span></div></div><div class="stat"><div class="num">41</div><div class="what"><b>Readers per day — the best day so far (Thu Nov 19)</b><span>The full daily series is charted below. All three editions share one front door, so the counter honestly sees a day&#8217;s readers, not an edition&#8217;s. Source: Analytics Buddy&#8217;s canonical daily series</span></div></div><div class="stat"><div class="num">91</div><div class="what"><b>Editions published</b><span>Sat Oct 31 – Mon Nov 30, 2026 · morning, midday, and evening, in the Editions Archive</span></div></div><div class="stat"><div class="num" id="st-thumbs">0</div><div class="what"><b>👍 on today&#8217;s board</b><span>The thumbs test began Thu Nov 19, 2026; today&#8217;s board clears at day&#8217;s end</span></div></div><!-- stats-daily-block -->
+<div class="chart-block" id="chart-daily"><p class="chart-title"><b>Visitors per day</b> <span class="meta">Counting began Nov 15, 2026 · front-page readers per Pacific day · Sun Nov 15 is a partial first day — the counter switched on mid-afternoon · counted in reader-days (each day&#8217;s uniques, summed) — not a count of distinct people · The gold line is the running total — cumulative reader-days since counting began Nov 15, 2026, on its own scale; today&#8217;s point is the day so far, like today&#8217;s column · Tap a column to read its day</span></p><p class="cum-legend"><span class="cum-swatch"></span>Cumulative reader-days — the gold line, labeled at its end with the running total</p><div id="daily-chart"><svg viewBox="0 0 444 178" role="img" aria-label="Visitors per day, vertical columns, with the cumulative reader-days line"><line class="grid" x1="24" y1="158.0" x2="442" y2="158.0"/><text class="tickval" x="20" y="161.0" text-anchor="end">0</text><line class="grid" x1="24" y1="123.9" x2="442" y2="123.9"/><text class="tickval" x="20" y="126.9" text-anchor="end">10</text><line class="grid" x1="24" y1="89.7" x2="442" y2="89.7"/><text class="tickval" x="20" y="92.7" text-anchor="end">20</text><line class="grid" x1="24" y1="55.6" x2="442" y2="55.6"/><text class="tickval" x="20" y="58.6" text-anchor="end">30</text><line class="grid" x1="24" y1="21.4" x2="442" y2="21.4"/><text class="tickval" x="20" y="24.4" text-anchor="end">40</text><rect class="col" data-i="0" tabindex="0" x="29.5" y="137.5" width="15" height="20.5" rx="2"><title>Sun Nov 15 — 6 readers</title></rect><text class="tick" x="37.0" y="171" text-anchor="middle">Nov 15</text><rect class="col" data-i="1" tabindex="0" x="55.5" y="41.9" width="15" height="116.1" rx="2"><title>Mon Nov 16 — 34 readers</title></rect><rect class="col" data-i="2" tabindex="0" x="81.5" y="117.0" width="15" height="41.0" rx="2"><title>Tue Nov 17 — 12 readers</title></rect><rect class="col" data-i="3" tabindex="0" x="107.5" y="127.3" width="15" height="30.7" rx="2"><title>Wed Nov 18 — 9 readers</title></rect><rect class="col" data-i="4" tabindex="0" x="133.5" y="18.0" width="15" height="140.0" rx="2"><title>Thu Nov 19 — 41 readers</title></rect><rect class="col" data-i="5" tabindex="0" x="159.5" y="41.9" width="15" height="116.1" rx="2"><title>Fri Nov 20 — 34 readers</title></rect><rect class="col" data-i="6" tabindex="0" x="185.5" y="86.3" width="15" height="71.7" rx="2"><title>Sat Nov 21 — 21 readers</title></rect><rect class="col" data-i="7" tabindex="0" x="211.5" y="76.0" width="15" height="82.0" rx="2"><title>Sun Nov 22 — 24 readers</title></rect><text class="tick" x="219.0" y="171" text-anchor="middle">Nov 22</text><rect class="col" data-i="8" tabindex="0" x="237.5" y="106.8" width="15" height="51.2" rx="2"><title>Mon Nov 23 — 15 readers</title></rect><rect class="col" data-i="9" tabindex="0" x="263.5" y="103.4" width="15" height="54.6" rx="2"><title>Tue Nov 24 — 16 readers</title></rect><rect class="col" data-i="10" tabindex="0" x="289.5" y="100.0" width="15" height="58.0" rx="2"><title>Wed Nov 25 — 17 readers</title></rect><rect class="col" data-i="11" tabindex="0" x="315.5" y="100.0" width="15" height="58.0" rx="2"><title>Thu Nov 26 — 17 readers</title></rect><rect class="col" data-i="12" tabindex="0" x="341.5" y="113.6" width="15" height="44.4" rx="2"><title>Fri Nov 27 — 13 readers</title></rect><rect class="col" data-i="13" tabindex="0" x="367.5" y="72.6" width="15" height="85.4" rx="2"><title>Sat Nov 28 — 25 readers</title></rect><rect class="col" data-i="14" tabindex="0" x="393.5" y="100.0" width="15" height="58.0" rx="2"><title>Sun Nov 29 — 17 readers</title></rect><rect class="col today sel" data-i="15" tabindex="0" x="419.5" y="110.2" width="15" height="47.8" rx="2"><title>Mon Nov 30 — 14 readers so far</title></rect><text class="tick" x="427.0" y="171" text-anchor="middle">Nov 30</text><line class="axis" x1="22" y1="158" x2="442" y2="158"/><polyline class="cum-line" points="37.0,155.3 63.0,140.2 89.0,134.9 115.0,130.9 141.0,112.7 167.0,97.6 193.0,88.2 219.0,77.6 245.0,70.9 271.0,63.8 297.0,56.2 323.0,48.7 349.0,42.9 375.0,31.8 401.0,24.2 427.0,18.0"/><circle class="cum-dot" cx="37.0" cy="155.3" r="2.4"/><circle class="cum-dot" cx="63.0" cy="140.2" r="2.4"/><circle class="cum-dot" cx="89.0" cy="134.9" r="2.4"/><circle class="cum-dot" cx="115.0" cy="130.9" r="2.4"/><circle class="cum-dot" cx="141.0" cy="112.7" r="2.4"/><circle class="cum-dot" cx="167.0" cy="97.6" r="2.4"/><circle class="cum-dot" cx="193.0" cy="88.2" r="2.4"/><circle class="cum-dot" cx="219.0" cy="77.6" r="2.4"/><circle class="cum-dot" cx="245.0" cy="70.9" r="2.4"/><circle class="cum-dot" cx="271.0" cy="63.8" r="2.4"/><circle class="cum-dot" cx="297.0" cy="56.2" r="2.4"/><circle class="cum-dot" cx="323.0" cy="48.7" r="2.4"/><circle class="cum-dot" cx="349.0" cy="42.9" r="2.4"/><circle class="cum-dot" cx="375.0" cy="31.8" r="2.4"/><circle class="cum-dot" cx="401.0" cy="24.2" r="2.4"/><circle class="cum-last" cx="427.0" cy="18.0" r="3.6"/><text class="cum-val" x="419.0" y="22.0" text-anchor="end">315 reader-days, total</text></svg></div><p class="chart-readout" id="daily-readout"><b>Mon Nov 30</b> — 14 readers so far today</p></div>
+<!-- /stats-daily-block -->
+<!-- stats-weekly-block -->
+<div class="chart-block" id="chart-weekly"><p class="chart-title"><b>Visitors per week</b> <span class="meta">The same readers, gathered into Sunday–Saturday weeks · the first week began Sun Nov 15, 2026, the day counting switched on · the current week is the week so far · counted in reader-days — not a count of distinct people · Tap a column to read its week</span></p><div id="weekly-chart"><svg viewBox="0 0 244 150" role="img" aria-label="Visitors per week, vertical columns"><line class="grid" x1="24" y1="130.0" x2="242" y2="130.0"/><text class="tickval" x="20" y="133.0" text-anchor="end">0</text><line class="grid" x1="24" y1="95.0" x2="242" y2="95.0"/><text class="tickval" x="20" y="98.0" text-anchor="end">50</text><line class="grid" x1="24" y1="59.9" x2="242" y2="59.9"/><text class="tickval" x="20" y="62.9" text-anchor="end">100</text><line class="grid" x1="24" y1="24.9" x2="242" y2="24.9"/><text class="tickval" x="20" y="27.9" text-anchor="end">150</text><rect class="col" data-w="0" tabindex="0" x="42.0" y="20.0" width="36" height="110.0" rx="2"><title>Week of Sun Nov 15 — 157 readers</title></rect><text class="wk-val" x="60.0" y="15.0" text-anchor="middle">157</text><text class="tick" x="60.0" y="143" text-anchor="middle">Nov 15</text><rect class="col" data-w="1" tabindex="0" x="114.0" y="41.0" width="36" height="89.0" rx="2"><title>Week of Sun Nov 22 — 127 readers</title></rect><text class="wk-val" x="132.0" y="36.0" text-anchor="middle">127</text><text class="tick" x="132.0" y="143" text-anchor="middle">Nov 22</text><rect class="col today sel" data-w="2" tabindex="0" x="186.0" y="108.3" width="36" height="21.7" rx="2"><title>Week of Sun Nov 29 — 31 readers so far</title></rect><text class="wk-val" x="204.0" y="103.3" text-anchor="middle">31</text><text class="tick" x="204.0" y="143" text-anchor="middle">Nov 29</text><line class="axis" x1="22" y1="130" x2="242" y2="130"/></svg></div><p class="chart-readout" id="weekly-readout"><b>Week of Sun Nov 29</b> — 31 readers so far (Sun Nov 29 – Mon Nov 30)</p></div>
+<!-- /stats-weekly-block -->
+<div class="chart-block"><p class="chart-title"><b>Sections voted on</b> <span class="meta">👍 per section, all-time — 23 👍 across 18 sections · per-section voting began Thu Nov 20, 2026 · the first day (Thu Nov 19) was per-article and isn&#8217;t in this chart · a section&#8217;s bar gathers its 👍 from every day it ran</span></p><div class="bar-row"><span class="bar-label" style="flex-basis:210px">📜 Featured Story</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-num">3</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🚨 Need to Know — the Safety Wire</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-num">2</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">Today in the Foothills</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-num">2</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🧘 Zen for Today</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-num">2</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">💿 Album of the Day</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🌅 The Almanac</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🎻 At the Fiddletown Community Center</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🌲 The Wild Side</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🎄 Christmas in the Gold Country</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">This Day in History</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">😂 A Joke a Day</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🪧 Road Marker of the Day</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">✉️ Nan&#8217;s Corner</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🏔️ Sierra Passes</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🍇 From the Tasting Room</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🗂️ The Trading Post</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">The Week Ahead</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div><div class="bar-row"><span class="bar-label" style="flex-basis:210px">🧺 Talk of the Table</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="bar-num">1</span></div></div></div></div>
 <div class="rcard"><div class="rcard-body"><h3>🌦 Weather &amp; the Roads</h3><p class="meta" style="margin:0 0 4px">Sources: today&#8217;s Almanac card (sun times computed for the Fiddletown point), the Safety Wire, and the Sierra Passes table.</p><div class="stat"><div class="num">9h 42m</div><div class="what"><b>Daylight today</b><span>Sunrise 7:00 AM · sunset 4:42 PM · Mon Nov 30</span></div></div><div class="stat"><div class="num">5h 10m</div><div class="what"><b>Daylight lost since the summer solstice</b><span>The solstice (Jun 21) ran 14h 52m; the year turns back on Dec 21</span></div></div><div class="stat"><div class="num">47°</div><div class="what"><b>Tonight&#8217;s forecast low</b><span>A forecast, not a measurement: NWS, via the Midday Edition (Mon night, Nov 30) — a chance of rain before 10 PM, showers and thunderstorms 10 PM–1 AM, then rain; low near 47, rising to around 49 overnight</span></div></div><div class="stat"><div class="num">None</div><div class="what"><b>Restrictions on the foothill routes at the midday read</b><span>Caltrans, 12:31 PM, Mon Nov 30: no restrictions on any of the five — the morning&#8217;s R2 chain control on SR-88 over Carson Pass was lifted (CHP CAD log, 8:45 AM); SR-49, SR-124, SR-104 and SR-26 report no restrictions</span></div></div><div class="stat"><div class="num">7·1·10</div><div class="what"><b>Sierra passes: closed · chain controls · fully open</b><span>The table as carried in the Midday Edition (Mon Nov 30) — 21 crossings, Morgan Summit to Tioga, every California row re-read fresh at 12:31 PM today: the winter closures hold on SR-4, SR-108, SR-120 and Monitor Pass (7 closed); Donner Summit is the one chain-control row (I-80 truck screening at Applegate and Mogul); ten crossings read fully open, Carson Pass among them again after the morning&#8217;s lifted R2; and three Nevada-side passes are marked check-before-you-go — NDOT could not be freshly read at midday, so those rows carry their last known status with its read time stated</span></div></div></div></div>
 <div class="rcard"><div class="rcard-body"><h3>🚨 Accidents &amp; the Wire</h3><p class="meta" style="margin:0 0 4px">Sources: the CHP incident board (CAD), read by the desk each edition, and the Fiddletown Radio Network.</p><div class="stat"><div class="num">1</div><div class="what"><b>Incidents on the CHP board at the midday read</b><span>12:31 PM, Mon Nov 30 — one incident on the Stockton board: the SR-88 chain-control posting (Incident 0253), whose detail log records the control lifted at 8:45 AM; the morning&#8217;s three out-of-beat collisions have cleared, and no closure is posted</span></div></div><div class="stat"><div class="num">0</div><div class="what"><b>Collisions in the beat today</b><span>None at the midday read — the board&#8217;s only item is the lifted SR-88 chain control, not a collision</span></div></div><div class="stat"><div class="num">Cleared</div><div class="what"><b>The Shenandoah Rd dog hazard, off the board</b><span>Logged Tue Nov 24 at 5:09 PM — two large dogs in the roadway at Bell Rd; gone from the CHP board at the morning read and still off it at midday (Mon Nov 30)</span></div></div></div></div>
 <div class="rcard"><div class="rcard-body"><h3>🍇 Wine &amp; Around Town</h3><p class="meta" style="margin:0 0 4px">Counted from today&#8217;s paper (Mon Nov 30) — the sections&#8217; own cards.</p><div class="stat"><div class="num">5</div><div class="what"><b>Items in From the Tasting Room</b><span>Special winery events across the Shenandoah Valley — the Start on Steiner Holiday Open House (Sat–Sun Dec 5–6) leads, in date order; Iron Hub&#8217;s spent Black Friday item retired with its day</span></div></div><div class="stat"><div class="num">5</div><div class="what"><b>Items in Around Town</b><span>Restaurants, galleries, and town news — a horse in a Jackson bar leads; Volcano&#8217;s holiday galleries run Fridays–Sundays through Dec 20</span></div></div><div class="stat"><div class="num">2</div><div class="what"><b>Events in Today in the Foothills</b><span>Today&#8217;s cards, Mon Nov 30 — a quiet Monday: Jackson&#8217;s Tunnel of Lights and Great Christmas Light Show, both lit through Dec 31, are the day&#8217;s two in-beat events</span></div></div><div class="stat"><div class="num">Sat Dec 5</div><div class="what"><b>Next Sourdough Breakfast at Baked in Amador</b><span>The standing Saturday breakfast returns Sat Dec 5, 8:00–11:00 AM, in Volcano</span></div></div></div></div>
@@ -202,11 +219,12 @@ body img{cursor:zoom-in}
 </script>
 
 <script id="stats-live-readers">
-/* Live readership (Dave's fix, Sun Nov 29, 2026): the Readership card's
-   today / all-time figures and today's bar in the Visitors-per-day chart
-   refresh from the SAME live counter the masthead reads (the Worker's
-   /counts for the front-page path), so this page never shows a stale
-   baked snapshot to a reader who just tapped the count. The baked
+/* Live readership (Dave's fix, Sun Nov 29, 2026; chart calls updated for
+   the vertical-column charts, Mon Nov 30, 2026): the Readership card's
+   today / all-time figures and today's column in the Visitors-per-day
+   chart refresh from the SAME live counter the masthead reads (the
+   Worker's /counts for the front-page path), so this page never shows a
+   stale baked snapshot to a reader who just tapped the count. The baked
    figures are the no-script / fetch-failure fallback and stay
    edition-stamped. Preserve this block verbatim in stats rebuilds. */
 (function () {
@@ -228,91 +246,165 @@ body img{cursor:zoom-in}
           note.textContent = day + " · live count, refreshed when this page loaded";
         }
       }
-      var blocks = document.querySelectorAll(".chart-block");
-      for (var i = 0; i < blocks.length; i++) {
-        var title = blocks[i].querySelector(".chart-title");
-        if (!title || title.textContent.indexOf("Visitors per day") < 0) continue;
-        var rows = blocks[i].querySelectorAll(".bar-row");
-        if (!rows.length) break;
-        var lastNum = rows[rows.length - 1].querySelector(".bar-num");
-        if (lastNum) lastNum.textContent = c.today;
-        var mx = 0;
-        Array.prototype.forEach.call(blocks[i].querySelectorAll(".bar-num"), function (n) {
-          var v = parseInt(n.textContent, 10); if (!isNaN(v) && v > mx) mx = v;
-        });
-        if (mx > 0) Array.prototype.forEach.call(rows, function (row) {
-          var n = row.querySelector(".bar-num"), f = row.querySelector(".bar-fill");
-          var v = parseInt(n ? n.textContent : "", 10);
-          if (f && !isNaN(v)) f.style.width = Math.round(v / mx * 100) + "%";
-        });
-        break;
-      }
+      if (window.__statsDailyRedraw) window.__statsDailyRedraw(c.today);
     })
-    .then(function () { if (window.__statsCumRedraw) window.__statsCumRedraw(); })
     .catch(function () { /* baked edition figures stand */ });
 })();
 </script>
 
-<script id="stats-cum-line">
-/* Cumulative line on the Visitors-per-day chart (Dave, Sun Nov 29, 2026):
-   a running-total line overlaid on the daily bars, drawn from the bars'
-   own values (the canonical daily series as baked, with today's bar
-   live-patched by #stats-live-readers first). The line runs on its OWN
-   scale (0 to the running total) across the bar-track column; its end
-   point is labelled with the total. Redraws on resize and whenever the
-   live patch updates today's bar. Preserve verbatim in stats rebuilds. */
+<script type="application/json" id="stats-daily-data">{"days": [{"d": "Sun Nov 15", "s": "Nov 15", "v": 6, "sow": true, "partial": true}, {"d": "Mon Nov 16", "s": "Nov 16", "v": 34, "sow": false}, {"d": "Tue Nov 17", "s": "Nov 17", "v": 12, "sow": false}, {"d": "Wed Nov 18", "s": "Nov 18", "v": 9, "sow": false}, {"d": "Thu Nov 19", "s": "Nov 19", "v": 41, "sow": false}, {"d": "Fri Nov 20", "s": "Nov 20", "v": 34, "sow": false}, {"d": "Sat Nov 21", "s": "Nov 21", "v": 21, "sow": false}, {"d": "Sun Nov 22", "s": "Nov 22", "v": 24, "sow": true}, {"d": "Mon Nov 23", "s": "Nov 23", "v": 15, "sow": false}, {"d": "Tue Nov 24", "s": "Nov 24", "v": 16, "sow": false}, {"d": "Wed Nov 25", "s": "Nov 25", "v": 17, "sow": false}, {"d": "Thu Nov 26", "s": "Nov 26", "v": 17, "sow": false}, {"d": "Fri Nov 27", "s": "Nov 27", "v": 13, "sow": false}, {"d": "Sat Nov 28", "s": "Nov 28", "v": 25, "sow": false}, {"d": "Sun Nov 29", "s": "Nov 29", "v": 17, "sow": true}, {"d": "Mon Nov 30", "s": "Nov 30", "v": 14, "sow": false, "today": true}]}</script>
+<script id="stats-daily-script">
+/* Visitors charts (Jonny's rotation design, built Mon Nov 30, 2026 —
+   Dave's direction: the horizontal bars read as declining; daily counts
+   stand as VERTICAL columns, with the gold cumulative line over them).
+   Data: the baked JSON in #stats-daily-data (Analytics Buddy's canonical
+   readers-per-day series + today's baked figure, re-emitted every edition
+   by tools/build_stats_charts.py). This script draws both charts from
+   that one series: the daily chart (most recent 31 days at most, fitted
+   by pitch; date ticks every 7th column; today's column in rust; tap a
+   column to read its day — the readout defaults to today) and the weekly
+   companion (Sunday–Saturday weeks since counting began; the current
+   week is the week so far). The baked SVG inside #daily-chart /
+   #weekly-chart is the no-script fallback; this script redraws the same
+   geometry on load and again whenever the live patch supplies a fresher
+   today figure via window.__statsDailyRedraw. Totals + cumulative ONLY —
+   no new-visitors series exists (Dave's decision, Nov 30, 2026).
+   Preserve verbatim in stats rebuilds. */
 (function () {
   "use strict";
-  function findBlock() {
-    var blocks = document.querySelectorAll(".chart-block");
-    for (var i = 0; i < blocks.length; i++) {
-      var t = blocks[i].querySelector(".chart-title");
-      if (t && t.textContent.indexOf("Visitors per day") >= 0) return blocks[i];
-    }
-    return null;
+  var tag = document.getElementById("stats-daily-data");
+  if (!tag) return;
+  var DATA;
+  try { DATA = JSON.parse(tag.textContent); } catch (e) { return; }
+  var FONT = "-apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function gridStep(vmax) {
+    var steps = [5, 10, 20, 25, 50, 100, 200];
+    for (var i = 0; i < steps.length; i++) if (vmax / steps[i] <= 5) return steps[i];
+    return 500;
   }
-  function draw() {
-    var block = findBlock(); if (!block) return;
-    var rows = block.querySelectorAll(".bar-row"); if (!rows.length) return;
-    var vals = [], cum = 0, k;
-    for (k = 0; k < rows.length; k++) {
-      var n = rows[k].querySelector(".bar-num");
-      var v = parseInt(n ? n.textContent : "0", 10); if (isNaN(v)) v = 0;
-      cum += v; vals.push(cum);
+  function drawDaily() {
+    var host = document.getElementById("daily-chart"); if (!host) return;
+    var all = DATA.days, days = all.slice(-31), startIdx = all.length - days.length;
+    var n = days.length, P = 26, G = 24, T = 18, plotH = 140, A = 16;
+    var W = G + n * P + 4, H = T + plotH + A + 4;
+    var vmax = 10, seed = 0, i, v;
+    // The gold line is the FULL running total since counting began: seed it
+    // with the days that fell off the 31-day window, so its end label is the
+    // true cumulative even after the daily chart starts windowing.
+    for (i = 0; i < startIdx; i++) seed += all[i].v;
+    var cumTotal = seed;
+    for (i = 0; i < n; i++) { if (days[i].v > vmax) vmax = days[i].v; cumTotal += days[i].v; }
+    var cum = seed;
+    var step = gridStep(vmax), out = "";
+    out += '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visitors per day, vertical columns, with the cumulative reader-days line">';
+    for (var g = 0; g <= vmax; g += step) {
+      var gy = T + plotH - (g / vmax) * plotH;
+      out += '<line class="grid" x1="' + G + '" y1="' + gy.toFixed(1) + '" x2="' + (W - 2) + '" y2="' + gy.toFixed(1) + '"/>';
+      out += '<text class="tickval" x="' + (G - 4) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end">' + g + "</text>";
     }
-    if (cum <= 0) return;
-    var br = block.getBoundingClientRect();
-    var svg = block.querySelector(".cum-svg");
-    if (!svg) {
-      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("class", "cum-svg"); svg.setAttribute("aria-hidden", "true");
-      block.appendChild(svg);
-    }
-    var W = Math.round(br.width), H = Math.round(br.height);
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.setAttribute("width", W); svg.setAttribute("height", H);
     var pts = [];
-    for (k = 0; k < rows.length; k++) {
-      var tr = rows[k].querySelector(".bar-track").getBoundingClientRect();
-      var rr = rows[k].getBoundingClientRect();
-      var x = (tr.left - br.left) + (vals[k] / cum) * tr.width;
-      var y = (rr.top - br.top) + rr.height / 2;
-      pts.push([x, y]);
+    for (i = 0; i < n; i++) {
+      v = days[i].v; cum += v;
+      var cx = G + i * P + P / 2;
+      var colH = (v / vmax) * plotH;
+      var x = G + i * P + (P - 15) / 2, y = T + plotH - colH;
+      var cy = T + plotH * (1 - cum / cumTotal);
+      pts.push(cx.toFixed(1) + "," + cy.toFixed(1));
+      var cls = "col" + (days[i].today ? " today" : "") + (i === n - 1 ? " sel" : "");
+      out += '<rect class="' + cls + '" data-i="' + i + '" tabindex="0" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="15" height="' + Math.max(colH, 1.5).toFixed(1) + '" rx="2"><title>' + esc(days[i].d) + " — " + v + " readers" + (days[i].today ? " so far" : "") + "</title></rect>";
+      if ((i % 7 === 0 && n - 1 - i > 2) || i === n - 1) out += '<text class="tick" x="' + cx.toFixed(1) + '" y="' + (T + plotH + 13) + '" text-anchor="middle">' + esc(days[i].s) + "</text>";
     }
-    var NS = "http://www.w3.org/2000/svg", out = "";
-    var line = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
-    out += '<polyline class="cum-line" points="' + line + '"/>';
-    for (k = 0; k < pts.length - 1; k++) out += '<circle class="cum-dot" cx="' + pts[k][0].toFixed(1) + '" cy="' + pts[k][1].toFixed(1) + '" r="2.4"/>';
-    var last = pts[pts.length - 1];
-    out += '<circle class="cum-last" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.6"/>';
-    out += '<text class="cum-val" x="' + (last[0] - 7).toFixed(1) + '" y="' + (last[1] + 4).toFixed(1) + '" text-anchor="end">' + cum + "</text>";
-    svg.innerHTML = out;
+    out += '<line class="axis" x1="' + (G - 2) + '" y1="' + (T + plotH) + '" x2="' + (W - 2) + '" y2="' + (T + plotH) + '"/>';
+    out += '<polyline class="cum-line" points="' + pts.join(" ") + '"/>';
+    for (i = 0; i < pts.length - 1; i++) { var p = pts[i].split(","); out += '<circle class="cum-dot" cx="' + p[0] + '" cy="' + p[1] + '" r="2.4"/>'; }
+    var lp = pts[pts.length - 1].split(",");
+    out += '<circle class="cum-last" cx="' + lp[0] + '" cy="' + lp[1] + '" r="3.6"/>';
+    out += '<text class="cum-val" x="' + (parseFloat(lp[0]) - 8).toFixed(1) + '" y="' + (parseFloat(lp[1]) + 4).toFixed(1) + '" text-anchor="end">' + cumTotal + " reader-days, total</text>";
+    out += "</svg>";
+    host.innerHTML = out;
+    var rects = host.querySelectorAll("rect.col");
+    Array.prototype.forEach.call(rects, function (r) {
+      function pick() {
+        Array.prototype.forEach.call(rects, function (o) { o.classList.remove("sel"); });
+        r.classList.add("sel");
+        setDailyReadout(days[+r.getAttribute("data-i")]);
+      }
+      r.addEventListener("click", pick);
+      r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
   }
-  window.__statsCumRedraw = draw;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(draw); });
-  else requestAnimationFrame(draw);
-  var rt = null;
-  window.addEventListener("resize", function () { if (rt) clearTimeout(rt); rt = setTimeout(draw, 150); });
+  function setDailyReadout(day) {
+    var el = document.getElementById("daily-readout"); if (!el || !day) return;
+    var txt = "<b>" + esc(day.d) + "</b> — " + day.v + (day.v === 1 ? " reader" : " readers");
+    if (day.today) txt += " so far today";
+    if (day.partial) txt += " · the partial first day — counting switched on mid-afternoon";
+    el.innerHTML = txt;
+  }
+  function weeks() {
+    var out = [], cur = null;
+    DATA.days.forEach(function (day) {
+      if (!cur || day.sow) { cur = { s: day.s, d: day.d, v: 0, cur: false, days: [] }; out.push(cur); }
+      cur.v += day.v; cur.days.push(day); if (day.today) cur.cur = true;
+    });
+    return out;
+  }
+  function drawWeekly() {
+    var host = document.getElementById("weekly-chart"); if (!host) return;
+    var wks = weeks(), n = wks.length, P = 72, G = 24, T = 20, plotH = 110, A = 16;
+    var W = G + n * P + 4, H = T + plotH + A + 4;
+    var vmax = 10, i;
+    for (i = 0; i < n; i++) if (wks[i].v > vmax) vmax = wks[i].v;
+    var step = gridStep(vmax), out = "";
+    out += '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visitors per week, vertical columns">';
+    for (var g = 0; g <= vmax; g += step) {
+      var gy = T + plotH - (g / vmax) * plotH;
+      out += '<line class="grid" x1="' + G + '" y1="' + gy.toFixed(1) + '" x2="' + (W - 2) + '" y2="' + gy.toFixed(1) + '"/>';
+      out += '<text class="tickval" x="' + (G - 4) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end">' + g + "</text>";
+    }
+    for (i = 0; i < n; i++) {
+      var w = wks[i], cx = G + i * P + P / 2;
+      var colH = (w.v / vmax) * plotH;
+      var x = G + i * P + (P - 36) / 2, y = T + plotH - colH;
+      var cls = "col" + (w.cur ? " today" : "") + (w.cur ? " sel" : "");
+      out += '<rect class="' + cls + '" data-w="' + i + '" tabindex="0" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="36" height="' + Math.max(colH, 1.5).toFixed(1) + '" rx="2"><title>Week of ' + esc(w.d) + " — " + w.v + " readers" + (w.cur ? " so far" : "") + "</title></rect>";
+      out += '<text class="wk-val" x="' + cx.toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle">' + w.v + "</text>";
+      out += '<text class="tick" x="' + cx.toFixed(1) + '" y="' + (T + plotH + 13) + '" text-anchor="middle">' + esc(w.s) + "</text>";
+    }
+    out += '<line class="axis" x1="' + (G - 2) + '" y1="' + (T + plotH) + '" x2="' + (W - 2) + '" y2="' + (T + plotH) + '"/>';
+    out += "</svg>";
+    host.innerHTML = out;
+    var rects = host.querySelectorAll("rect.col");
+    Array.prototype.forEach.call(rects, function (r) {
+      function pick() {
+        Array.prototype.forEach.call(rects, function (o) { o.classList.remove("sel"); });
+        r.classList.add("sel");
+        setWeeklyReadout(wks[+r.getAttribute("data-w")]);
+      }
+      r.addEventListener("click", pick);
+      r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+  function setWeeklyReadout(w) {
+    var el = document.getElementById("weekly-readout"); if (!el || !w) return;
+    var first = w.days[0], last = w.days[w.days.length - 1];
+    var txt = "<b>Week of " + esc(first.d) + "</b> — " + w.v + (w.v === 1 ? " reader" : " readers");
+    txt += w.cur ? " so far (" + esc(first.d) + " – " + esc(last.d) + ")" : " (" + esc(first.d) + " – " + esc(last.d) + ")";
+    el.innerHTML = txt;
+  }
+  function drawAll() {
+    drawDaily(); drawWeekly();
+    var days = DATA.days;
+    setDailyReadout(days[days.length - 1]);
+    var wks = weeks();
+    setWeeklyReadout(wks[wks.length - 1]);
+  }
+  window.__statsDailyRedraw = function (todayVal) {
+    var days = DATA.days, last = days[days.length - 1];
+    if (last && last.today && typeof todayVal === "number" && !isNaN(todayVal)) last.v = todayVal;
+    drawAll();
+  };
+  drawAll();
 })();
 </script>
 </body></html>
