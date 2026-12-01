@@ -49,7 +49,7 @@ def daily_svg(days):
     vmax = max([10] + [d["v"] for d in days])
     cum_total = seed + sum(d["v"] for d in days)
     step = grid_step(vmax)
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Visitors per day, vertical columns, with the cumulative reader-days line">']
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Unique visitors per day, vertical columns, with the cumulative reader-days line">']
     g = 0
     while g <= vmax:
         gy = T + plotH - (g / vmax) * plotH
@@ -95,7 +95,7 @@ def weekly_svg(days):
     colW = max(30, min(64, P * 0.5))
     vmax = max([10] + [w["v"] for w in weeks])
     step = grid_step(vmax)
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Visitors per week, vertical columns">']
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Unique visitors per week, vertical columns">']
     g = 0
     while g <= vmax:
         gy = T + plotH - (g / vmax) * plotH
@@ -173,14 +173,14 @@ def main():
 
     fine = DAILY_FINE + (DAILY_FINE_WINDOW if len(days) > 31 else "")
     daily_block = ("<!-- stats-daily-block -->\n"
-        '<div class="chart-block" id="chart-daily"><p class="chart-title"><b>Visitors per day</b> '
+        '<div class="chart-block" id="chart-daily"><p class="chart-title"><b>Unique visitors per day</b> '
         f'<span class="meta">{fine}</span></p>'
         '<p class="cum-legend"><span class="cum-swatch"></span>Cumulative reader-days — the gold line, labeled at its end with the running total</p>'
         f'<div id="daily-chart">{dsvg}</div>'
         f'<p class="chart-readout" id="daily-readout">{readout_daily(days[-1])}</p></div>\n'
         "<!-- /stats-daily-block -->")
     weekly_block = ("<!-- stats-weekly-block -->\n"
-        '<div class="chart-block" id="chart-weekly"><p class="chart-title"><b>Visitors per week</b> '
+        '<div class="chart-block" id="chart-weekly"><p class="chart-title"><b>Unique visitors per week</b> '
         f'<span class="meta">{WEEKLY_FINE}</span></p>'
         f'<div id="weekly-chart">{wsvg}</div>'
         f'<p class="chart-readout" id="weekly-readout">{readout_weekly(weeks[-1])}</p></div>\n'
