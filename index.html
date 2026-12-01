@@ -338,6 +338,17 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
      0 fx-leaves · 1 fx-snow. Every edition build SETS the class
      from the formula — never carried forward unchanged. The
      DOM gate's rotation check carries the same formula.
+     THE TOP-EDGE LIGHTS (Dave, Tue Dec 1, 2026 — he saw them
+     on the Lenwood paper's masthead and asked for them here):
+     sixteen colored bulbs (red, gold, green, warm white) strung
+     in a swag across the very top of the masthead, twinkling on
+     the same 2.8s three-phase rhythm as Lenwood's. They are a
+     CONSTANT — part of the masthead furniture, NOT in the
+     rotation: they show in every edition, under whichever
+     weather effect the formula picks. (On Lenwood the same
+     string rides inside its seasonal fx-yule slot; here, at
+     Dave's word, it stays.) Reduced-motion readers: the bulbs
+     hold steady.
      Install: splice this whole fragment as the first child of
      <header class="masthead"> AND set the edition's fx-* class
      on that header. Editions preserve the fragment verbatim;
@@ -351,6 +362,11 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
 .masthead .fx-layer{display:none}
 .masthead.fx-leaves .fx-layer[data-fx="leaves"],
 .masthead.fx-snow .fx-layer[data-fx="snow"]{display:block}
+/* the top-edge lights — constant, not in the rotation (Dave, Dec 1, 2026) */
+.masthead .fx-top-lights{display:block}
+.masthead .fx-top-bulb{position:absolute;width:9px;height:9px;border-radius:50%;z-index:1;pointer-events:none;animation:fxTwinkle 2.8s ease-in-out infinite}
+.masthead .fx-top-bulb::before{content:'';position:absolute;left:50%;top:calc(-1 * var(--drop,6px));width:1px;height:var(--drop,6px);background:rgba(16,38,46,.4)}
+@keyframes fxTwinkle{0%,100%{opacity:.32}50%{opacity:1}}
 /* leaves */
 .masthead .fx-leaf{position:absolute;top:-26px;z-index:1;pointer-events:none;opacity:0;animation-name:fxFall;animation-timing-function:linear;animation-iteration-count:infinite}
 @keyframes fxFall{0%{transform:translate3d(0,-26px,0) rotate(0deg);opacity:0}8%{opacity:.92}25%{transform:translate3d(16px,42px,0) rotate(96deg)}50%{transform:translate3d(-12px,86px,0) rotate(184deg)}75%{transform:translate3d(14px,128px,0) rotate(268deg)}92%{opacity:.85}100%{transform:translate3d(-6px,168px,0) rotate(344deg);opacity:0}}
@@ -358,9 +374,29 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
 .masthead .fx-flake{position:absolute;top:-14px;z-index:1;pointer-events:none;border-radius:50%;background:#a9c6d8;box-shadow:0 0 3px rgba(120,155,180,.55);opacity:0;animation-name:fxSnowFall;animation-timing-function:linear;animation-iteration-count:infinite}
 @keyframes fxSnowFall{0%{transform:translate3d(0,-14px,0);opacity:0}10%{opacity:.95}30%{transform:translate3d(10px,50px,0)}55%{transform:translate3d(-8px,100px,0)}80%{transform:translate3d(8px,145px,0);opacity:.9}100%{transform:translate3d(-4px,178px,0);opacity:0}}
 @media (prefers-reduced-motion: reduce){
+  .masthead .fx-top-bulb{animation:none}
   .masthead .fx-layer[data-fx="leaves"],.masthead .fx-layer[data-fx="snow"]{display:none!important}
 }
 </style>
+<!-- THE TOP-EDGE LIGHTS — constant in every edition (Dave, Dec 1, 2026) -->
+<span class="fx-top-lights" aria-hidden="true">
+  <span class="fx-top-bulb" style="left:3%; top:2px; --drop:2px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:0s"></span>
+  <span class="fx-top-bulb" style="left:9.3%; top:6px; --drop:6px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:-0.9s"></span>
+  <span class="fx-top-bulb" style="left:15.6%; top:9px; --drop:9px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:-1.8s"></span>
+  <span class="fx-top-bulb" style="left:21.9%; top:11px; --drop:11px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:0s"></span>
+  <span class="fx-top-bulb" style="left:28.2%; top:9px; --drop:9px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:-0.9s"></span>
+  <span class="fx-top-bulb" style="left:34.5%; top:6px; --drop:6px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:-1.8s"></span>
+  <span class="fx-top-bulb" style="left:40.8%; top:2px; --drop:2px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:0s"></span>
+  <span class="fx-top-bulb" style="left:47.1%; top:5px; --drop:5px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:-0.9s"></span>
+  <span class="fx-top-bulb" style="left:53.4%; top:9px; --drop:9px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:-1.8s"></span>
+  <span class="fx-top-bulb" style="left:59.7%; top:11px; --drop:11px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:0s"></span>
+  <span class="fx-top-bulb" style="left:66%; top:9px; --drop:9px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:-0.9s"></span>
+  <span class="fx-top-bulb" style="left:72.3%; top:5px; --drop:5px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:-1.8s"></span>
+  <span class="fx-top-bulb" style="left:78.6%; top:2px; --drop:2px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:0s"></span>
+  <span class="fx-top-bulb" style="left:84.9%; top:6px; --drop:6px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:-0.9s"></span>
+  <span class="fx-top-bulb" style="left:91.2%; top:9px; --drop:9px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:-1.8s"></span>
+  <span class="fx-top-bulb" style="left:96.5%; top:4px; --drop:4px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:0s"></span>
+</span>
 <!-- EFFECT · falling leaves (fx-leaves) -->
 <span class="fx-layer" data-fx="leaves">
   <span class="fx-leaf" style="left:6%;  animation-duration:11s; animation-delay:-2s;"><svg width="15" height="19" viewBox="0 0 16 20"><path d="M8 0C13 4 14 10 8 16C2 10 3 4 8 0Z" fill="#c96a1e"/><path d="M8 16v3" stroke="#8a5a1d" stroke-width="1.4"/></svg></span>
