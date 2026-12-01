@@ -86,8 +86,13 @@ def weekly_svg(days):
             weeks.append({"s": d["s"], "d": d["d"], "v": 0, "cur": False, "days": []})
         weeks[-1]["v"] += d["v"]; weeks[-1]["days"].append(d)
         if d.get("today"): weeks[-1]["cur"] = True
-    n = len(weeks); P, G, T, plotH, A = 72, 24, 20, 110, 16
-    W, H = G + n * P + 4, T + plotH + A + 4
+    n = len(weeks); G, T, plotH, A = 24, 20, 110, 16
+    # Same viewBox width as the daily chart so weekly type renders at the
+    # daily chart's size on any screen (Dave, Nov 30, 2026); pitch spreads.
+    W = G + min(len(days), 31) * 26 + 4
+    H = T + plotH + A + 4
+    P = (W - G - 4) / n
+    colW = max(30, min(64, P * 0.5))
     vmax = max([10] + [w["v"] for w in weeks])
     step = grid_step(vmax)
     out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Visitors per week, vertical columns">']
@@ -100,10 +105,10 @@ def weekly_svg(days):
     for i, w in enumerate(weeks):
         cx = G + i * P + P / 2
         colH = (w["v"] / vmax) * plotH
-        x = G + i * P + (P - 36) / 2; y = T + plotH - colH
+        x = G + i * P + (P - colW) / 2; y = T + plotH - colH
         cls = "col" + (" today" if w["cur"] else "") + (" sel" if w["cur"] else "")
         title = f'Week of {w["d"]} — {w["v"]} readers' + (" so far" if w["cur"] else "")
-        out.append(f'<rect class="{cls}" data-w="{i}" tabindex="0" x="{f1(x)}" y="{f1(y)}" width="36" height="{f1(max(colH,1.5))}" rx="2"><title>{title}</title></rect>')
+        out.append(f'<rect class="{cls}" data-w="{i}" tabindex="0" x="{f1(x)}" y="{f1(y)}" width="{f1(colW)}" height="{f1(max(colH,1.5))}" rx="2"><title>{title}</title></rect>')
         out.append(f'<text class="wk-val" x="{f1(cx)}" y="{f1(y-5)}" text-anchor="middle">{w["v"]}</text>')
         out.append(f'<text class="tick" x="{f1(cx)}" y="{T+plotH+13}" text-anchor="middle">{w["s"]}</text>')
     out.append(f'<line class="axis" x1="{G-2}" y1="{T+plotH}" x2="{W-2}" y2="{T+plotH}"/>')
@@ -146,12 +151,18 @@ def main():
     today_pt = datetime.now(PT)
     today_val = args.today
     if today_val is None:
+        url = "https://visitor-counter.dave-5d7.workers.dev/counts?site=fiddletown-gazette&paths=%2Ffiddletown-gazette%2F"
         try:
-            with urllib.request.urlopen("https://visitor-counter.dave-5d7.workers.dev/counts?site=fiddletown-gazette&paths=%2Ffiddletown-gazette%2F", timeout=15) as r:
+            with urllib.request.urlopen(url, timeout=15) as r:
                 today_val = int(json.loads(r.read())["counts"]["/fiddletown-gazette/"]["today"])
         except Exception:
-            m = re.search(r'id="st-today">(\d+)<', STATS.read_text())
-            today_val = int(m.group(1)) if m else 0
+            try:  # the sandbox's urllib egress can fail where curl works
+                import subprocess
+                out = subprocess.run(["curl", "-s", "--max-time", "20", url], capture_output=True, text=True, timeout=30).stdout
+                today_val = int(json.loads(out)["counts"]["/fiddletown-gazette/"]["today"])
+            except Exception:
+                m = re.search(r'id="st-today">(\d+)<', STATS.read_text())
+                today_val = int(m.group(1)) if m else 0
     days.append({"d": fmt_d(today_pt), "s": fmt_s(today_pt), "v": today_val,
                  "sow": today_pt.weekday() == 6, "today": True})
 
