@@ -153,6 +153,10 @@ h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:2
 #fg-lightbox.open{display:flex}
 #fg-lightbox img{max-width:96vw;max-height:82vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
 #fg-lightbox img.camfill{height:auto;max-height:82vh;max-width:96vw}
+#fg-lb-play{display:none;position:fixed;z-index:210;transform:translate(-50%,-50%);background:#b4532a;color:#fff;border:0;border-radius:999px;padding:13px 22px;font:600 15.5px -apple-system,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#fg-lb-play:active{transform:translate(-50%,-50%) scale(.96)}
+#fg-lb-vid{display:none;width:min(96vw,145.8vh);aspect-ratio:16/9;border:0;border-radius:8px;background:#000;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+#fg-lb-vid.on{display:block}
 #fg-lb-close{position:absolute;top:14px;right:14px;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:-apple-system,system-ui,sans-serif;z-index:201;-webkit-tap-highlight-color:transparent}
 #fg-lb-close:active{transform:scale(.93)}
 #fg-lb-cap{color:#f3ead8;font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;font-style:italic;font-size:15px;line-height:1.45;text-align:center;padding:14px 22px 2px;max-width:94vw}
@@ -291,7 +295,8 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
 <style id="rc-link-style">a.readers,a.tb-readers{color:inherit;text-decoration:none;cursor:pointer}</style>
 <style id="pass-cams-style">
 #pass-cams .pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:8px}
-#pass-cams .pc-fig{margin:0}
+#pass-cams .pc-fig{margin:0;position:relative}
+#pass-cams .pc-live{position:absolute;top:8px;left:8px;background:rgba(12,10,8,.72);color:#fff;font:600 11px -apple-system,system-ui,sans-serif;letter-spacing:.06em;padding:3px 8px;border-radius:999px;pointer-events:none}
 #pass-cams .pc-fig img{width:100%;height:auto;display:block;border-radius:6px;cursor:zoom-in}
 #pass-cams .pc-fig figcaption{font-size:12px;line-height:1.45;margin-top:4px;opacity:.85}
 </style>
@@ -302,6 +307,8 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
   <span id="fg-lb-count"></span>
   <button id="fg-lb-prev" type="button" aria-label="Previous photo">‹</button>
   <img id="fg-lb-img" alt="">
+  <button id="fg-lb-play" type="button">▶ Play the live video</button>
+  <iframe id="fg-lb-vid" title="Live camera video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <button id="fg-lb-next" type="button" aria-label="Next photo">›</button>
   <div id="fg-lb-cap"></div>
   <div id="fg-lb-hint">Tap outside the photo, or the ✕, to go back · ‹ › for more photos in the piece</div>
@@ -558,8 +565,8 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
       <figure class="pc-fig"><img class="pc-still" data-base="https://cwwp2.dot.ca.gov/data/d3/cctv/image/30140/30140.jpg" src="https://cwwp2.dot.ca.gov/data/d3/cctv/image/30140/30140.jpg" alt="Echo Summit — US-50 at the summit. Caltrans CCTV still." loading="lazy"><figcaption>Echo Summit — US-50 at the summit. Caltrans CCTV still.</figcaption></figure>
       <figure class="pc-fig"><img class="pc-still" data-base="https://cwwp2.dot.ca.gov/data/d3/cctv/image/30109/30109.jpg" src="https://cwwp2.dot.ca.gov/data/d3/cctv/image/30109/30109.jpg" alt="Donner Summit — I-80 at the summit. Caltrans CCTV still." loading="lazy"><figcaption>Donner Summit — I-80 at the summit. Caltrans CCTV still.</figcaption></figure>
       <figure class="pc-fig"><img class="pc-still" data-base="https://cwwp2.dot.ca.gov/data/d3/cctv/image/30083/30083.jpg" src="https://cwwp2.dot.ca.gov/data/d3/cctv/image/30083/30083.jpg" alt="Luther Pass — US-50 at Meyers, where SR-89 climbs over the pass. Caltrans CCTV still." loading="lazy"><figcaption>Luther Pass — US-50 at Meyers, where SR-89 climbs over the pass. Caltrans CCTV still.</figcaption></figure>
-      <figure class="pc-fig"><img class="pc-still" data-base="https://i.ytimg.com/vi/IjopOQByGiY/hqdefault_live.jpg" src="https://i.ytimg.com/vi/IjopOQByGiY/hqdefault_live.jpg" alt="Ebbetts Pass — Bear Valley Summit Cam, on SR-4 below the pass. Still from Bear Valley Mountain Resort's live camera." loading="lazy"><figcaption>Ebbetts Pass — Bear Valley Summit Cam, on SR-4 below the pass. Still from Bear Valley Mountain Resort's live camera.</figcaption></figure>
-      <figure class="pc-fig"><img class="pc-still" data-base="https://i.ytimg.com/vi/RjXOWYVMqA0/hqdefault_live.jpg" src="https://i.ytimg.com/vi/RjXOWYVMqA0/hqdefault_live.jpg" alt="Sonora Pass — Dodge Ridge Summit Cam, on SR-108 below the pass. Still from Dodge Ridge Mountain Resort's live camera." loading="lazy"><figcaption>Sonora Pass — Dodge Ridge Summit Cam, on SR-108 below the pass. Still from Dodge Ridge Mountain Resort's live camera.</figcaption></figure>
+      <figure class="pc-fig"><img class="pc-still" data-base="https://i.ytimg.com/vi/IjopOQByGiY/hqdefault_live.jpg" src="https://i.ytimg.com/vi/IjopOQByGiY/hqdefault_live.jpg" alt="Ebbetts Pass — Bear Valley Summit Cam, on SR-4 below the pass. Still from Bear Valley Mountain Resort's live camera." loading="lazy"><figcaption>Ebbetts Pass — Bear Valley Summit Cam, on SR-4 below the pass. Still from Bear Valley Mountain Resort's live camera.</figcaption><span class="pc-live" aria-hidden="true">▶ LIVE VIDEO</span></figure>
+      <figure class="pc-fig"><img class="pc-still" data-base="https://i.ytimg.com/vi/RjXOWYVMqA0/hqdefault_live.jpg" src="https://i.ytimg.com/vi/RjXOWYVMqA0/hqdefault_live.jpg" alt="Sonora Pass — Dodge Ridge Summit Cam, on SR-108 below the pass. Still from Dodge Ridge Mountain Resort's live camera." loading="lazy"><figcaption>Sonora Pass — Dodge Ridge Summit Cam, on SR-108 below the pass. Still from Dodge Ridge Mountain Resort's live camera.</figcaption><span class="pc-live" aria-hidden="true">▶ LIVE VIDEO</span></figure>
     </div>
     <p class="meta">Every pass, chain control and more cameras: the Gazette's <a href="https://passes.fiddletowngazette.com/">Sierra Crest Passes tracker →</a></p>
   </div>
@@ -1506,14 +1513,18 @@ else{el.classList.remove('on');el.style.transform='translate(-50%,-70px)';}});})
 <script id="fg-lightbox-script">
 (function(){
   var lb=document.getElementById('fg-lightbox'),lbImg=document.getElementById('fg-lb-img'),lbCap=document.getElementById('fg-lb-cap'),lbClose=document.getElementById('fg-lb-close'),lbPrev=document.getElementById('fg-lb-prev'),lbNext=document.getElementById('fg-lb-next'),lbCnt=document.getElementById('fg-lb-count');
+  var lbPlay=document.getElementById('fg-lb-play'),lbVid=document.getElementById('fg-lb-vid'),currentVid=null;
+  function vidIdFor(img){var b=img.getAttribute('data-base')||img.src||'';var m=/i\.ytimg\.com\/vi\/([^/]+)\/hqdefault_live/.exec(b);return m?m[1]:null;}
+  function positionPlay(){if(!lbPlay||lbPlay.style.display==='none')return;var r=lbImg.getBoundingClientRect();if(!r.width)return;lbPlay.style.left=(r.left+r.width/2)+'px';lbPlay.style.top=(r.top+r.height/2)+'px';}
+  function stopVid(){if(lbVid){lbVid.classList.remove('on');lbVid.removeAttribute('src');}lbImg.style.display='';if(lbPlay)lbPlay.style.display='none';}
   if(!lb||!lbImg||!lbClose)return;
   var group=[],idx=0;
   function capFor(img){var fig=(img.closest?img.closest('figure'):null);if(fig){var fc=fig.querySelector('figcaption');if(fc)return fc.textContent.trim();}return img.getAttribute('alt')||'';}
   function fitFill(srcImg){var nw=srcImg.naturalWidth||lbImg.naturalWidth,nh=srcImg.naturalHeight||lbImg.naturalHeight;if(!nw||!nh)return;var mw=window.innerWidth*0.96,mh=window.innerHeight*0.82;lbImg.style.width=Math.round(Math.min(mw,mh*nw/nh))+'px';}
-  function render(){var img=group[idx];lbImg.src=img.currentSrc||img.src;var vb=img.getAttribute('data-base')||img.src||'';var fill=/i\.ytimg\.com\/vi\/[^/]+\/hqdefault_live/.test(vb);lbImg.classList.toggle('camfill',fill);lbImg.style.width='';if(fill&&(img.naturalWidth||lbImg.naturalWidth))fitFill(img);lbCap.textContent=capFor(img);var multi=group.length>1;if(lbPrev)lbPrev.style.display=multi?'block':'none';if(lbNext)lbNext.style.display=multi?'block':'none';if(lbCnt){lbCnt.style.display=multi?'block':'none';lbCnt.textContent=(idx+1)+' / '+group.length;}}
+  function render(){stopVid();var img=group[idx];lbImg.src=img.currentSrc||img.src;currentVid=vidIdFor(img);if(lbPlay){lbPlay.style.display=currentVid?'block':'none';positionPlay();}var vb=img.getAttribute('data-base')||img.src||'';var fill=/i\.ytimg\.com\/vi\/[^/]+\/hqdefault_live/.test(vb);lbImg.classList.toggle('camfill',fill);lbImg.style.width='';if(fill&&(img.naturalWidth||lbImg.naturalWidth))fitFill(img);lbCap.textContent=capFor(img);var multi=group.length>1;if(lbPrev)lbPrev.style.display=multi?'block':'none';if(lbNext)lbNext.style.display=multi?'block':'none';if(lbCnt){lbCnt.style.display=multi?'block':'none';lbCnt.textContent=(idx+1)+' / '+group.length;}}
   lbImg.addEventListener('load',function(){if(lbImg.classList.contains('camfill')&&!lbImg.style.width)fitFill(lbImg);});
   function open(img){var host=(img.closest?img.closest('.item'):null);group=host?[].slice.call(host.querySelectorAll('img')):[img];idx=group.indexOf(img);if(idx<0)idx=0;render();lb.classList.add('open');document.body.classList.add('fg-lb-lock');try{lbClose.focus();}catch(e){}}
-  function close(){lb.classList.remove('open');document.body.classList.remove('fg-lb-lock');lbImg.removeAttribute('src');lbImg.classList.remove('camfill');lbImg.style.width='';}
+  function close(){stopVid();lb.classList.remove('open');document.body.classList.remove('fg-lb-lock');lbImg.removeAttribute('src');lbImg.classList.remove('camfill');lbImg.style.width='';}
   function step(d){if(group.length<2)return;idx=(idx+d+group.length)%group.length;render();}
   document.addEventListener('click',function(e){
     var tg=e.target;
@@ -1525,6 +1536,9 @@ else{el.classList.remove('on');el.style.transform='translate(-50%,-70px)';}});})
     }
   });
   lbClose.addEventListener('click',function(e){e.stopPropagation();close();});
+  if(lbPlay)lbPlay.addEventListener('click',function(e){e.stopPropagation();if(!currentVid)return;lbVid.src='https://www.youtube.com/embed/'+currentVid+'?autoplay=1&mute=1&playsinline=1&rel=0';lbVid.classList.add('on');lbImg.style.display='none';lbPlay.style.display='none';});
+  lbImg.addEventListener('load',function(){positionPlay();});
+  window.addEventListener('resize',function(){if(lb.classList.contains('open'))positionPlay();});
   if(lbPrev)lbPrev.addEventListener('click',function(e){e.stopPropagation();step(-1);});
   if(lbNext)lbNext.addEventListener('click',function(e){e.stopPropagation();step(1);});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape'||e.keyCode===27)close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);});
