@@ -19,13 +19,15 @@ error-recovering parse, NOT a text grep) and verifies:
      text was pasted out of a JSON surface (the Gmail connector)
      without being decoded (the Nov 19, 2026 Cowboy Soup defect:
      Nan's recipe printed \u00b7, \u2014, \U0001f4da as raw text).
-  5. Masthead effect rotation (Dave, Nov 25, 2026) — when the standing
-     masthead treatment is installed (its <style id="mast-fx-style">
-     is present), the <header class="masthead …"> must carry exactly
-     one fx-* class, and it must be the effect the rotation formula
-     assigns to the page's fg-edition stamp: N = 3 × (days since
-     Fri Nov 27, 2026) + (Morning 0 · Midday 1 · Evening 2);
-     N mod 4 → fx-smoke · fx-twinkle · fx-leaves · fx-snow.
+  5. Masthead effect rotation (Dave, Nov 25, 2026; revised Dec 1,
+     2026 — Dave removed the doghouse vignette and every effect
+     anchored to it) — when the standing masthead treatment is
+     installed (its <style id="mast-fx-style"> is present), the
+     <header class="masthead …"> must carry exactly one fx-* class,
+     and it must be the effect the rotation formula assigns to the
+     page's fg-edition stamp: N = 3 × (days since Fri Nov 27, 2026)
+     + (Morning 0 · Midday 1 · Evening 2);
+     N mod 2 → 0 fx-leaves · 1 fx-snow.
      A build that carries the previous edition's class forward
      unchanged fails here — the rotation is the point.
   6. Sierra Passes table integrity — when the .passes-table is present
@@ -149,13 +151,12 @@ def check(html, label):
             y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
             ed = {"morning": 0, "midday": 1, "evening": 2}[m.group(4)]
             days = (datetime.date(y, mo, d) - datetime.date(2026, 11, 27)).days
-            pool = ["fx-smoke", "fx-twinkle", "fx-leaves", "fx-snow"]
+            # Dec 1, 2026: Dave removed the doghouse + dog; smoke, twinkle
+            # and yule were anchored to the doghouse and retired with it.
+            # The masthead-wide pair remains: N mod 2 → leaves · snow.
+            pool = ["fx-leaves", "fx-snow"]
             n = 3 * days + ed
-            if datetime.date(2026, 11, 28) <= datetime.date(y, mo, d) <= datetime.date(2026, 12, 26):
-                # Christmas season (Dave, Nov 28, 2026): a fifth effect, fx-yule, joins the pool.
-                expected = (pool + ["fx-yule"])[n % 5]
-            else:
-                expected = pool[n % 4]
+            expected = pool[n % 2]
             hm = re.search(r'<header class="([^"]*)"', html)
             classes = hm.group(1).split() if hm else []
             fx = [c for c in classes if c.startswith("fx-")]
