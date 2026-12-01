@@ -1050,6 +1050,88 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
   <p style="margin-top:8px"><b>Our sister paper:</b> in San Jose, read <a href="https://davedellaquila.github.io/lenwood-gazette/">The Lenwood Gazette</a> — the same idea, in the Santa Clara Valley.</p>
   <p style="margin-top:8px"><b>Tips:</b> no comments — send news tips to the publisher — tips address joins the colophon shortly. <b>Archive:</b> every edition is kept in the <a href="archive.html">Editions Archive</a>. New readers start with <a href="about-fiddletown.html">About Fiddletown</a> — the town, its landmarks, and how it got its name.</p>
 </footer>
+<style id="daily-q-style">
+#daily-q{max-width:760px;margin:20px auto 8px;text-align:center}
+#daily-q .dq-kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--muted,#777);margin:0}
+#daily-q .dq-yesterday{font-size:15px;margin:8px 0 0}
+#daily-q .dq-q{font-size:20px;font-weight:bold;margin:10px 0 12px}
+#daily-q .dq-choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#daily-q .dq-choice{font:inherit;font-size:16px;padding:8px 16px;border:1.5px solid var(--ink,#2b2118);border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+#daily-q .dq-choice:hover{border-color:var(--accent,#b4532a)}
+#daily-q .dq-choice[aria-pressed="true"]{background:var(--accent,#b4532a);border-color:var(--accent,#b4532a);color:#fff}
+#daily-q .dq-choice:disabled{cursor:default;opacity:.8}
+#daily-q .dq-choice[aria-pressed="true"]:disabled{opacity:1}
+#daily-q .dq-note{font-size:14px;font-style:italic;margin:10px 0 0}
+#daily-q .dq-fine{margin-top:10px}
+</style>
+<div class="card" id="daily-q" data-date="2026-12-01" data-q="1">
+  <p class="dq-kicker">The Daily Question <span class="gz-new">NEW</span></p>
+  <p class="dq-q">Real tree or artificial?</p>
+  <div class="dq-choices">
+    <button type="button" class="dq-choice" data-t="dq-01-a" aria-pressed="false">Real</button>
+    <button type="button" class="dq-choice" data-t="dq-01-b" aria-pressed="false">Artificial</button>
+    <button type="button" class="dq-choice" data-t="dq-01-c" aria-pressed="false">No tree</button>
+  </div>
+  <p class="dq-note" role="status" hidden></p>
+  <p class="meta dq-fine">A straw poll, not a ballot — one tap counts your answer. No name, no form, nothing stored but the count. Yesterday's result prints here tomorrow.</p>
+</div>
+<script id="daily-q-script">
+/* The Daily Question — one tap counts, the box locks for the day on this
+   device, and the result prints in tomorrow's box. Counting rides the
+   visitor counter's votes endpoint (target_type "section", target_id
+   dq-<NN>-<choice>, edition = the question's date), the same machinery
+   the section thumbs used; the server keeps only tallies and a salted
+   hash of the shared fg-voter marker, discarded nightly. */
+(function () {
+  "use strict";
+  var box = document.getElementById("daily-q");
+  if (!box) return;
+  var ENDPOINT = "https://visitor-counter.dave-5d7.workers.dev", SITE = "fiddletown-gazette";
+  var DATE = box.getAttribute("data-date") || "";
+  var KEY = "fg-daily-q-v1";
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  function marker() {
+    var m = null;
+    try { m = localStorage.getItem("fg-voter"); } catch (e) { /* ignore */ }
+    if (!m) {
+      if (window.crypto && crypto.getRandomValues) {
+        var a = new Uint8Array(16); crypto.getRandomValues(a);
+        m = Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      } else { m = "m" + Math.random().toString(16).slice(2) + Date.now().toString(16); }
+      try { localStorage.setItem("fg-voter", m); } catch (e) { /* ignore */ }
+    }
+    return m;
+  }
+  var note = box.querySelector(".dq-note");
+  var btns = Array.prototype.slice.call(box.querySelectorAll(".dq-choice"));
+  function lock(pick, msg) {
+    btns.forEach(function (b) {
+      b.disabled = true;
+      if (b.getAttribute("data-t") === pick) b.setAttribute("aria-pressed", "true");
+    });
+    if (note) { note.textContent = msg; note.hidden = false; }
+  }
+  var saved = lsGet(KEY, null);
+  if (saved && saved.date === DATE && saved.pick) {
+    lock(saved.pick, "Your answer is counted — the result prints here tomorrow.");
+    return;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-t");
+      lsSet(KEY, { date: DATE, pick: t });
+      lock(t, "Counted — thanks! The result prints here tomorrow.");
+      try {
+        fetch(ENDPOINT + "/vote", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ site: SITE, target_type: "section", target_id: t, edition: DATE, value: 1, marker: marker() })
+        }).catch(function () { /* the tap still counts on this device */ });
+      } catch (e) { /* ignore */ }
+    });
+  });
+})();
+</script>
 <script>
 document.getElementById('sugg-send').addEventListener('click', function(){
   var name=(document.getElementById('sugg-name').value||'').trim();
