@@ -128,14 +128,17 @@ def readout_weekly(w):
     return txt
 
 DAILY_FINE = ("Counting began Nov 15, 2026 · front-page readers per Pacific day · Sun Nov 15 is a partial first day "
-              "— the counter switched on mid-afternoon · counted in reader-days (each day&#8217;s uniques, summed) "
-              "— not a count of distinct people · The gold line is the running total — cumulative reader-days since "
-              "counting began Nov 15, 2026, on its own scale; today&#8217;s point is the day so far, like today&#8217;s "
+              "— the counter switched on mid-afternoon · Each day counts that day&#8217;s unique readers, and the gold "
+              "line adds those daily counts up into reader-days — a reader who comes every day counts once for each "
+              "day they read, so the line is a total of reading days, not a count of people · How many distinct "
+              "readers the paper has had since counting began can&#8217;t be known: the counter re-scrambles its "
+              "reader codes every day and discards them nightly, on purpose, so no one can be followed from one day "
+              "to the next · The line runs on its own scale; today&#8217;s point is the day so far, like today&#8217;s "
               "column · Tap a column to read its day")
 DAILY_FINE_WINDOW = " · Showing the most recent 31 days — the weekly chart below carries the full run, and the gold line still runs from the first day"
-WEEKLY_FINE = ("The same readers, gathered into Sunday–Saturday weeks · the first week began Sun Nov 15, 2026, the day "
-               "counting switched on · the current week is the week so far · counted in reader-days — not a count of "
-               "distinct people · Tap a column to read its week")
+WEEKLY_FINE = ("The same readers, gathered into Sunday–Saturday weeks · each week counts that week&#8217;s unique "
+               "readers — reader-days are explained with the daily chart above · the first week began Sun Nov 15, "
+               "2026, the day counting switched on · the current week is the week so far · Tap a column to read its week")
 
 def main():
     ap = argparse.ArgumentParser()
