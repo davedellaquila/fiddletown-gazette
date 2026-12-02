@@ -37,6 +37,13 @@ error-recovering parse, NOT a text grep) and verifies:
      whose row markup had been eaten by a replacement template —
      tag balance passed while the table was a header row and loose
      status text. The row count sees what balance cannot.)
+  7. The Daily Question freshness — on the front page (fg-edition
+     stamp present), the #daily-q box must be present and its
+     data-date must equal the edition stamp's own date. (The
+     Wed Dec 2, 2026 Morning build carried the launch-day box
+     forward unchanged — yesterday's question, no result — because
+     the roll-over lived only in prose. The stamp comparison sees
+     what memory cannot.)
 
 Usage: python3 tools/dom_gate.py [file-or-url ...]
 Default: index.html in the repo root. Exit 0 = PASS, 1 = FAIL.
@@ -172,6 +179,16 @@ def check(html, label):
             fails.append(f"passes table holds {len(trs)} <tr>s, expected 22 (header + 21 crossings) — row markup missing or mangled")
     if re.search(r"\\g<\d+>", body):
         fails.append("literal \\g<N> regex replacement fragment(s) in body text — a splice ran markup through a replacement template")
+    # 7. Daily Question freshness (see docstring).
+    em = re.search(r'<meta name="fg-edition" content="(\d{4}-\d{2}-\d{2})-(morning|midday|evening)"', html)
+    if em:
+        dq = re.search(r'id="daily-q" data-date="(\d{4}-\d{2}-\d{2})"', html)
+        if 'id="daily-q"' in html and not dq:
+            fails.append("daily question box present but its data-date is unreadable — the roll-over cannot be verified")
+        elif dq and dq.group(1) != em.group(1):
+            fails.append(f"daily question is stale: box data-date {dq.group(1)} != edition date {em.group(1)} — roll the box (yesterday's result line + today's question) before publishing")
+        elif not dq and 'class="grid"' in html:
+            fails.append("daily question box missing from the front page — standing furniture since Dec 1, 2026")
     if fails:
         print(f"DOM GATE FAIL — {label}")
         for f in fails:
