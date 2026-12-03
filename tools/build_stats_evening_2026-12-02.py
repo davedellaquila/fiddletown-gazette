@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+import re
+p="stats.html"
+s=open(p,encoding="utf-8").read()
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label}")
+    return new
+s=sub(r'Figures as of Wed Dec 2, 2026, about 12:30 PM PT\.','Figures as of Wed Dec 2, 2026, about 5:30 PM PT.',s,label="stamp")
+s=sub(r'<div class="num">97</div><div class="what"><b>Editions published</b>','<div class="num">98</div><div class="what"><b>Editions published</b>',s,label="editions")
+s=sub(r'<div class="num">43°</div><div class="what"><b>Tonight&#8217;s forecast low</b><span>.*?</span></div>','<div class="num">46°</div><div class="what"><b>Tonight&#8217;s forecast low</b><span>A forecast, not a measurement: NWS, via the Evening Edition (Wed night, Dec 2) — mostly cloudy, low near 46 rising to around 48 overnight, slight chance of rain late (12%); Thursday rain and possible thunderstorms, 98%</span></div>',s,flags=re.S,label="low")
+s=sub(r'<div class="num">None</div><div class="what"><b>Restrictions on the foothill routes at the midday read</b><span>.*?</span></div>','<div class="num">None</div><div class="what"><b>Restrictions on the foothill routes at the evening read</b><span>Caltrans, 5:26 PM, Wed Dec 2: no restrictions on SR-88, SR-49, SR-124 or SR-104 — the Carson Pass chain control lifted at midday stays off; SR-26&#8217;s only control is nighttime construction in San Joaquin County</span></div>',s,flags=re.S,label="restrictions")
+s=sub(r'<div class="num">7·0·11</div><div class="what"><b>Sierra passes: closed · chain controls · fully open</b><span>.*?</span></div>','<div class="num">7·0·11</div><div class="what"><b>Sierra passes: closed · chain controls · fully open</b><span>The table as carried in the Evening Edition (Wed Dec 2) — 21 crossings, Morgan Summit to Tioga, every California row re-read fresh at 5:30 PM today under the week&#8217;s full-fresh-read instruction: the winter closures hold on SR-4, SR-108, SR-120, Monitor Pass and the old Donner Pass road (7 closed); no crossing carries a chain-control row this evening, with SR-108&#8217;s open lower stretch still chained below its closure; eleven crossings read fully open; and three Nevada-side passes are marked check-before-you-go — NDOT could not be freshly read this evening, so those rows carry their last known status with its read time stated</span></div>',s,flags=re.S,label="passes")
+s=sub(r'<div class="num">6</div><div class="what"><b>Incidents on the CHP board at the midday read</b><span>.*?</span></div>','<div class="num">4</div><div class="what"><b>Incidents on the CHP board at the evening read</b><span>5:27 PM, Wed Dec 2 — four incidents on the Stockton board, all four in the beat and no chain-control posting: collisions at SR-49 / Sutter Creek Rd, SR-16 / SR-49 and SR-88 / Dufrene Rd, and a traffic hazard at SR-104 / SR-88</span></div>',s,flags=re.S,label="chp")
+s=sub(r'<div class="num">0</div><div class="what"><b>Collisions in the beat today</b><span>.*?</span></div>','<div class="num">3</div><div class="what"><b>Collisions in the beat today</b><span>Three at the evening read, all late this afternoon: no-injury collisions at SR-49 / Sutter Creek Rd (4:50 PM) and SR-88 / Dufrene Rd (5:22 PM), and an unknown-injury collision at SR-16 / SR-49 (5:00 PM); a traffic hazard at SR-104 / SR-88 (5:09 PM) stands beside them on the board</span></div>',s,flags=re.S,label="beat")
+open(p,"w",encoding="utf-8").write(s)
+print("stats ok",len(s))
