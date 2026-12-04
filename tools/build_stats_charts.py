@@ -135,7 +135,7 @@ DAILY_FINE = ("Counting began Nov 15, 2026 · front-page readers per Pacific day
               "reader codes every day and discards them nightly, on purpose, so no one can be followed from one day "
               "to the next · The line runs on its own scale; today&#8217;s point is the day so far, like today&#8217;s "
               "column · Tap a column to read its day")
-DAILY_FINE_WINDOW = " · Showing the most recent 31 days — the weekly chart below carries the full run, and the gold line still runs from the first day"
+DAILY_FINE_WINDOW = " · Showing the most recent 31 days — the gold line still runs from the first day"
 WEEKLY_FINE = ("The same readers, gathered into Sunday–Saturday weeks · each week counts that week&#8217;s unique "
                "readers — reader-days are explained with the daily chart above · the first week began Sun Nov 15, "
                "2026, the day counting switched on · the current week is the week so far · Tap a column to read its week")
@@ -172,7 +172,9 @@ def main():
     daily_svg.full = days
     windowed = days[-31:]
     dsvg, cum_total = daily_svg(windowed)
-    wsvg, weeks = weekly_svg(days)
+    # Weekly chart REMOVED at Dave's ruling, Thu Dec 3, 2026 — preserved at
+    # sections/weekly-chart.html; weekly_svg/readout_weekly below stay unused.
+    # Edition refreshes must NOT restore it (see PUBLISHING.md).
 
     fine = DAILY_FINE + (DAILY_FINE_WINDOW if len(days) > 31 else "")
     daily_block = ("<!-- stats-daily-block -->\n"
@@ -182,23 +184,16 @@ def main():
         f'<div id="daily-chart">{dsvg}</div>'
         f'<p class="chart-readout" id="daily-readout">{readout_daily(days[-1])}</p></div>\n'
         "<!-- /stats-daily-block -->")
-    weekly_block = ("<!-- stats-weekly-block -->\n"
-        '<div class="chart-block" id="chart-weekly"><p class="chart-title"><b>Unique visitors per week</b> '
-        f'<span class="meta">{WEEKLY_FINE}</span></p>'
-        f'<div id="weekly-chart">{wsvg}</div>'
-        f'<p class="chart-readout" id="weekly-readout">{readout_weekly(weeks[-1])}</p></div>\n'
-        "<!-- /stats-weekly-block -->")
-
     html = STATS.read_text()
     html, n1 = re.subn(r"<!-- stats-daily-block -->.*?<!-- /stats-daily-block -->", lambda _: daily_block, html, flags=re.S)
-    html, n2 = re.subn(r"<!-- stats-weekly-block -->.*?<!-- /stats-weekly-block -->", lambda _: weekly_block, html, flags=re.S)
+    html, n2 = re.subn(r"<!-- stats-weekly-block -->.*?<!-- /stats-weekly-block -->", "", html, flags=re.S)  # strip if a restore left one; normally absent
     data = {"days": days}
     html, n3 = re.subn(r'(<script type="application/json" id="stats-daily-data">).*?(</script>)',
                        lambda m: m.group(1) + json.dumps(data) + m.group(2), html, flags=re.S)
-    if not (n1 == n2 == n3 == 1):
-        sys.exit(f"marker replacement failed: daily={n1} weekly={n2} data={n3}")
+    if not (n1 == n3 == 1 and n2 in (0, 1)):
+        sys.exit(f"marker replacement failed: daily={n1} weekly-strip={n2} data={n3}")
     STATS.write_text(html)
-    print(f"charts rebuilt: {len(days)} days ({len(windowed)} drawn), {len(weeks)} weeks, today={today_val}, cumulative={cum_total}")
+    print(f"charts rebuilt: {len(days)} days ({len(windowed)} drawn), today={today_val}, cumulative={cum_total}")
 
 if __name__ == "__main__":
     main()
