@@ -44,6 +44,20 @@ error-recovering parse, NOT a text grep) and verifies:
      forward unchanged — yesterday's question, no result — because
      the roll-over lived only in prose. The stamp comparison sees
      what memory cannot.)
+  8. Joke / riddle / Zen no-repeat (Dave, Fri Dec 4, 2026 — after the
+     scarecrow joke printed for the fourth time) — on the front page
+     (fg-edition stamp present), today's joke and today's riddle are
+     checked against EVERY earlier entry in the shared ledger
+     (gazette-buddy/jokes-ledger.json), and today's Zen saying against
+     every earlier Gazette printing in gazette-buddy/zen-ledger.json.
+     Any match with an earlier date fails the build. (The old check
+     compared only with yesterday — repeats after a gap sailed
+     through.) Same-date matches are the day's own ledger entry and
+     pass. Note: running this gate on an old snapshot can fail check 8
+     for a joke that repeated LATER than that snapshot's own date is
+     impossible — the comparison is only against earlier dates — but
+     a snapshot whose own joke had already repeated will fail, as it
+     should.
 
 Usage: python3 tools/dom_gate.py [file-or-url ...]
 Default: index.html in the repo root. Exit 0 = PASS, 1 = FAIL.
@@ -189,6 +203,42 @@ def check(html, label):
             fails.append(f"daily question is stale: box data-date {dq.group(1)} != edition date {em.group(1)} — roll the box (yesterday's result line + today's question) before publishing")
         elif not dq and 'class="grid"' in html:
             fails.append("daily question box missing from the front page — standing furniture since Dec 1, 2026")
+    # 8. Joke / riddle / Zen full-history no-repeat (see docstring).
+    if em:
+        import json, os, html as _H
+        def _norm(t):
+            t = _H.unescape(re.sub(r"<[^>]+>", " ", t))
+            t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u2026", "...")
+            return re.sub(r"\s+", " ", t).strip().lower()
+        ed_date = em.group(1)
+        gb = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "gazette-buddy")
+        jm = re.search(r'id="joke-body">.*?<p><b>Today.s joke:</b>(.*?)</p>', html, re.S)
+        rm = re.search(r'id="riddle-body">.*?<p[^>]*><b>Today.s riddle:</b>(.*?)</p>', html, re.S)
+        zm = re.search(r'id="zen-today">\s*<p[^>]*>(.*?)</p>', html, re.S)
+        try:
+            jled = json.load(open(os.path.join(gb, "jokes-ledger.json")))["days"]
+        except Exception as e:
+            jled = None
+            fails.append(f"no-repeat check cannot run: jokes ledger unreadable ({e}) — the check is mandatory (Dave, Dec 4, 2026)")
+        if jled is not None:
+            for kind, m, field in (("joke", jm, "joke"), ("riddle", rm, "riddle")):
+                if m:
+                    today_txt = _norm(m.group(1))
+                    for e in jled:
+                        if e["date"] < ed_date and _norm(e[field]) == today_txt:
+                            fails.append(f"today's {kind} repeats the {kind} printed {e['date']} — the no-repeat ledger bars it (Dave, Dec 4, 2026); pick a fresh one and update the ledger")
+                            break
+        try:
+            zled = json.load(open(os.path.join(gb, "zen-ledger.json")))["days"]
+        except Exception as e:
+            zled = None
+            fails.append(f"no-repeat check cannot run: zen ledger unreadable ({e}) — the check is mandatory (Dave, Dec 4, 2026)")
+        if zled is not None and zm:
+            today_zen = _norm(zm.group(1)).strip('"')
+            for e in zled:
+                if any(d < ed_date for d in e.get("gazette_dates", [])) and _norm(e["saying"]).strip('"') == today_zen:
+                    fails.append(f"today's Zen saying repeats the saying printed {e['date']} — the no-repeat ledger bars it (Dave, Dec 4, 2026); flag for a fresh briefing pick")
+                    break
     if fails:
         print(f"DOM GATE FAIL — {label}")
         for f in fails:
