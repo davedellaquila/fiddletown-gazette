@@ -58,6 +58,11 @@ error-recovering parse, NOT a text grep) and verifies:
      impossible — the comparison is only against earlier dates — but
      a snapshot whose own joke had already repeated will fail, as it
      should.
+  9. Every displayed phone number is a tel: link (Dave, Sat Dec 5,
+     2026 — the Baked in Amador card printed (209) 296-4301 as plain
+     text). Any phone-shaped string in body text that is not inside
+     an <a> fails the build. Display text stays as printed; the href
+     is tel:+1<number>.
 
 Usage: python3 tools/dom_gate.py [file-or-url ...]
 Default: index.html in the repo root. Exit 0 = PASS, 1 = FAIL.
@@ -239,6 +244,24 @@ def check(html, label):
                 if any(d < ed_date for d in e.get("gazette_dates", [])) and _norm(e["saying"]).strip('"') == today_zen:
                     fails.append(f"today's Zen saying repeats the saying printed {e['date']} — the no-repeat ledger bars it (Dave, Dec 4, 2026); flag for a fresh briefing pick")
                     break
+    # 9. Every displayed phone number is a tel: link (see docstring).
+    class _Phones(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.a = 0; self.skip = 0; self.plain = []
+        def handle_starttag(self, t, attrs):
+            if t == "a": self.a += 1
+            if t in ("script", "style"): self.skip += 1
+        def handle_endtag(self, t):
+            if t == "a": self.a -= 1
+            if t in ("script", "style"): self.skip -= 1
+        def handle_data(self, d):
+            if self.skip: return
+            for m in re.finditer(r"\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}", d):
+                if not self.a: self.plain.append(m.group(0))
+    _ph = _Phones(); _ph.feed(html)
+    if _ph.plain:
+        fails.append(f"phone number(s) printed as plain text, not tel: links (Dave's rule, Dec 5, 2026): {', '.join(sorted(set(_ph.plain)))} — wrap each in <a href=\"tel:+1...\"> with the display text unchanged")
     if fails:
         print(f"DOM GATE FAIL — {label}")
         for f in fails:
