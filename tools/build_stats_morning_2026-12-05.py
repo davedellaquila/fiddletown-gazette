@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+import re
+p="stats.html"
+s=open(p,encoding="utf-8").read()
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label}")
+    return new
+
+s=sub(r'Figures as of Fri Dec 4, 2026, about 5:30 PM PT\.','Figures as of Sat Dec 5, 2026, about 6:00 AM PT.',s,label="stamp")
+s=sub(r'Window: Nov 15 – Dec 4, 2026','Window: Nov 15 – Dec 5, 2026',s,label="window")
+s=sub(r'<span>Fri Dec 4, as of the stamp above</span>','<span>Sat Dec 5, as of the stamp above</span>',s,label="today span")
+s=sub(r'<div class="num">104</div><div class="what"><b>Editions published</b>','<div class="num">105</div><div class="what"><b>Editions published</b>',s,label="editions")
+s=sub(r'Sat Oct 31 – Fri Dec 4, 2026 · morning, midday, and evening','Sat Oct 31 – Sat Dec 5, 2026 · morning, midday, and evening',s,label="editions span")
+s=sub(r'<div class="num">9h 37m</div><div class="what"><b>Daylight today</b><span>Sunrise 7:04 AM · sunset 4:42 PM · Fri Dec 4</span></div>','<div class="num">9h 36m</div><div class="what"><b>Daylight today</b><span>Sunrise 7:05 AM · sunset 4:41 PM · Sat Dec 5</span></div>',s,label="daylight")
+s=sub(r'<div class="num">5h 15m</div>','<div class="num">5h 16m</div>',s,label="daylight lost")
+s=sub(r'<div class="num">34°</div><div class="what"><b>Tonight&#8217;s forecast low</b><span>.*?</span></div>','<div class="num">36°</div><div class="what"><b>Tonight&#8217;s forecast low</b><span>A forecast, not a measurement: NWS, via the Morning Edition (Sat night, Dec 5) — mostly cloudy, low near 36</span></div>',s,flags=re.S,label="low")
+s=sub(r'<div class="num">[^<]*</div><div class="what"><b>Restrictions on the foothill routes at the (morning|evening) read</b><span>.*?</span></div>','<div class="num">Chain control on SR-88 &amp; SR-89</div><div class="what"><b>Restrictions on the foothill routes at the morning read</b><span>Caltrans, 6:01 AM, Sat Dec 5: chain control on SR-88 over Carson Pass and SR-89 over Luther Pass; SR-49, SR-124, SR-104 and SR-26 carry no restrictions in the beat</span></div>',s,flags=re.S,label="restrictions")
+s=sub(r'<div class="num">[^<]*</div><div class="what"><b>Sierra passes: closed · chain controls · fully open</b><span>.*?</span></div>','<div class="num">7·2·9</div><div class="what"><b>Sierra passes: closed · chain controls · fully open</b><span>The table as carried in the Morning Edition (Sat Dec 5) — 21 crossings, Morgan Summit to Tioga, every California row re-read fresh at 6:01 AM today under the week&#8217;s full-fresh-read instruction: the winter closures hold on SR-4, SR-108, SR-120, Monitor Pass and the old Donner Pass road (7 closed); chain control stands on two crossings — Carson Pass and Luther Pass; nine crossings read fully open; and three Nevada-side passes are marked check-before-you-go — NDOT could not be freshly read this morning, so those rows carry their last known status with its read time stated</span></div>',s,flags=re.S,label="passes wording")
+s=sub(r'<div class="num">\d+</div><div class="what"><b>Incidents on the CHP board at the (morning|evening) read</b><span>.*?</span></div>','<div class="num">0</div><div class="what"><b>Incidents on the CHP board at the morning read</b><span>6:02–6:07 AM, Sat Dec 5 — the Stockton board stood completely empty on repeated checks; no incidents anywhere on it, and no Amador / Calaveras chain-control posting</span></div>',s,flags=re.S,label="chp count")
+s=sub(r'<div class="num">\d+</div><div class="what"><b>Collisions in the beat today</b><span>.*?</span></div>','<div class="num">0</div><div class="what"><b>Collisions in the beat today</b><span>None at the morning read — the CHP board stood empty; no collision in the beat, and none anywhere on the Stockton board</span></div>',s,flags=re.S,label="beat collisions")
+s=sub(r'Counted from today&#8217;s paper \(Fri Dec 4\)','Counted from today&#8217;s paper (Sat Dec 5)',s,label="counted-from date")
+s=sub(r'<div class="num">9</div><div class="what"><b>Events in Today in the Foothills</b><span>.*?</span></div>','<div class="num">19</div><div class="what"><b>Events in Today in the Foothills</b><span>Today&#8217;s cards, Sat Dec 5 — Plymouth&#8217;s Christmas Market, the Start on Steiner Holiday Open House, Mistletoe on Main Street in Amador City, the Sutter Creek Christmas Open House and Las Posadas Walk, Amador Cars &amp; Coffee, the Saturday Sourdough Breakfast, and thirteen more across the foothills</span></div>',s,flags=re.S,label="today count")
+s=sub(r'<div class="num">Sat Dec 5</div><div class="what"><b>Next Sourdough Breakfast at Baked in Amador</b><span>.*?</span></div>','<div class="num">Today, Sat Dec 5</div><div class="what"><b>Next Sourdough Breakfast at Baked in Amador</b><span>The standing Saturday breakfast runs today, Sat Dec 5, 8:00–11:00 AM, in Volcano — and returns Sat Dec 12</span></div>',s,flags=re.S,label="sourdough")
+s=sub(r'<div class="num">19</div><div class="what"><b>Road Markers of the Day featured so far</b><span>.*?</span></div>','<div class="num">20</div><div class="what"><b>Road Markers of the Day featured so far</b><span>No. 20 — Indian Gulch, Mariposa County — ran today (Sat Dec 5); No. 19 was The Hermit of Emerald Bay</span></div>',s,flags=re.S,label="markers ledger")
+s=sub(r'<div class="num">21</div><div class="what"><b>Zen sayings published</b>','<div class="num">22</div><div class="what"><b>Zen sayings published</b>',s,label="zen ledger")
+s=sub(r'<div class="num">35</div><div class="what"><b>Daily jokes told</b>','<div class="num">36</div><div class="what"><b>Daily jokes told</b>',s,label="jokes ledger")
+s=sub(r'<div class="num">35</div><div class="what"><b>Days of publication</b><span>Sat Oct 31 – Fri Dec 4, 2026 — three editions a day and counting</span></div>','<div class="num">36</div><div class="what"><b>Days of publication</b><span>Sat Oct 31 – Sat Dec 5, 2026 — three editions a day and counting</span></div>',s,label="days ledger")
+open(p,"w",encoding="utf-8").write(s)
+print("stats ok",len(s))
