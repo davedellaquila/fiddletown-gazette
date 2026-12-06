@@ -15,6 +15,12 @@ The panel's <style id="forecast-panel-style"> block is inserted before </head> o
 If the NWS fetch fails, the script exits nonzero and leaves index.html UNTOUCHED —
 the previous panel stands (editions note the stale timestamp, per PUBLISHING.md).
 
+SNOW LINE (Dave, Dec 6, 2026): the panel's closing line is the NWS snow
+level for the point, read fresh from the grid data's snowLevel field on
+every run (see snowline_text) — a standing item in the weather coverage.
+If the grid fetch fails the line drops out; it never repeats a stale
+value.
+
 DAY PAGES (Dave, Nov 16, 2026): each panel column links to a full day page,
 wx-<YYYY-MM-DD>.html in the repo root — an hour-by-hour breakdown for that date
 (hourly temperature, precipitation chance by hour, conditions, wind), the day's
@@ -48,6 +54,7 @@ INDEX = REPO / "index.html"
 FORECAST_URL = "https://api.weather.gov/gridpoints/STO/66,60/forecast"  # Fiddletown point 38.5035,-120.7574
 HOURLY_URL = "https://api.weather.gov/gridpoints/STO/66,60/forecast/hourly"
 ALERTS_URL = "https://api.weather.gov/alerts/active?point=38.5035,-120.7574"
+GRID_URL = "https://api.weather.gov/gridpoints/STO/66,60"  # raw grid data (snowLevel lives here)
 LAT, LON = 38.5035, -120.7574
 UA = {"User-Agent": "GazetteBuddy/1.0 (dave@dellaquila.com)"}
 PT = ZoneInfo("America/Los_Angeles")
@@ -162,6 +169,7 @@ STYLE = """<style id="forecast-panel-style">
 a.fc-day{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 a.fc-day:active{background:rgba(184,134,11,.10)}
 .fc-more{font-family:-apple-system,sans-serif;font-size:9.5px;color:var(--muted,#6b6252);margin-top:2px}
+.fc-snow{font-family:-apple-system,sans-serif;font-size:11.5px;color:var(--muted,#6b6252);margin-top:8px;border-top:1px dotted var(--border,#d8cfba);padding-top:6px}
 .fc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:380px){.fc-day svg{width:28px;height:28px}.fc-temps{font-size:14px}.fc-name{font-size:10px}.fc-cond{font-size:10px}}
 </style>"""
@@ -203,7 +211,71 @@ def build_days(periods):
         days[0]["label"] = "Today"
     return days
 
-def render(days, stamp):
+def _r100(ft):
+    return int(round(ft / 100.0) * 100)
+
+
+def snowline_text(days):
+    """The SNOW LINE (Dave, Dec 6, 2026 — a standing item in the weather
+    coverage): the NWS grid data's snowLevel for the Fiddletown point,
+    fetched fresh on every run. Returns '' on any failure — the line
+    DROPS OUT rather than ever carrying a stale value forward. Phrasing
+    care: on a dry day the number is where snow WOULD fall, and the line
+    says so; Ham's Station (5,430 ft) is the reference point readers know
+    when the numbers land near it."""
+    try:
+        grid = fetch_json(GRID_URL)["properties"]["snowLevel"]["values"]
+    except Exception:
+        return ""
+    pts = []
+    for v in grid:
+        try:
+            start_s, dur_s = v["validTime"].split("/")
+            start = datetime.fromisoformat(start_s.replace("Z", "+00:00"))
+            hrs = int(re.search(r"PT(\d+)H", dur_s).group(1))
+            pts.append((start, start + timedelta(hours=hrs), v["value"] * 3.28084))
+        except Exception:
+            continue
+    if not pts:
+        return ""
+    now = datetime.now(PT)
+    aft_target = now.replace(hour=15, minute=0, second=0, microsecond=0)
+    aft = None
+    for a, b, ft in pts:
+        if a.astimezone(PT) <= aft_target < b.astimezone(PT):
+            aft = ft
+            break
+    if aft is None:
+        for a, b, ft in pts:
+            if a.astimezone(PT) <= now < b.astimezone(PT):
+                aft = ft
+                break
+    if aft is None:
+        return ""
+    t0 = now.replace(hour=18, minute=0, second=0, microsecond=0)
+    t1 = (now + timedelta(days=1)).replace(hour=6, minute=0, second=0, microsecond=0)
+    tonight = [ft for a, b, ft in pts if b.astimezone(PT) > t0 and a.astimezone(PT) < t1]
+    aft_r = _r100(aft)
+    line = f"\u2744\ufe0f Snow level around {aft_r:,} ft this afternoon"
+    ton_r = None
+    if tonight:
+        ton_r = _r100(min(tonight))
+        if ton_r < aft_r - 150:
+            line += f", dropping toward {ton_r:,} ft tonight"
+        elif ton_r > aft_r + 150:
+            line += f", climbing toward {ton_r:,} ft tonight"
+        else:
+            line += ", holding about there into tonight"
+    line += "."
+    if any(abs(x - 5430) <= 200 for x in (aft_r, ton_r) if x):
+        line += " That\u2019s right around Ham\u2019s Station (5,430 ft)."
+    pop = days[0]["pop"] if days else None
+    if not pop:
+        line += " Clear skies, though \u2014 that\u2019s where snow would fall, if any were falling."
+    return line
+
+
+def render(days, stamp, snow=""):
     cols, spoken = [], []
     for d in days:
         temps = ""
@@ -236,7 +308,9 @@ def render(days, stamp):
         f'<p class="fc-sr">{aria} Tap a day for its hour-by-hour forecast.</p>\n'
         f'<div class="fc-head"><span class="fc-title">The Outlook — Five Days</span>'
         f'<span class="fc-src">National Weather Service · {stamp}</span></div>\n'
-        f'<div class="fc-days">{"".join(cols)}</div>\n</div>\n'
+        f'<div class="fc-days">{"".join(cols)}</div>\n'
+        + (f'<p class="fc-snow">{snow}</p>\n' if snow else "")
+        + '</div>\n'
         "<!-- FORECAST:END -->")
 
 
@@ -805,7 +879,7 @@ def main():
     gen = data["properties"].get("generatedAt") or data["properties"].get("updateTime")
     stamp = datetime.fromisoformat(gen.replace("Z", "+00:00")).astimezone(PT).strftime("%a %b %-d, %-I:%M %p PT")
     days = build_days(data["properties"]["periods"])
-    panel = render(days, stamp)
+    panel = render(days, stamp, snowline_text(days))
     if dry:
         print(panel)
         return
