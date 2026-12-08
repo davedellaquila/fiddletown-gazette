@@ -200,7 +200,7 @@ a.fc-day:active{background:rgba(184,134,11,.10)}
 try{var v2=localStorage.getItem('fg-font-size-v2'),n=parseInt(localStorage.getItem('fg-font-size'),10);
 if(!v2){ if(n>=0&&n<=4){ n=Math.max(0,n-2); try{localStorage.setItem('fg-font-size',String(n));}catch(e){} } else n=0;
   try{localStorage.setItem('fg-font-size-v2','1');}catch(e){} }
-if(!(n>=0&&n<=6))n=0;document.documentElement.classList.add('fs-'+n);}catch(e){document.documentElement.classList.add('fs-0');}</script>
+if(!(n>=0))n=0;if(n>4)n=4;document.documentElement.classList.add('fs-'+n);}catch(e){document.documentElement.classList.add('fs-0');}</script>
 <style id="fsctl-style">
 /* Text-size control (Dave, Nov 5, 2026; scale REBASED the same evening at Dave's direction, then
    EXTENDED by his amendment): seven reader-chosen levels; today's "normal" is the FLOOR and the
@@ -209,12 +209,12 @@ if(!(n>=0&&n<=6))n=0;document.documentElement.classList.add('fs-'+n);}catch(e){d
    (it lands four above), with no step stretched thinner to get there. The paper's type is set in px throughout, so levels scale the whole page
    with CSS zoom on <html>; the choice persists in localStorage ('fg-font-size', scale version
    'fg-font-size-v2'). WIDENED (Dave, Fri Nov 27, 2026): the +.08 cadence felt too subtle tap to tap, so the steps now compound at about +15% a level — 1 / 1.15 / 1.32 / 1.52 / 1.75 / 2 / 2.3 — the same widened scale on both papers; the control and the persistence are unchanged. WIDENED AGAIN the same evening (Dave, Fri Nov 27, 2026): even the +15% steps felt too subtle to Dave, who asked the desk to think of older readers with really poor eyesight — the steps now compound at about +25% a level and the ladder tops out at 380%: 1 / 1.25 / 1.55 / 1.95 / 2.45 / 3.05 / 3.8. MECHANISM CHANGED (Dave, Sat Nov 28, 2026): the control now scales BODY COPY ONLY — each level sets the font-size of the content container named in the scale rules; headers, the masthead, the top bar and the tip jar keep their designed size and position at every level, so the sticky furniture and the jar crossings are never disturbed by a size change. (The whole-page CSS-zoom era, Nov 5–28, 2026, ended when the enlarged zooms broke exactly that furniture.) Standing element — preserve in every rebuild. */
-html.fs-0 :is(.grid,.footer){font-size:16px}html.fs-1 :is(.grid,.footer){font-size:20.7px}html.fs-2 :is(.grid,.footer){font-size:25.3px}html.fs-3 :is(.grid,.footer){font-size:30px}html.fs-4 :is(.grid,.footer){font-size:34.7px}html.fs-5 :is(.grid,.footer){font-size:39.3px}html.fs-6 :is(.grid,.footer){font-size:44px}
+html.fs-0 :is(.grid,.footer){font-size:16px}html.fs-1 :is(.grid,.footer){font-size:20.7px}html.fs-2 :is(.grid,.footer){font-size:25.3px}html.fs-3 :is(.grid,.footer){font-size:30px}html.fs-4 :is(.grid,.footer){font-size:34.7px}
 /* iOS TEXT AUTOSIZER — the real reason the control "didn't feel" like it worked (Dave's screenshot, Fri Nov 27, 2026, 7:51 PM: control at MAX, top bar and forecast panel enormous, the lead PARAGRAPH still at reading size). iOS Safari's automatic text-size adjustment analyzes long text blocks and re-pins them to its own idea of a readable size, quietly overriding the zoom above for exactly the text a reader reads most; short strings (buttons, labels, headlines) scale freely, which is why the chrome grew and the articles didn't. text-size-adjust:none hands sizing back to the page, so the control's zoom scales the article text like everything else. */
 html{-webkit-text-size-adjust:none;text-size-adjust:none}
  /* Feature-block pins (Dave's refinement, Sat Nov 28, 2026): composed panels, data tables, directory listings and boxed feature cards keep their designed size at every level — scaling them makes them wrap weird. Only flowing prose scales. (Named on sight by Dave: the weather block and the top summary — both already fixed, the Lead living outside the scaling container.) */
 #sierra-passes .passes-table{font-size:16px}
-html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-wrap:break-word}
+html:is(.fs-1,.fs-2,.fs-3,.fs-4) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-wrap:break-word}
 .fsctl{display:flex;align-items:center;gap:7px;flex:none}
 .fs-btn{background:none;border:none;color:var(--text);cursor:pointer;font-family:Georgia,serif;font-weight:700;line-height:1;padding:4px 2px;-webkit-tap-highlight-color:transparent}
 .fs-btn.fs-down{font-size:11px}
@@ -231,44 +231,44 @@ html.fs-1 .weatherbug{font-size:17.5px}
 html.fs-2 .weatherbug{font-size:21.3px}
 html.fs-3 .weatherbug{font-size:25.3px}
 html.fs-4 .weatherbug{font-size:29.3px}
-html.fs-5 .weatherbug{font-size:33.2px}
-html.fs-6 .weatherbug{font-size:37.1px}
+
+
 html.fs-0 #the-lead>p:not(.meta){font-size:16.0px}
 html.fs-1 #the-lead>p:not(.meta){font-size:20.7px}
 html.fs-2 #the-lead>p:not(.meta){font-size:25.3px}
 html.fs-3 #the-lead>p:not(.meta){font-size:30.0px}
 html.fs-4 #the-lead>p:not(.meta){font-size:34.7px}
-html.fs-5 #the-lead>p:not(.meta){font-size:39.3px}
-html.fs-6 #the-lead>p:not(.meta){font-size:44.0px}
+
+
 html.fs-0 .ev-body h3{font-size:17.0px}
 html.fs-1 .ev-body h3{font-size:22.0px}
 html.fs-2 .ev-body h3{font-size:26.9px}
 html.fs-3 .ev-body h3{font-size:31.9px}
 html.fs-4 .ev-body h3{font-size:36.9px}
-html.fs-5 .ev-body h3{font-size:41.8px}
-html.fs-6 .ev-body h3{font-size:46.8px}
+
+
 html.fs-0 .ev-venue{font-size:15.0px}
 html.fs-1 .ev-venue{font-size:19.4px}
 html.fs-2 .ev-venue{font-size:23.7px}
 html.fs-3 .ev-venue{font-size:28.1px}
 html.fs-4 .ev-venue{font-size:32.5px}
-html.fs-5 .ev-venue{font-size:36.8px}
-html.fs-6 .ev-venue{font-size:41.2px}
+
+
 html.fs-0 .ev-body>p:not(.meta):not(.ev-venue){font-size:15.0px}
 html.fs-1 .ev-body>p:not(.meta):not(.ev-venue){font-size:19.4px}
 html.fs-2 .ev-body>p:not(.meta):not(.ev-venue){font-size:23.7px}
 html.fs-3 .ev-body>p:not(.meta):not(.ev-venue){font-size:28.1px}
 html.fs-4 .ev-body>p:not(.meta):not(.ev-venue){font-size:32.5px}
-html.fs-5 .ev-body>p:not(.meta):not(.ev-venue){font-size:36.8px}
-html.fs-6 .ev-body>p:not(.meta):not(.ev-venue){font-size:41.2px}
+
+
 /* MARK #5 (Dave, Nov 28, 08:09 PT, provisional): the Zen saying itself scales (19px base; !important because the quote carries an inline size); the reflection prose scales as prose; the attribution line stays fixed as metadata. */
 html.fs-0 #zen-today>p:first-of-type{font-size:19px !important}
 html.fs-1 #zen-today>p:first-of-type{font-size:24.6px !important}
 html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
 html.fs-3 #zen-today>p:first-of-type{font-size:35.6px !important}
 html.fs-4 #zen-today>p:first-of-type{font-size:41.2px !important}
-html.fs-5 #zen-today>p:first-of-type{font-size:46.7px !important}
-html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
+
+
 .ev-time{font-size:14px}
 .ev-body p.meta{font-size:15px}
 </style>
@@ -316,7 +316,7 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
   <div id="fg-lb-hint">Tap outside the photo, or the ✕, to go back · ‹ › for more photos in the piece</div>
 </div>
 
-<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="background:none;border:none;font:inherit;color:inherit;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">🗞️ The Fiddletown Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="archive.html">Editions Archive</a><a href="#colophon">About</a></nav><span class="tb-tools"><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="3" aria-label="Text size level 4 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="4" aria-label="Text size level 5 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="5" aria-label="Text size level 6 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="6" aria-label="Text size level 7 of 7" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><a class="tb-readers" href="https://fiddletowngazette.com/stats.html" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today>3</span> / <span data-rc-total>418</span></a><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></span></div>
+<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="background:none;border:none;font:inherit;color:inherit;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">🗞️ The Fiddletown Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="archive.html">Editions Archive</a><a href="#colophon">About</a></nav><span class="tb-tools"><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="3" aria-label="Text size level 4 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="4" aria-label="Text size level 5 of 5" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><a class="tb-readers" href="https://fiddletowngazette.com/stats.html" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today>3</span> / <span data-rc-total>418</span></a><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></span></div>
 
 <header class="masthead fx-snow">
 <!-- ============================================================
@@ -1577,24 +1577,24 @@ else{el.classList.remove('on');el.style.transform='translate(-50%,-70px)';}});})
 
 <script id="fsctl-script">
 /* Text-size control behavior (Dave, Nov 5, 2026; scale rebased + extended the same evening —
-   level 0 is the floor at the paper's normal size and the default; seven levels climb to 1.48): small A steps down,
-   big A steps up, the seven dots show the level and jump straight to it. Level persists per
+   level 0 is the floor at the paper's normal size and the default; five levels): small A steps down,
+   big A steps up, the five dots show the level and jump straight to it. Level persists per
    reader in localStorage; a pre-rebase saved level is migrated once, size preserved. */
 (function(){
   var KEY='fg-font-size', VKEY='fg-font-size-v2', lvl=0;
   try{var v2=localStorage.getItem(VKEY), n=parseInt(localStorage.getItem(KEY),10);
     if(!v2){ if(n>=0&&n<=4) n=Math.max(0,n-2); else n=0;
       try{localStorage.setItem(KEY,String(n)); localStorage.setItem(VKEY,'1');}catch(e){} }
-    if(n>=0&&n<=6) lvl=n;}catch(e){}
+    if(n>=0) lvl=Math.min(n,4);}catch(e){}
   var root=document.documentElement;
   var dots=[].slice.call(document.querySelectorAll('.fs-dot'));
   var down=document.getElementById('fs-down'), up=document.getElementById('fs-up');
-  function apply(){ for(var i=0;i<7;i++) root.classList.remove('fs-'+i); root.classList.add('fs-'+lvl);
+  function apply(){ for(var i=0;i<5;i++) root.classList.remove('fs-'+i); root.classList.add('fs-'+lvl);
     dots.forEach(function(d,i){ d.classList.toggle('on', i<=lvl); d.setAttribute('aria-pressed', i===lvl?'true':'false'); });
-    if(down) down.disabled=(lvl===0); if(up) up.disabled=(lvl===6);
+    if(down) down.disabled=(lvl===0); if(up) up.disabled=(lvl===4);
     try{localStorage.setItem(KEY,String(lvl));}catch(e){} }
   if(down) down.addEventListener('click',function(){ if(lvl>0){lvl--; apply();} });
-  if(up) up.addEventListener('click',function(){ if(lvl<6){lvl++; apply();} });
+  if(up) up.addEventListener('click',function(){ if(lvl<4){lvl++; apply();} });
   dots.forEach(function(d,i){ d.addEventListener('click',function(){ lvl=i; apply(); }); });
   apply();
 })();

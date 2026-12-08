@@ -52,16 +52,16 @@ tr.wx-now td{background:rgba(184,134,11,.13)}
 try{var v2=localStorage.getItem('fg-font-size-v2'),n=parseInt(localStorage.getItem('fg-font-size'),10);
 if(!v2){ if(n>=0&&n<=4){ n=Math.max(0,n-2); try{localStorage.setItem('fg-font-size',String(n));}catch(e){} } else n=0;
   try{localStorage.setItem('fg-font-size-v2','1');}catch(e){} }
-if(!(n>=0&&n<=6))n=0;document.documentElement.classList.add('fs-'+n);}catch(e){document.documentElement.classList.add('fs-0');}</script>
+if(!(n>=0))n=0;if(n>4)n=4;document.documentElement.classList.add('fs-'+n);}catch(e){document.documentElement.classList.add('fs-0');}</script>
 <style id="fsctl-style">
 /* Text-size control — the front page's, transplanted (Dave's amendment, Fri Dec 4, 2026): the same
    seven levels, the same ladder, the same saved preference ('fg-font-size' / 'fg-font-size-v2'), so a
    reader's front-page size is this page's size and the control here writes the same key. On this
    standing page the scaling container is <main> (+ the footer); the top bar and masthead keep their
    designed size, exactly as on the front page. */
-html.fs-0 :is(.wrap,footer){font-size:16px}html.fs-1 :is(.wrap,footer){font-size:20.7px}html.fs-2 :is(.wrap,footer){font-size:25.3px}html.fs-3 :is(.wrap,footer){font-size:30px}html.fs-4 :is(.wrap,footer){font-size:34.7px}html.fs-5 :is(.wrap,footer){font-size:39.3px}html.fs-6 :is(.wrap,footer){font-size:44px}
+html.fs-0 :is(.wrap,footer){font-size:16px}html.fs-1 :is(.wrap,footer){font-size:20.7px}html.fs-2 :is(.wrap,footer){font-size:25.3px}html.fs-3 :is(.wrap,footer){font-size:30px}html.fs-4 :is(.wrap,footer){font-size:34.7px}
 html{-webkit-text-size-adjust:none;text-size-adjust:none}
-html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.wrap,footer) :is(p,li,td,div,blockquote,a){overflow-wrap:break-word}
+html:is(.fs-1,.fs-2,.fs-3,.fs-4) :is(.wrap,footer) :is(p,li,td,div,blockquote,a){overflow-wrap:break-word}
 .fsctl{display:flex;align-items:center;gap:7px;flex:none}
 .fs-btn{background:none;border:none;color:var(--text);cursor:pointer;font-family:Georgia,serif;font-weight:700;line-height:1;padding:4px 2px;-webkit-tap-highlight-color:transparent}
 .fs-btn.fs-down{font-size:11px}
@@ -74,7 +74,7 @@ html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.wrap,footer) :is(p,li,td,div,b
 </style>
 </head>
 <body>
-<div class="topbar"><span class="brand">🗞️ The Fiddletown Gazette</span><a href="index.html">← Front page</a><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="3" aria-label="Text size level 4 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="4" aria-label="Text size level 5 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="5" aria-label="Text size level 6 of 7" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="6" aria-label="Text size level 7 of 7" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div></div>
+<div class="topbar"><span class="brand">🗞️ The Fiddletown Gazette</span><a href="index.html">← Front page</a><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="3" aria-label="Text size level 4 of 5" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="4" aria-label="Text size level 5 of 5" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div></div>
 <div class="wrap">
 <p class="kicker">🌦️ The Weather Desk — Hour by Hour</p>
 <h1>Saturday, December 5, 2026</h1>
@@ -103,24 +103,24 @@ html:is(.fs-1,.fs-2,.fs-3,.fs-4,.fs-5,.fs-6) :is(.wrap,footer) :is(p,li,td,div,b
 <script async src="https://visitor-counter.dave-5d7.workers.dev/beacon.js" data-site="fiddletown-gazette"></script>
 <script id="fsctl-script">
 /* Text-size control behavior (Dave, Nov 5, 2026; scale rebased + extended the same evening —
-   level 0 is the floor at the paper's normal size and the default; seven levels climb to 1.48): small A steps down,
-   big A steps up, the seven dots show the level and jump straight to it. Level persists per
+   level 0 is the floor at the paper's normal size and the default; five levels): small A steps down,
+   big A steps up, the five dots show the level and jump straight to it. Level persists per
    reader in localStorage; a pre-rebase saved level is migrated once, size preserved. */
 (function(){
   var KEY='fg-font-size', VKEY='fg-font-size-v2', lvl=0;
   try{var v2=localStorage.getItem(VKEY), n=parseInt(localStorage.getItem(KEY),10);
     if(!v2){ if(n>=0&&n<=4) n=Math.max(0,n-2); else n=0;
       try{localStorage.setItem(KEY,String(n)); localStorage.setItem(VKEY,'1');}catch(e){} }
-    if(n>=0&&n<=6) lvl=n;}catch(e){}
+    if(n>=0) lvl=Math.min(n,4);}catch(e){}
   var root=document.documentElement;
   var dots=[].slice.call(document.querySelectorAll('.fs-dot'));
   var down=document.getElementById('fs-down'), up=document.getElementById('fs-up');
-  function apply(){ for(var i=0;i<7;i++) root.classList.remove('fs-'+i); root.classList.add('fs-'+lvl);
+  function apply(){ for(var i=0;i<5;i++) root.classList.remove('fs-'+i); root.classList.add('fs-'+lvl);
     dots.forEach(function(d,i){ d.classList.toggle('on', i<=lvl); d.setAttribute('aria-pressed', i===lvl?'true':'false'); });
-    if(down) down.disabled=(lvl===0); if(up) up.disabled=(lvl===6);
+    if(down) down.disabled=(lvl===0); if(up) up.disabled=(lvl===4);
     try{localStorage.setItem(KEY,String(lvl));}catch(e){} }
   if(down) down.addEventListener('click',function(){ if(lvl>0){lvl--; apply();} });
-  if(up) up.addEventListener('click',function(){ if(lvl<6){lvl++; apply();} });
+  if(up) up.addEventListener('click',function(){ if(lvl<4){lvl++; apply();} });
   dots.forEach(function(d,i){ d.addEventListener('click',function(){ lvl=i; apply(); }); });
   apply();
 })();
