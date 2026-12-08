@@ -145,7 +145,7 @@ h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:2
 @media (prefers-reduced-motion: reduce){.ticker-fade .chev{animation:none}}
 @media (max-width:640px){.ticker-slug{display:none}.ticker-item{font-size:12.5px}}
 [id]{scroll-margin-top:112px}
-@media (max-width:640px){[id]{scroll-margin-top:160px}}
+@media (max-width:640px){[id]{scroll-margin-top:52px}}
 </style>
 
 <style id="fg-lightbox-style">
@@ -301,6 +301,7 @@ html.fs-6 #zen-today>p:first-of-type{font-size:52.2px !important}
 #pass-cams .pc-fig img{width:100%;height:auto;display:block;border-radius:6px;cursor:zoom-in}
 #pass-cams .pc-fig figcaption{font-size:12px;line-height:1.45;margin-top:4px;opacity:.85}
 </style>
+<style id="phone-strip">@media (max-width:640px){.topbar{position:static}#toc{position:sticky;top:0}}</style>
 </head>
 <body>
 <div id="fg-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -1216,7 +1217,7 @@ document.getElementById('sugg-send').addEventListener('click', function(){
 (function(){
   var toc=document.getElementById('toc'), list=document.getElementById('toc-list'); if(!toc||!list) return;
   var topbar=document.querySelector('.topbar');
-  function stickTop(){ if(topbar) toc.style.top=topbar.offsetHeight+'px'; }
+  function stickTop(){ if(topbar) toc.style.top=(window.getComputedStyle(topbar).position==='sticky'?topbar.offsetHeight:0)+'px'; }
   stickTop(); window.addEventListener('resize',stickTop);
   var fl=document.getElementById('ticker-fade-l'), fr=document.getElementById('ticker-fade-r');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1369,7 +1370,7 @@ document.getElementById('sugg-send').addEventListener('click', function(){
      reaches the top of the screen. */
   function spyLine(){
     var tb=document.querySelector('.topbar'), tc=document.getElementById('toc');
-    var h=(tb?tb.offsetHeight:52)+(tc?tc.offsetHeight:40)+2;
+    var h=((tb&&window.getComputedStyle(tb).position==='sticky')?tb.offsetHeight:0)+(tc?tc.offsetHeight:40)+2;
     return h>40&&h<320?h:150;
   }
   function currentSection(y){
