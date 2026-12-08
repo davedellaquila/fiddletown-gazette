@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+import re
+p="stats.html"
+s=open(p,encoding="utf-8").read()
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label}")
+    return new
+s=sub(r'Figures as of Mon Dec 7, 2026, about 12:30 PM PT\.','Figures as of Mon Dec 7, 2026, about 5:30 PM PT.',s,label="stamp")
+s=sub(r'<div class="num">112</div><div class="what"><b>Editions published</b>','<div class="num">113</div><div class="what"><b>Editions published</b>',s,label="editions")
+s=sub(r'A forecast, not a measurement: NWS, via the Midday Edition \(Mon night, Dec 7\) — clear, low near 39','A forecast, not a measurement: NWS, via the Evening Edition (Mon night, Dec 7) — clear, low near 39',s,label="low")
+s=sub(r'<div class="num">[^<]*</div><div class="what"><b>Restrictions on the foothill routes at the midday read</b><span>.*?</span></div>','<div class="num">No chain control anywhere on the crest</div><div class="what"><b>Restrictions on the foothill routes at the evening read</b><span>Caltrans, 5:26 PM, Mon Dec 7: no chain control stands anywhere on the crest — Luther Pass&#8217;s one-way maintenance window at the Alpine/El Dorado County line ended at 4:00 PM today; SR-88 over Carson Pass stands open with no restrictions; SR-49, SR-124, SR-104 and SR-26 carry no restrictions in the beat</span></div>',s,flags=re.S,label="restrictions")
+s=sub(r'<div class="num">[^<]*</div><div class="what"><b>Sierra passes: closed · chain controls · fully open</b><span>.*?</span></div>','<div class="num">7·0·11</div><div class="what"><b>Sierra passes: closed · chain controls · fully open</b><span>The table as carried in the Evening Edition (Mon Dec 7) — 21 crossings, Morgan Summit to Tioga, refreshed from the evening Caltrans reads of every California crossing route: the winter closures hold on SR-4, SR-108, SR-120, Monitor Pass and the old Donner Pass road (7 closed); no crossing carries chain control this evening; eleven crossings read fully open, Carson Pass among them; and three Nevada-side passes are marked check-before-you-go — NDOT could not be freshly read this evening, so those rows carry their last known status with its read time stated</span></div>',s,flags=re.S,label="passes")
+s=sub(r'<div class="num">\d+</div><div class="what"><b>Incidents on the CHP board at the midday read</b><span>.*?</span></div>','<div class="num">5</div><div class="what"><b>Incidents on the CHP board at the evening read</b><span>5:26 PM, Mon Dec 7 — five incidents on the Stockton board: a traffic hazard on Latrobe Rd at Lorentz Rd in Amador (a vehicle part in a ditch, one-way traffic control in place), a traffic hazard at Cheyenne Rd / Copper Cove Dr and a no-injury hit-and-run at Lakeside Dr, both in the San Andreas area, a collision of unknown injury on Lower Sacramento Rd in Stockton, and construction assistance on SR-4 at Farmington; no chain-control posting for the Amador patch</span></div>',s,flags=re.S,label="chp")
+s=sub(r'<div class="num">\d+</div><div class="what"><b>Collisions in the beat today</b><span>.*?</span></div>','<div class="num">0</div><div class="what"><b>Collisions in the beat today</b><span>None at the evening read — the board&#8217;s one Amador item is a traffic hazard on Latrobe Rd (a vehicle part in a ditch and part in the roadway), not a collision; the board&#8217;s one collision stands in Stockton, outside the beat</span></div>',s,flags=re.S,label="collisions")
+open(p,"w",encoding="utf-8").write(s)
+print("stats ok",len(s))
