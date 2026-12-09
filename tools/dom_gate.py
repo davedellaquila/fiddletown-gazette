@@ -198,16 +198,8 @@ def check(html, label):
             fails.append(f"passes table holds {len(trs)} <tr>s, expected 22 (header + 21 crossings) — row markup missing or mangled")
     if re.search(r"\\g<\d+>", body):
         fails.append("literal \\g<N> regex replacement fragment(s) in body text — a splice ran markup through a replacement template")
-    # 7. Daily Question freshness (see docstring).
+    # 7. RETIRED Dec 9, 2026 — the Daily Question closed by Dave's ruling (Dec 8, 2026); the box was removed in the Wed Dec 9 Morning build, so there is no freshness check to run. (The edition-meta read stays: check 8 uses it.)
     em = re.search(r'<meta name="fg-edition" content="(\d{4}-\d{2}-\d{2})-(morning|midday|evening)"', html)
-    if em:
-        dq = re.search(r'id="daily-q" data-date="(\d{4}-\d{2}-\d{2})"', html)
-        if 'id="daily-q"' in html and not dq:
-            fails.append("daily question box present but its data-date is unreadable — the roll-over cannot be verified")
-        elif dq and dq.group(1) != em.group(1):
-            fails.append(f"daily question is stale: box data-date {dq.group(1)} != edition date {em.group(1)} — roll the box (yesterday's result line + today's question) before publishing")
-        elif not dq and 'class="grid"' in html:
-            fails.append("daily question box missing from the front page — standing furniture since Dec 1, 2026")
     # 8. Joke / riddle / Zen full-history no-repeat (see docstring).
     if em:
         import json, os, html as _H
