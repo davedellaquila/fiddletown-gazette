@@ -1,0 +1,12 @@
+# Midday Edition — Sun Dec 13, 2026 — report
+- NWS (12:31 PM): no alerts; sunny high 50; tonight patchy fog 11 PM–midnight then clear, low 36 (morning said clear/37 — updated).
+- CHP CAD Stockton (browser, board updated 12:31:15 PM): 2 incidents — traffic hazard Fiddletown Rd / Silver Oak Ln, Amador area, 12:08 PM, log detail "I/O LN", unit assigned 12:20 PM, CHP-printed coords 38.482911,-120.812799 used for the pinned Maps link (leads the Safety Wire); traffic hazard N Wilson Way / Sanguinetti Ln, Stockton, 12:12 PM. No chain-control postings.
+- Caltrans 12:31 PM: SR-88 open no restrictions; SR-49/124/104/26/16 clear; I-80 open, brake check + fog advisories far west; winter closures SR-4/108/120/Monitor; SR-4 lower chains except 4WD. All 21 passes rows retimed to 12:31 PM; tally unchanged 7 closed / 0 chain / 12 open / 2 check.
+- Events DB feed: 524 rows read at midday. Changes vs morning feed: + Christmas A Cappella at Crush Pizzeria (Sun Dec 20, 3 PM, Plymouth) — added to The Week Ahead Dec 20 line in time order; − Wine Dinner with Chaim & Elisheva of Di Arie Winery (past Dec 9 record; no listing impact). Today's feed set unchanged — 11 cards carried with midday tense updates.
+- Discovery sweep: public calendars not separately swept this run beyond the DB feed comparison — no FOR EVENTS BUDDY items claimed. (Gap noted honestly, same as Morning.)
+- Community Wire: quiet at midday check.
+- History + Star Chart + Marker No. 28 + Zen carried forward unchanged from Morning. Album of the Day: morning's carry-forward (Dec 12 Zero 7) stands — Dec 13 pick still not in hand. GAP carried.
+- Forecast panel: spliced fresh (NWS generated 12:30 PM PT).
+- Stats: refreshed; charts rebuilt (today=6 at build, cumulative 471); passes tally 7·0·12; CHP card now records the in-beat hazard.
+- DOM gate PASS (fx-snow, per rotation formula for midday).
+- Sierra passes full-fresh clause expired Dec 6; CA routes still re-read fresh 12:31 PM. NDOT rows carry last known with read times stated.
