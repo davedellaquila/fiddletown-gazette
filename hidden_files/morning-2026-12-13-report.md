@@ -1,0 +1,17 @@
+# Morning Edition — Sun Dec 13, 2026 — report
+- NWS: no alerts; sunny high 50, clear tonight low 37 (checked 6:00 AM).
+- CHP CAD Stockton (browser, board updated 6:01:03 AM): 2 incidents, neither in beat — I-5 S / French Camp Rd, Stockton (unknown injury, 5:33 AM); I-205 E / Mountain House Pkwy, Tracy (minor injury, 4:23 AM, cleared 6:01 AM).
+- Caltrans 6:01 AM: SR-88 open no restrictions; SR-49/124/104/26/16 clear; I-80 open, brake check + fog advisories far west; winter closures SR-4/108/120/Monitor; SR-4 lower chains except 4WD.
+- Events DB feed: 524 rows read. Today in beat: 9 cards + 2 season light-display cards = 11. Week Ahead Dec 14–20 built from feed only, starts tomorrow.
+- Discovery sweep: public calendars were not separately swept this run beyond the DB feed comparison — no FOR EVENTS BUDDY items are claimed. (Gap noted honestly.)
+- Community Wire: quiet; gingerbread item retired (dated event passed).
+- Zen: briefing pick "Knock on the sky and listen to the sound." — Zen proverb (2026-12-13 un-tagged log entry).
+- History: no local Dec 13 item verified — box says so; Drake 1577 / Tasman 1642 / Gore 2000. Staged history/2026-12-13.md.
+- Marker: No. 28 Rowe Saw Mill (Nevada County), markers-next.json squared with ledger (n=28); plaque verbatim from staged record; no story field, plaque-only; ledger appended in gazette-buddy repo.
+- Star Chart: sky/2026-12-13.png generated; Saturn evening, moon waxing crescent 19%, moonset 9:01 PM, Geminid peak tonight. Staged sky/2026-12-13.md.
+- Almanac: sunrise 7:12 AM, sunset 4:43 PM, day 347.
+- Forecast panel: spliced fresh (NWS generated 6:03 AM PT).
+- Stats: refreshed; charts rebuilt (today=2 at build, cumulative 467); passes tally 7 closed / 0 chain / 12 open / 2 check.
+- Album of the Day: Dec 13 pick not in hand at build time — Dec 12 pick (Zero 7) carried forward unchanged. GAP.
+- Sierra passes full-fresh clause expired Dec 6; CA routes still re-read fresh 6:01 AM. NDOT rows carry last known with read times stated.
+- DOM gate PASS (fx-leaves).
