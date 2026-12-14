@@ -1,0 +1,333 @@
+{
+ "alerts": {
+  "@context": {
+   "@version": "1.1"
+  },
+  "type": "FeatureCollection",
+  "features": [],
+  "title": "Current watches, warnings, and advisories for 38.5035 N, 120.7574 W",
+  "updated": "2026-12-10T01:25:09+00:00"
+ },
+ "forecast_periods": [
+  {
+   "number": 1,
+   "name": "This Afternoon",
+   "startTime": "2026-12-09T17:00:00-08:00",
+   "endTime": "2026-12-09T18:00:00-08:00",
+   "isDaytime": true,
+   "temperature": 59,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "1 mph",
+   "windDirection": "ENE",
+   "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
+   "shortForecast": "Sunny",
+   "detailedForecast": "Sunny. High near 59, with temperatures falling to around 53 in the afternoon. East northeast wind around 1 mph."
+  },
+  {
+   "number": 2,
+   "name": "Tonight",
+   "startTime": "2026-12-09T18:00:00-08:00",
+   "endTime": "2026-12-10T06:00:00-08:00",
+   "isDaytime": false,
+   "temperature": 44,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "3 mph",
+   "windDirection": "E",
+   "icon": "https://api.weather.gov/icons/land/night/skc?size=medium",
+   "shortForecast": "Clear",
+   "detailedForecast": "Clear, with a low around 44. East wind around 3 mph."
+  },
+  {
+   "number": 3,
+   "name": "Thursday",
+   "startTime": "2026-12-10T06:00:00-08:00",
+   "endTime": "2026-12-10T18:00:00-08:00",
+   "isDaytime": true,
+   "temperature": 61,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 1
+   },
+   "windSpeed": "3 mph",
+   "windDirection": "SSE",
+   "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+   "shortForecast": "Sunny",
+   "detailedForecast": "Sunny. High near 61, with temperatures falling to around 53 in the afternoon. South southeast wind around 3 mph."
+  },
+  {
+   "number": 4,
+   "name": "Thursday Night",
+   "startTime": "2026-12-10T18:00:00-08:00",
+   "endTime": "2026-12-11T06:00:00-08:00",
+   "isDaytime": false,
+   "temperature": 43,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 12
+   },
+   "windSpeed": "3 mph",
+   "windDirection": "SSE",
+   "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
+   "shortForecast": "Partly Cloudy",
+   "detailedForecast": "Partly cloudy, with a low around 43. South southeast wind around 3 mph."
+  },
+  {
+   "number": 5,
+   "name": "Friday",
+   "startTime": "2026-12-11T06:00:00-08:00",
+   "endTime": "2026-12-11T18:00:00-08:00",
+   "isDaytime": true,
+   "temperature": 50,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 12
+   },
+   "windSpeed": "1 to 7 mph",
+   "windDirection": "WNW",
+   "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
+   "shortForecast": "Mostly Sunny",
+   "detailedForecast": "Mostly sunny, with a high near 50. West northwest wind 1 to 7 mph."
+  },
+  {
+   "number": 6,
+   "name": "Friday Night",
+   "startTime": "2026-12-11T18:00:00-08:00",
+   "endTime": "2026-12-12T06:00:00-08:00",
+   "isDaytime": false,
+   "temperature": 36,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "2 to 6 mph",
+   "windDirection": "NE",
+   "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+   "shortForecast": "Mostly Clear then Areas Of Frost",
+   "detailedForecast": "Areas of frost after 1am. Mostly clear, with a low around 36."
+  },
+  {
+   "number": 7,
+   "name": "Saturday",
+   "startTime": "2026-12-12T06:00:00-08:00",
+   "endTime": "2026-12-12T18:00:00-08:00",
+   "isDaytime": true,
+   "temperature": 48,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "3 mph",
+   "windDirection": "WNW",
+   "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+   "shortForecast": "Areas Of Frost then Sunny",
+   "detailedForecast": "Areas of frost before 9am. Sunny, with a high near 48."
+  },
+  {
+   "number": 8,
+   "name": "Saturday Night",
+   "startTime": "2026-12-12T18:00:00-08:00",
+   "endTime": "2026-12-13T06:00:00-08:00",
+   "isDaytime": false,
+   "temperature": 34,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "3 mph",
+   "windDirection": "NE",
+   "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+   "shortForecast": "Mostly Clear then Areas Of Frost",
+   "detailedForecast": "Areas of frost between 1am and 2am. Mostly clear, with a low around 34."
+  },
+  {
+   "number": 9,
+   "name": "Sunday",
+   "startTime": "2026-12-13T06:00:00-08:00",
+   "endTime": "2026-12-13T18:00:00-08:00",
+   "isDaytime": true,
+   "temperature": 50,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "3 mph",
+   "windDirection": "WSW",
+   "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+   "shortForecast": "Sunny",
+   "detailedForecast": "Sunny, with a high near 50."
+  },
+  {
+   "number": 10,
+   "name": "Sunday Night",
+   "startTime": "2026-12-13T18:00:00-08:00",
+   "endTime": "2026-12-14T06:00:00-08:00",
+   "isDaytime": false,
+   "temperature": 37,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "2 mph",
+   "windDirection": "NE",
+   "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+   "shortForecast": "Mostly Clear",
+   "detailedForecast": "Mostly clear, with a low around 37."
+  },
+  {
+   "number": 11,
+   "name": "Monday",
+   "startTime": "2026-12-14T06:00:00-08:00",
+   "endTime": "2026-12-14T18:00:00-08:00",
+   "isDaytime": true,
+   "temperature": 53,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "3 mph",
+   "windDirection": "SSE",
+   "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+   "shortForecast": "Sunny",
+   "detailedForecast": "Sunny, with a high near 53."
+  },
+  {
+   "number": 12,
+   "name": "Monday Night",
+   "startTime": "2026-12-14T18:00:00-08:00",
+   "endTime": "2026-12-15T06:00:00-08:00",
+   "isDaytime": false,
+   "temperature": 39,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "2 mph",
+   "windDirection": "E",
+   "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+   "shortForecast": "Mostly Clear",
+   "detailedForecast": "Mostly clear, with a low around 39."
+  },
+  {
+   "number": 13,
+   "name": "Tuesday",
+   "startTime": "2026-12-15T06:00:00-08:00",
+   "endTime": "2026-12-15T18:00:00-08:00",
+   "isDaytime": true,
+   "temperature": 56,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "2 mph",
+   "windDirection": "NNW",
+   "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+   "shortForecast": "Sunny",
+   "detailedForecast": "Sunny, with a high near 56."
+  },
+  {
+   "number": 14,
+   "name": "Tuesday Night",
+   "startTime": "2026-12-15T18:00:00-08:00",
+   "endTime": "2026-12-16T06:00:00-08:00",
+   "isDaytime": false,
+   "temperature": 41,
+   "temperatureUnit": "F",
+   "temperatureTrend": null,
+   "probabilityOfPrecipitation": {
+    "unitCode": "wmoUnit:percent",
+    "value": 0
+   },
+   "windSpeed": "2 mph",
+   "windDirection": "NE",
+   "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+   "shortForecast": "Mostly Clear",
+   "detailedForecast": "Mostly clear, with a low around 41."
+  }
+ ],
+ "forecast_generated": "2026-12-10T01:26:46+00:00",
+ "snowLevel": [
+  {
+   "validTime": "2026-12-09T15:00:00+00:00/PT3H",
+   "value": 2232.0504
+  },
+  {
+   "validTime": "2026-12-09T18:00:00+00:00/PT3H",
+   "value": 2320.1376
+  },
+  {
+   "validTime": "2026-12-09T21:00:00+00:00/PT3H",
+   "value": 2352.1416
+  },
+  {
+   "validTime": "2026-12-10T00:00:00+00:00/PT3H",
+   "value": 2384.1456
+  },
+  {
+   "validTime": "2026-12-10T03:00:00+00:00/PT3H",
+   "value": 2399.9952
+  },
+  {
+   "validTime": "2026-12-10T06:00:00+00:00/PT3H",
+   "value": 2392.0704
+  },
+  {
+   "validTime": "2026-12-10T09:00:00+00:00/PT3H",
+   "value": 2360.0664
+  },
+  {
+   "validTime": "2026-12-10T12:00:00+00:00/PT3H",
+   "value": 2320.1376
+  }
+ ],
+ "caltrans": {
+  "4": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('4')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 4 [IN THE CENTRAL CALIFORNIA AREA] Is closed from the Mt Reba Turnoff to 7.2 mi west of the Jct of SR 89 /Ebbetts Pass/ (Alpine Co) - For the winter - Motorists are advised to use an alternate route Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Cottage Springs (Calaveras Co) to the Mt Reba Turnoff (Alpine Co) Please research chain control locations as Caltrans is currently working to update chain control descriptions for consistency with quickmap.dot.ca.gov 1-way controlled traffic at various locations from the Jct of SR 99 /in Stockton/ (San Joaquin Co) to 7.2 mi east of the San Joaquin/Stanislaus Co Line from 1900 hrs each night to 0700 hrs each morning Tuesday thru Friday thru 12/11/26 - Due to construction &#160; &#160; -->",
+  "26": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('26')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 26 [IN THE CENTRAL CALIFORNIA & SIERRA NEVADA] 1-way controlled traffic at various locations from the Jct of SR 99 to 8.9 mi east of the Jct of SR 99 (San Joaquin Co) from 2000 hrs each night to 0500 hrs each morning Sunday thru Friday thru 12/11/26 - Due to construction &#160; &#160; -->",
+  "36": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('36')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 36 [IN THE NORTHERN CALIFORNIA AREA] 1-way controlled traffic from 15.7 mi east to 16.3 mi east of the Jct of US 101 (Humboldt Co) - Due to slide removal - Motorists are subject to delays of up to 60 minutes 1-way controlled traffic at 7.1 mi west of Dinsmore /at Butte Creek Bridge/ (Humboldt Co) 24 hrs a day 7 days a week thru 1800 hrs on 12/31/26 - Due to construction &#160; &#160; -->",
+  "44": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('44')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 44 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "49": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('49')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 49 [IN THE CENTRAL CALIFORNIA AREA] 1-way controlled traffic from the Jct of SR 26 to Main St /in Mokelumne Hill/ (Calaveras Co) from 1900 hrs each night to 0600 hrs each morning Tuesday thru Friday thru 12/11/26 - Due to construction [IN THE NORTHERN CALIFORNIA AREA] 1-way controlled traffic at various locations from 6.1 mi north to 7.1 mi north of the Placer/Nevada Co Line /at Lime Kiln Rd/ from 2000 hrs each night to 0600 hrs each morning Monday thru Friday thru 12/11/26 - Due to permit work &#160; &#160; -->",
+  "50": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('50')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. US 50 [IN THE SACRAMENTO VALLEY & THE LAKE TAHOE BASIN] The westbound connector to southbound I 5 /in Sacramento/ (Sacramento Co) is closed from 2300 hrs each night to 0500 hrs each morning Monday thru Friday thru 12/11/26 - Due to construction - Motorists are advised to use an alternate route The westbound connector to southbound SR 99 /in Sacramento/ (Sacramento Co) is closed from 2300 hrs each night to 0500 hrs each morning Sunday thru Friday thru 12/11/26 - Due to maintenance - Motorists are advised to use an alternate route [CAPITAL CITY FREEWAY] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "70": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('70')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 70 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "80": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('80')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. I 80 [IN THE SAN FRANCISCO BAY AREA - SOLANO CO] There is a dense fog advisory in effect at the San Francisco-Oakland Bay Bridge /in San Francisco/ (San Francisco,Alameda Co) - Motorists are advised tO drive with caution [IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA] There is a dense fog advisory in effect at the Yolo Causeway /in West Sacramento/ (Yolo Co) - Motorists are advised to drive with caution All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires [BUSINESS 80 - CAPITAL CITY FREEWAY] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "88": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('88')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 88 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "89": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('89')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 89 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] Is closed from the Jct of US 395 (Mono Co) to the Jct of SR 4 /Monitor Pass/ (Alpine Co) - For the Winter - Motorists are advised to use an alternate route [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "104": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('104')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 104 [IN THE CENTRAL CALIFORNIA AREA] No traffic restrictions are reported for this area. [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "108": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('108')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 108 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] Is closed from 6 mi east of Strawberry to 5.3 mi west of the Jct of US 395 /Sonora Pass/ (Tuolumne,Mono Co) - For the Winter - Motorists are advised to use an alternate route [YOSEMITE NAT'L PARK] For Yosemite Nat'l Park road information call 209-372-0200 &#160; &#160; -->",
+  "120": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('120')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 120 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] Is closed from Crane Flat to 5 mi west of the Jct of US 395 /Tioga Pass/ (Tuolumne, Mono Co) - For the winter - Motorists are advised to use an alternate route The eastbound connector to the southbound SR 99 connector (San Joaquin Co) is closed from 2100 hrs each night to 0400 hrs each morning Sunday thru Friday thru 12/11/26 - Due to sign/banner work [YOSEMITE NAT'L PARK] For Yosenite Nat'l Park road information call 209-372-0200 &#160; &#160; -->",
+  "124": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('124')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:26 PM. SR 124 [IN THE CENTRAL CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "267": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('267')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:27 PM. SR 267 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "395": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('395')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:27 PM. US 395 [IN THE SOUTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. [IN THE CENTRAL CALIFORNIA AREA] 1-way controlled traffic at various locations from Cactus Flats Rd to North Halwee Rd /in Olancha/ (Inyo Co) 24 hrs a day 7 days a week - Due to emergency work [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->",
+  "16": "Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('16')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Wednesday, December 9th, 2026 at 05:27 PM. SR 16 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; -->"
+ }
+}
