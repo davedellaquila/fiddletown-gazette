@@ -1,0 +1,665 @@
+{
+ "alerts": {
+  "@context": {
+   "@version": "1.1"
+  },
+  "type": "FeatureCollection",
+  "features": [],
+  "title": "Current watches, warnings, and advisories for 38.5035 N, 120.7574 W",
+  "updated": "2026-12-14T01:23:37+00:00"
+ },
+ "forecast": {
+  "@context": [
+   "https://geojson.org/geojson-ld/geojson-context.jsonld",
+   {
+    "@version": "1.1",
+    "wx": "https://api.weather.gov/ontology#",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "unit": "http://codes.wmo.int/common/unit/",
+    "@vocab": "https://api.weather.gov/ontology#"
+   }
+  ],
+  "type": "Feature",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -120.7354,
+      38.4984
+     ],
+     [
+      -120.7408,
+      38.5202
+     ],
+     [
+      -120.7686,
+      38.516
+     ],
+     [
+      -120.7632,
+      38.4943
+     ],
+     [
+      -120.7354,
+      38.4984
+     ]
+    ]
+   ]
+  },
+  "properties": {
+   "units": "us",
+   "forecastGenerator": "BaselineForecastGenerator",
+   "generatedAt": "2026-12-14T01:26:49+00:00",
+   "updateTime": "2026-12-13T21:00:54+00:00",
+   "validTimes": "2026-12-13T15:00:00+00:00/P7DT10H",
+   "elevation": {
+    "unitCode": "wmoUnit:m",
+    "value": 548.0304
+   },
+   "periods": [
+    {
+     "number": 1,
+     "name": "This Afternoon",
+     "startTime": "2026-12-13T17:00:00-08:00",
+     "endTime": "2026-12-13T18:00:00-08:00",
+     "isDaytime": true,
+     "temperature": 50,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 1
+     },
+     "windSpeed": "1 mph",
+     "windDirection": "WSW",
+     "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+     "shortForecast": "Sunny",
+     "detailedForecast": "Sunny. High near 50, with temperatures falling to around 45 in the afternoon. West southwest wind around 1 mph."
+    },
+    {
+     "number": 2,
+     "name": "Tonight",
+     "startTime": "2026-12-13T18:00:00-08:00",
+     "endTime": "2026-12-14T06:00:00-08:00",
+     "isDaytime": false,
+     "temperature": 36,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 1
+     },
+     "windSpeed": "2 mph",
+     "windDirection": "ENE",
+     "icon": "https://api.weather.gov/icons/land/night/fog/skc?size=medium",
+     "shortForecast": "Patchy Fog then Clear",
+     "detailedForecast": "Patchy fog between 11pm and midnight. Clear. Low around 36, with temperatures rising to around 38 overnight. East northeast wind around 2 mph."
+    },
+    {
+     "number": 3,
+     "name": "Monday",
+     "startTime": "2026-12-14T06:00:00-08:00",
+     "endTime": "2026-12-14T18:00:00-08:00",
+     "isDaytime": true,
+     "temperature": 57,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 0
+     },
+     "windSpeed": "3 mph",
+     "windDirection": "SSE",
+     "icon": "https://api.weather.gov/icons/land/day/skc?size=medium",
+     "shortForecast": "Sunny",
+     "detailedForecast": "Sunny. High near 57, with temperatures falling to around 50 in the afternoon. South southeast wind around 3 mph."
+    },
+    {
+     "number": 4,
+     "name": "Monday Night",
+     "startTime": "2026-12-14T18:00:00-08:00",
+     "endTime": "2026-12-15T06:00:00-08:00",
+     "isDaytime": false,
+     "temperature": 40,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 0
+     },
+     "windSpeed": "2 mph",
+     "windDirection": "ESE",
+     "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+     "shortForecast": "Mostly Clear",
+     "detailedForecast": "Mostly clear, with a low around 40. East southeast wind around 2 mph."
+    },
+    {
+     "number": 5,
+     "name": "Tuesday",
+     "startTime": "2026-12-15T06:00:00-08:00",
+     "endTime": "2026-12-15T18:00:00-08:00",
+     "isDaytime": true,
+     "temperature": 58,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 0
+     },
+     "windSpeed": "3 mph",
+     "windDirection": "NNW",
+     "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+     "shortForecast": "Sunny",
+     "detailedForecast": "Sunny, with a high near 58. North northwest wind around 3 mph."
+    },
+    {
+     "number": 6,
+     "name": "Tuesday Night",
+     "startTime": "2026-12-15T18:00:00-08:00",
+     "endTime": "2026-12-16T06:00:00-08:00",
+     "isDaytime": false,
+     "temperature": 39,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 0
+     },
+     "windSpeed": "3 mph",
+     "windDirection": "ENE",
+     "icon": "https://api.weather.gov/icons/land/night/few?size=medium",
+     "shortForecast": "Mostly Clear",
+     "detailedForecast": "Mostly clear, with a low around 39."
+    },
+    {
+     "number": 7,
+     "name": "Wednesday",
+     "startTime": "2026-12-16T06:00:00-08:00",
+     "endTime": "2026-12-16T18:00:00-08:00",
+     "isDaytime": true,
+     "temperature": 58,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 0
+     },
+     "windSpeed": "3 mph",
+     "windDirection": "SSW",
+     "icon": "https://api.weather.gov/icons/land/day/few?size=medium",
+     "shortForecast": "Sunny",
+     "detailedForecast": "Sunny, with a high near 58."
+    },
+    {
+     "number": 8,
+     "name": "Wednesday Night",
+     "startTime": "2026-12-16T18:00:00-08:00",
+     "endTime": "2026-12-17T06:00:00-08:00",
+     "isDaytime": false,
+     "temperature": 40,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 5
+     },
+     "windSpeed": "2 mph",
+     "windDirection": "E",
+     "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
+     "shortForecast": "Partly Cloudy",
+     "detailedForecast": "Partly cloudy, with a low around 40."
+    },
+    {
+     "number": 9,
+     "name": "Thursday",
+     "startTime": "2026-12-17T06:00:00-08:00",
+     "endTime": "2026-12-17T18:00:00-08:00",
+     "isDaytime": true,
+     "temperature": 56,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 3
+     },
+     "windSpeed": "3 mph",
+     "windDirection": "NNW",
+     "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
+     "shortForecast": "Mostly Sunny",
+     "detailedForecast": "Mostly sunny, with a high near 56."
+    },
+    {
+     "number": 10,
+     "name": "Thursday Night",
+     "startTime": "2026-12-17T18:00:00-08:00",
+     "endTime": "2026-12-18T06:00:00-08:00",
+     "isDaytime": false,
+     "temperature": 39,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 0
+     },
+     "windSpeed": "2 mph",
+     "windDirection": "NE",
+     "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
+     "shortForecast": "Partly Cloudy",
+     "detailedForecast": "Partly cloudy, with a low around 39."
+    },
+    {
+     "number": 11,
+     "name": "Friday",
+     "startTime": "2026-12-18T06:00:00-08:00",
+     "endTime": "2026-12-18T18:00:00-08:00",
+     "isDaytime": true,
+     "temperature": 56,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 0
+     },
+     "windSpeed": "2 mph",
+     "windDirection": "WSW",
+     "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
+     "shortForecast": "Mostly Sunny",
+     "detailedForecast": "Mostly sunny, with a high near 56."
+    },
+    {
+     "number": 12,
+     "name": "Friday Night",
+     "startTime": "2026-12-18T18:00:00-08:00",
+     "endTime": "2026-12-19T06:00:00-08:00",
+     "isDaytime": false,
+     "temperature": 41,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 1
+     },
+     "windSpeed": "1 mph",
+     "windDirection": "N",
+     "icon": "https://api.weather.gov/icons/land/night/sct?size=medium",
+     "shortForecast": "Partly Cloudy",
+     "detailedForecast": "Partly cloudy, with a low around 41."
+    },
+    {
+     "number": 13,
+     "name": "Saturday",
+     "startTime": "2026-12-19T06:00:00-08:00",
+     "endTime": "2026-12-19T18:00:00-08:00",
+     "isDaytime": true,
+     "temperature": 58,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 3
+     },
+     "windSpeed": "2 mph",
+     "windDirection": "S",
+     "icon": "https://api.weather.gov/icons/land/day/sct?size=medium",
+     "shortForecast": "Mostly Sunny",
+     "detailedForecast": "Mostly sunny, with a high near 58."
+    },
+    {
+     "number": 14,
+     "name": "Saturday Night",
+     "startTime": "2026-12-19T18:00:00-08:00",
+     "endTime": "2026-12-20T06:00:00-08:00",
+     "isDaytime": false,
+     "temperature": 43,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 18
+     },
+     "windSpeed": "2 mph",
+     "windDirection": "SE",
+     "icon": "https://api.weather.gov/icons/land/night/sct/rain,20?size=medium",
+     "shortForecast": "Partly Cloudy then Slight Chance Light Rain",
+     "detailedForecast": "A slight chance of rain after 4am. Partly cloudy, with a low around 43."
+    }
+   ]
+  }
+ },
+ "grid_props_keys": [
+  "@id",
+  "@type",
+  "updateTime",
+  "validTimes",
+  "elevation",
+  "forecastOffice",
+  "gridId",
+  "gridX",
+  "gridY",
+  "temperature",
+  "dewpoint",
+  "maxTemperature",
+  "minTemperature",
+  "relativeHumidity",
+  "apparentTemperature",
+  "wetBulbGlobeTemperature",
+  "heatIndex",
+  "windChill",
+  "skyCover",
+  "windDirection",
+  "windSpeed",
+  "windGust",
+  "weather",
+  "hazards",
+  "heatRisk",
+  "probabilityOfPrecipitation",
+  "quantitativePrecipitation",
+  "iceAccumulation",
+  "snowfallAmount",
+  "snowLevel",
+  "ceilingHeight",
+  "visibility",
+  "transportWindSpeed",
+  "transportWindDirection",
+  "mixingHeight",
+  "hainesIndex",
+  "lightningActivityLevel",
+  "twentyFootWindSpeed",
+  "twentyFootWindDirection",
+  "waveHeight",
+  "wavePeriod",
+  "waveDirection",
+  "primarySwellHeight",
+  "primarySwellDirection",
+  "secondarySwellHeight",
+  "secondarySwellDirection",
+  "wavePeriod2",
+  "windWaveHeight",
+  "dispersionIndex",
+  "pressure",
+  "probabilityOfTropicalStormWinds",
+  "probabilityOfHurricaneWinds",
+  "potentialOf15mphWinds",
+  "potentialOf25mphWinds",
+  "potentialOf35mphWinds",
+  "potentialOf45mphWinds",
+  "potentialOf20mphWindGusts",
+  "potentialOf30mphWindGusts",
+  "potentialOf40mphWindGusts",
+  "potentialOf50mphWindGusts",
+  "potentialOf60mphWindGusts",
+  "grasslandFireDangerIndex",
+  "probabilityOfThunder",
+  "davisStabilityIndex",
+  "atmosphericDispersionIndex",
+  "lowVisibilityOccurrenceRiskIndex",
+  "stability",
+  "redFlagThreatIndex"
+ ],
+ "snowLevel": {
+  "uom": "wmoUnit:m",
+  "values": [
+   {
+    "validTime": "2026-12-13T15:00:00+00:00/PT3H",
+    "value": 1120.14
+   },
+   {
+    "validTime": "2026-12-13T18:00:00+00:00/PT3H",
+    "value": 1624.2792
+   },
+   {
+    "validTime": "2026-12-13T21:00:00+00:00/PT3H",
+    "value": 2096.1096
+   },
+   {
+    "validTime": "2026-12-14T00:00:00+00:00/PT3H",
+    "value": 2360.0664
+   },
+   {
+    "validTime": "2026-12-14T03:00:00+00:00/PT3H",
+    "value": 2496.0072
+   },
+   {
+    "validTime": "2026-12-14T06:00:00+00:00/PT3H",
+    "value": 2471.928
+   },
+   {
+    "validTime": "2026-12-14T09:00:00+00:00/PT3H",
+    "value": 2375.916
+   },
+   {
+    "validTime": "2026-12-14T12:00:00+00:00/PT3H",
+    "value": 2351.8368
+   },
+   {
+    "validTime": "2026-12-14T15:00:00+00:00/PT3H",
+    "value": 2320.1376
+   },
+   {
+    "validTime": "2026-12-14T18:00:00+00:00/PT3H",
+    "value": 2288.1336
+   },
+   {
+    "validTime": "2026-12-14T21:00:00+00:00/PT3H",
+    "value": 2271.9792
+   },
+   {
+    "validTime": "2026-12-15T00:00:00+00:00/PT3H",
+    "value": 2239.9752
+   },
+   {
+    "validTime": "2026-12-15T03:00:00+00:00/PT3H",
+    "value": 2199.7416
+   },
+   {
+    "validTime": "2026-12-15T06:00:00+00:00/PT3H",
+    "value": 2175.9672
+   },
+   {
+    "validTime": "2026-12-15T09:00:00+00:00/PT3H",
+    "value": 2168.0424
+   },
+   {
+    "validTime": "2026-12-15T12:00:00+00:00/PT3H",
+    "value": 2128.1136
+   },
+   {
+    "validTime": "2026-12-15T15:00:00+00:00/PT3H",
+    "value": 2072.0304
+   },
+   {
+    "validTime": "2026-12-15T18:00:00+00:00/PT3H",
+    "value": 2000.0976
+   },
+   {
+    "validTime": "2026-12-15T21:00:00+00:00/PT3H",
+    "value": 1895.856
+   },
+   {
+    "validTime": "2026-12-16T00:00:00+00:00/PT3H",
+    "value": 1823.9232
+   },
+   {
+    "validTime": "2026-12-16T03:00:00+00:00/PT3H",
+    "value": 1848.0024
+   },
+   {
+    "validTime": "2026-12-16T06:00:00+00:00/PT3H",
+    "value": 1808.0736
+   },
+   {
+    "validTime": "2026-12-16T09:00:00+00:00/PT3H",
+    "value": 1840.0776
+   },
+   {
+    "validTime": "2026-12-16T12:00:00+00:00/PT3H",
+    "value": 1823.9232
+   },
+   {
+    "validTime": "2026-12-16T15:00:00+00:00/PT3H",
+    "value": 1799.844
+   },
+   {
+    "validTime": "2026-12-16T18:00:00+00:00/PT3H",
+    "value": 1791.9192
+   },
+   {
+    "validTime": "2026-12-16T21:00:00+00:00/PT3H",
+    "value": 1863.852
+   },
+   {
+    "validTime": "2026-12-17T00:00:00+00:00/PT3H",
+    "value": 1823.9232
+   },
+   {
+    "validTime": "2026-12-17T03:00:00+00:00/PT3H",
+    "value": 1743.7608
+   },
+   {
+    "validTime": "2026-12-17T06:00:00+00:00/PT3H",
+    "value": 1695.9072
+   },
+   {
+    "validTime": "2026-12-17T09:00:00+00:00/PT3H",
+    "value": 1680.0576
+   },
+   {
+    "validTime": "2026-12-17T12:00:00+00:00/PT3H",
+    "value": 1687.9824
+   },
+   {
+    "validTime": "2026-12-17T15:00:00+00:00/PT3H",
+    "value": 1736.1408
+   },
+   {
+    "validTime": "2026-12-17T18:00:00+00:00/PT3H",
+    "value": 1776.0696
+   },
+   {
+    "validTime": "2026-12-17T21:00:00+00:00/PT3H",
+    "value": 1808.0736
+   },
+   {
+    "validTime": "2026-12-18T00:00:00+00:00/PT3H",
+    "value": 1848.0024
+   },
+   {
+    "validTime": "2026-12-18T03:00:00+00:00/PT3H",
+    "value": 1919.9352
+   },
+   {
+    "validTime": "2026-12-18T06:00:00+00:00/PT3H",
+    "value": 2008.0224
+   },
+   {
+    "validTime": "2026-12-18T09:00:00+00:00/PT3H",
+    "value": 2063.8008
+   },
+   {
+    "validTime": "2026-12-18T12:00:00+00:00/PT3H",
+    "value": 2072.0304
+   },
+   {
+    "validTime": "2026-12-18T15:00:00+00:00/PT3H",
+    "value": 2175.9672
+   },
+   {
+    "validTime": "2026-12-18T18:00:00+00:00/PT3H",
+    "value": 2200.0464
+   },
+   {
+    "validTime": "2026-12-18T21:00:00+00:00/PT3H",
+    "value": 2320.1376
+   },
+   {
+    "validTime": "2026-12-19T00:00:00+00:00/PT3H",
+    "value": 2351.8368
+   },
+   {
+    "validTime": "2026-12-19T03:00:00+00:00/PT3H",
+    "value": 2367.6864
+   },
+   {
+    "validTime": "2026-12-19T06:00:00+00:00/PT3H",
+    "value": 2407.6152
+   },
+   {
+    "validTime": "2026-12-19T09:00:00+00:00/PT3H",
+    "value": 2367.9912
+   },
+   {
+    "validTime": "2026-12-19T12:00:00+00:00/PT3H",
+    "value": 2335.9872
+   },
+   {
+    "validTime": "2026-12-19T15:00:00+00:00/PT3H",
+    "value": 2327.7576
+   },
+   {
+    "validTime": "2026-12-19T18:00:00+00:00/PT3H",
+    "value": 2320.1376
+   },
+   {
+    "validTime": "2026-12-19T21:00:00+00:00/PT3H",
+    "value": 2303.9832
+   },
+   {
+    "validTime": "2026-12-20T00:00:00+00:00/PT3H",
+    "value": 2271.9792
+   },
+   {
+    "validTime": "2026-12-20T03:00:00+00:00/PT3H",
+    "value": 2239.9752
+   },
+   {
+    "validTime": "2026-12-20T06:00:00+00:00/PT3H",
+    "value": 2192.1216
+   },
+   {
+    "validTime": "2026-12-20T09:00:00+00:00/PT3H",
+    "value": 2136.0384
+   },
+   {
+    "validTime": "2026-12-20T12:00:00+00:00/PT3H",
+    "value": 2040.0264
+   },
+   {
+    "validTime": "2026-12-20T15:00:00+00:00/PT3H",
+    "value": 1959.864
+   },
+   {
+    "validTime": "2026-12-20T18:00:00+00:00/PT3H",
+    "value": 1903.7808
+   },
+   {
+    "validTime": "2026-12-20T21:00:00+00:00/PT3H",
+    "value": 1871.7768
+   },
+   {
+    "validTime": "2026-12-21T00:00:00+00:00/PT3H",
+    "value": 1783.6896
+   }
+  ]
+ },
+ "caltrans": {
+  "88": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('88')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:26 PM. SR 88 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "49": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('49')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:26 PM. SR 49 [IN THE CENTRAL CALIFORNIA AREA] No traffic restrictions are reported for this area. [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "124": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('124')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:26 PM. SR 124 [IN THE CENTRAL CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "104": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('104')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:26 PM. SR 104 [IN THE CENTRAL CALIFORNIA AREA] No traffic restrictions are reported for this area. [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "26": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('26')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:26 PM. SR 26 [IN THE CENTRAL CALIFORNIA & SIERRA NEVADA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "16": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('16')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 16 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "4": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('4')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 4 [IN THE CENTRAL CALIFORNIA AREA] Is closed from the Mt Reba Turnoff to 7.2 mi west of the Jct of SR 89 /Ebbetts Pass/ (Alpine Co) - For the winter - Motorists are advised to use an alternate route Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Cottage Springs (Calaveras Co) to the Mt Reba Turnoff (Alpine Co) Please research chain control locations as Caltrans is currently working to update chain control descriptions for consistency with quickmap.dot.ca.gov There is a dense fog advisory in effect from the Jct of I 80 to the Jct of I 680 (Contra Costa Co) - Motorists are advised to drive with caution &#160; &#160; --> ",
+  "108": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('108')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 108 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] Is closed from 6 mi east of Strawberry to 5.3 mi west of the Jct of US 395 /Sonora Pass/ (Tuolumne,Mono Co) - For the Winter - Motorists are advised to use an alternate route [YOSEMITE NAT'L PARK] For Yosemite Nat'l Park road information call 209-372-0200 &#160; &#160; --> ",
+  "120": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('120')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 120 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] Is closed from Crane Flat to 5 mi west of the Jct of US 395 /Tioga Pass/ (Tuolumne, Mono Co) - For the winter - Motorists are advised to use an alternate route [YOSEMITE NAT'L PARK] For Yosenite Nat'l Park road information call 209-372-0200 &#160; &#160; --> ",
+  "89": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('89')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 89 [IN THE CENTRAL CALIFORNIA AREA & SIERRA NEVADA] Is closed from the Jct of US 395 (Mono Co) to the Jct of SR 4 /Monitor Pass/ (Alpine Co) - For the Winter - Motorists are advised to use an alternate route [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "267": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('267')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 267 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "70": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('70')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 70 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "36": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('36')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 36 [IN THE NORTHERN CALIFORNIA AREA] 1-way controlled traffic from 15.7 mi east to 16.3 mi east of the Jct of US 101 (Humboldt Co) - Due to slide removal - Motorists are subject to delays of up to 60 minutes 1-way controlled traffic at 7.1 mi west of Dinsmore /at Butte Creek Bridge/ (Humboldt Co) 24 hrs a day 7 days a week thru 1800 hrs on 12/31/26 - Due to construction &#160; &#160; --> ",
+  "44": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('44')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 44 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "28": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('28')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. SR 28 [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "50": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('50')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. US 50 [IN THE SACRAMENTO VALLEY & THE LAKE TAHOE BASIN] No traffic restrictions are reported for this area. [CAPITAL CITY FREEWAY] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "80": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('80')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. I 80 [IN THE SAN FRANCISCO BAY AREA - SOLANO CO] There is a dense fog advisory in effect from Cordelia (Solano Co) to the Solano/Sacramneto Co Line - Motorists are advised to drive with caution [IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA] All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires There is a dense fog advisory in effect from the Sacramento/Yolo Co Line to the Yolo/Solano Co Line - Motorists are advised to drive with caution [BUSINESS 80 - CAPITAL CITY FREEWAY] No traffic restrictions are reported for this area. &#160; &#160; --> ",
+  "395": " Road Conditions body { margin-left: 10px; } Skip to Main content Road Information history.replaceState(null, null, `?roadnumber=${encodeURIComponent('395')}`); Check Current Highway Conditions Enter Highway Number(s) &nbsp; You can also call 1-800-427-7623 for current highway conditions. This highway information is the latest reported as of Sunday, December 13th, 2026 at 05:27 PM. US 395 [IN THE SOUTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. [IN THE CENTRAL CALIFORNIA AREA] 1-way controlled traffic at various locations from Cactus Flats Rd to North Halwee Rd /in Olancha/ (Inyo Co) 24 hrs a day 7 days a week - Due to emergency work [IN THE NORTHERN CALIFORNIA AREA] No traffic restrictions are reported for this area. &#160; &#160; --> "
+ }
+}

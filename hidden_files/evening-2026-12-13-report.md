@@ -1,0 +1,15 @@
+# Evening Edition — Sun Dec 13, 2026 — report
+- LEAD: SR-88 HARD CLOSURE west of Carson Spur — CHP incident 0160, vehicle vs tree reported 4:22 PM near Martin Meadow Campground; roadway blocked 4:53 PM; hard closure for helicopter landing 5:10 PM (via CAL FIRE); Caltrans asked 5:15 PM re closure; tow rotation 5:12 PM; NO reopening at board update 5:28:09 PM. The hourly poll's 5:22 PM safety banner already carried the closure and stands unchanged in this edition.
+- Source split stated in print: Caltrans road page at 5:26 PM still reports NO restrictions on SR-88 — closure is CHP-logged, not yet on Caltrans' page.
+- CHP CAD Stockton (live browser, board updated 5:28:09 PM): 4 incidents — 0160 SR-88 (above); 0172 fire report I-5 S / SR-4 W off-ramp, Stockton, 5:19 PM; 0166 no-injury collision N Wilson Way / E Alpine Ave, Stockton, 4:39 PM; 0148 no-injury collision N Wilson Way / Sanguinetti Ln, Stockton, 3:52 PM. No chain-control postings.
+- CLEARED since midday: Fiddletown Rd / Silver Oak Ln traffic hazard (off board); SR-88 / SR-104 fire near Ione, incident 0127 (off board).
+- NWS 5:28 PM: no alerts; tonight patchy fog 11 PM–midnight then clear, low 36; Monday sunny 57. No weather event ran today — no totals to close out.
+- Caltrans 5:26–5:27 PM fresh reads: SR-88 (see split above), SR-49/124/104/26/16 clear; I-80 open, brake check + fog advisories far west; US-50/SR-89 Luther/SR-267/SR-70/SR-44 open; winter closures SR-4/108/120/Monitor; SR-4 lower chains except 4WD. Passes table retimed to 5:26 PM; Carson Pass row rewritten as Closed tonight (CHP closure) — tally now 8 closed / 0 chain / 11 open / 2 check. NDOT rows carry last known with read times stated.
+- Events DB feed: 524 rows read this evening — unchanged count vs midday; Today's set unchanged (11 cards + Carols & Cookies Center card), evening tenses applied. Week Ahead unchanged (starts Mon Dec 14 per rule).
+- Discovery sweep: public calendars not separately swept this run beyond the DB feed comparison — no FOR EVENTS BUDDY items claimed. (Gap noted honestly, same as Morning/Midday.)
+- Community Wire: quiet at evening check.
+- History + Star Chart + Marker No. 28 + Zen carried forward; star viewing note refreshed (fog window 11 PM–midnight, moonset 9:01 PM, Geminid peak). Album of the Day: Dec 12 Zero 7 carry-forward still stands — Dec 13 pick still not in hand. GAP carried from Morning/Midday.
+- Forecast panel: regenerated fresh (NWS generated 5:28 PM PT).
+- Stats: refreshed; charts rebuilt (today=8 at build, cumulative 473); passes tally 8·0·11; editions 131.
+- DOM gate PASS on index.html (masthead fx-leaves per evening rotation). Stats page does not pass the front-page DOM gate's grid check (pre-existing structural difference; not gated in prior runs).
+- Sierra passes full-fresh clause expired Dec 6; CA routes still re-read fresh 5:26 PM.
