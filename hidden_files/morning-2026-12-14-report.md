@@ -1,0 +1,17 @@
+# Morning Edition — Mon Dec 14, 2026 — report
+- LEAD: SR-88 REOPENED — yesterday evening's hard closure west of Carson Spur (CHP incident 0160, vehicle vs tree 4:22 PM) ended with both lanes open logged 6:55 PM (hourly poll banner carried it last night; banner retired in this edition); incident off the CHP board at the 6:01 AM read and Caltrans' 6:01 AM SR-88 report carries no restrictions.
+- NWS 6:00 AM: no alerts; areas of frost before 7 AM, then sunny, high near 56; tonight mostly clear, low near 40; Tuesday mostly sunny 59.
+- CHP CAD Stockton (live browser, board updated 6:01:55 AM): 2 incidents, both Stockton — 0029 traffic hazard Sutliff Rd / Vine Ave (5:56 AM); 0245 hit-and-run w/injuries, I-5 N / Monte Diablo Ave on-ramp (11:40 PM). No chain-control postings; nothing in the beat.
+- Caltrans 6:01–6:02 AM fresh reads: SR-88/49/124/104/16 clear; SR-26 one-way night construction far west in Stockton only; I-80 open (brake check west of Nyack + fog advisories far west); US-50/SR-89 Luther/SR-267/SR-70/SR-44 open; winter closures SR-4/108/120/Monitor; SR-4 lower chains except 4WD. Passes tally back to 7 closed / 0 chain / 12 open / 2 check. NDOT rows carry last known with read times stated (no fresh NDOT read obtainable). Sierra full-fresh clause expired Dec 6; CA routes still re-read fresh.
+- Events DB feed: 524 rows read this morning. Today in the Foothills: 4 cards — Sutter Creek Planning Commission (6:00 PM, Jackson; STR ordinance hearing/vote), Jackson City Council (6:30 PM), Tunnel of Lights + Great Christmas Light Show (season cards). Week Ahead starts Tue Dec 15 per rule (Tapas Tuesday, Deltaz, Santa Patrol, All Stars, Locals' Happy Hour, Tamale Class ×2, Rail Explorers ×3, Sourdough Breakfast, Cars & Coffee, Amberley Snyder Clinic, Wine Tree Farm, Cash Blast, Sweet Sally, Volcano Farmers Market, Christmas A Cappella, Darin Sexton).
+- Discovery sweep: public calendars not separately swept this run beyond the DB feed comparison — no FOR EVENTS BUDDY items claimed. (Gap noted honestly, same as Dec 13 editions.)
+- Community Wire: quiet at the morning check.
+- Zen: briefing's Dec 14 pick — "Not knowing is most intimate." — Zen tradition, with desk note.
+- Marker No. 29: Second Garrote (Tuolumne, CHL 460) from markers-next.json; ledger appended + pushed (gazette-buddy 0f4f43e). Plaque verbatim, plaque-only, text-only.
+- History Dec 14 staged (history/2026-12-14.md): no local item verified — said plainly; highlight 1911 Amundsen at the South Pole; 1799 Washington, 1542 Mary Queen of Scots, 1972 Apollo 17.
+- Star Chart: sky/2026-12-14.png generated; Moon waxing crescent ~27%, moonset 10:01 PM; Saturn evening; Geminids one night past peak; viewing note tied to mostly-clear forecast.
+- Album of the Day: Dec 14 pick obtained from Music Buddy's homepage archive — The Three Sounds, Bottoms Up! (1959), printed verbatim; album-archive.html refreshed with the new rcard. (Dec 13's Norah Jones gap is closed — the archive confirms it was Sunday's pick and it stands in the archive.)
+- Forecast panel: regenerated fresh (NWS generated 6:01 AM PT).
+- Stats: refreshed; charts rebuilt (today=1 at build, cumulative 475); passes tally 7·0·12; editions 132; Today count 4; Tasting Room count 2.
+- DOM gate PASS on index.html (masthead fx-snow per rotation).
+- Served copy verified: fiddletowngazette.com shows the Morning Edition (Dec 14, 6:00 AM PT), Second Garrote, Zen, Bottoms Up!; snapshot editions/2026-12-14-morning.html returns 200; archive entry + rendered thumbnail added.
