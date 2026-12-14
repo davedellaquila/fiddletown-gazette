@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+import re
+p="index.html"
+html=open(p,encoding="utf-8").read()
+def block_span(html,id_attr,tag="div"):
+    m=re.search(r'(<%s[^>]*id="%s"[^>]*>)'%(tag,re.escape(id_attr)),html)
+    if not m: raise SystemExit(f"not found {id_attr}")
+    start=m.end(); depth=1; pat=re.compile(r'</?%s\b[^>]*>'%tag)
+    for mm in pat.finditer(html,start):
+        if mm.group(0).startswith('</'):
+            depth-=1
+            if depth==0: return start,mm.start()
+        elif not mm.group(0).endswith('/>'): depth+=1
+    raise SystemExit("unbalanced")
+def replace_block(html,id_attr,new_inner,tag="div"):
+    s,e=block_span(html,id_attr,tag); return html[:s]+new_inner+html[e:]
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label or pattern[:90]}")
+    return new
+
+html=sub(r'<meta name="fg-edition" content="2026-12-14-morning">','<meta name="fg-edition" content="2026-12-14-midday">',html,label="fg-edition")
+html=sub(r'<!-- EDITION:NAME -->.*?<!-- /EDITION:NAME -->','<!-- EDITION:NAME --> Midday Edition — published 12:30 PM PT <!-- /EDITION:NAME -->',html,flags=re.S,label="edition name")
+html=sub(r'<!-- WEATHER:BUG -->.*?<!-- /WEATHER:BUG -->','<!-- WEATHER:BUG --> ☀️ Sunny this afternoon, high near 56°; clear tonight, low near 40° — SR-88 over Carson Pass OPEN, no restrictions; no incident in the beat; no NWS alert (NWS / CHP / Caltrans) <!-- /WEATHER:BUG -->',html,flags=re.S,label="bug")
+html=sub(r'<!-- LEAD:HEADLINE -->.*?<!-- /LEAD:HEADLINE -->','<!-- LEAD:HEADLINE --> A quiet, sunny Monday at midday — Highway 88 open, no incident in the beat — and tonight two civic meetings sit in Jackson while the Geminids run one night past their peak <!-- /LEAD:HEADLINE -->',html,flags=re.S,label="headline")
+html=sub(r'<p><!-- LEAD:BODY -->.*?</p>','<p><!-- LEAD:BODY --> Midday finds the foothills quiet and sunny. The National Weather Service calls the afternoon <b>sunny, high near 56</b>, with temperatures easing toward 49 later, and <b>clear tonight, low near 40</b>; <b>no NWS alert is in effect</b> for the Fiddletown point. The CHP Stockton board (updated <b>12:32 PM</b>) holds <b>two incidents, both in the Stockton area</b> — a no-injury hit-and-run at S Frontage Rd / E Lathrop Rd reported at 12:13 PM, and last night&#8217;s I-5 / Monte Diablo Ave hit-and-run carried over — <b>nothing in the beat and no chain-control posting</b>. Caltrans&#8217; 12:31 PM reports carry <b>no restrictions on SR-88 over Carson Pass</b> and <b>no chain control on any open crossing</b>; in the beat, <b>SR-49, SR-124, SR-104, SR-26 and SR-16 carry no restrictions</b>, and the winter closures hold on SR-4, SR-108, SR-120 and Monitor Pass. Tonight is civic: the <b>Sutter Creek Planning Commission</b> sits at 6:00 PM in Jackson — a public hearing and vote on the city&#8217;s draft short-term rental ordinance — and the <b>Jackson City Council</b> sits at 6:30 PM. After dark, the <b>Geminids</b> run one night past their peak under a clear sky, dark after the crescent Moon sets at 10:01 PM. <!-- /LEAD:BODY --></p>',html,flags=re.S,label="lead body")
+
+safety='''
+    <div class="item"><p><b>CHP board — two incidents at the midday read; neither stands in the beat.</b> The Stockton center&#8217;s board, updated <b>12:32 PM</b>, holds <b>two incidents</b>: a <b>hit-and-run with no injuries at S Frontage Rd / E Lathrop Rd</b> in the Stockton area (12:13 PM; a vehicle lost control into a fence, a unit assigned at 12:23 PM and en route), and last night&#8217;s <b>hit-and-run with injuries on the northbound I-5 on-ramp at Monte Diablo Ave</b> in Stockton (11:40 PM), carried over with tow paperwork still moving at midday. Nothing stands in Fiddletown, Plymouth, Jackson, Sutter Creek, Drytown, Ione or Volcano, nothing stands on SR-88, SR-49, SR-16, SR-26, SR-104 or SR-124 in the beat, and no chain-control posting stands on the board at midday.</p><p class="meta">Source: <a href="https://cad.chp.ca.gov/Traffic.aspx">CHP CAD Traffic — Stockton center</a>, read 12:32 PM PT, Dec 14 (board updated 12:32:38 PM)</p></div>
+    <div class="item"><p><b>Roads — SR-88 over Carson Pass stands open with no restrictions, and no open crossing carries chain control.</b> Caltrans&#8217; midday reports (12:31 PM) again read <b>SR-88 with no traffic restrictions reported</b> — yesterday evening&#8217;s closure west of Carson Spur stays cleared. <b>I-80</b> over Donner Summit runs open — no closure at the summit; all westbound trucks are still required to stop at the brake-check area 0.5 mi west of Nyack, and dense-fog advisories stand far west (Cordelia to the Solano/Sacramento county line). <b>US-50</b> over Echo Summit stands open with no restrictions at the pass (its only closures are the nightly westbound connectors to I-5 and SR-99 in Sacramento), as do SR-89 over Luther Pass, SR-267, SR-70, SR-36 and SR-44. <b>The winter closures hold</b> on SR-4, SR-108, SR-120 and Monitor Pass, and SR-4&#8217;s open lower stretch (Cottage Springs to the Mt Reba Turnoff) still requires chains on all vehicles except four-wheel-drive with snow tires — the crest&#8217;s only chain requirement. In the beat, <b>SR-49, SR-124, SR-104, SR-26 and SR-16 carry no restrictions</b> (SR-26&#8217;s only control is one-way night construction far west in Stockton). The full 21-crossing table stands below, refreshed at midday.</p><p class="meta">Source: Caltrans road reports for SR-88, SR-89, SR-49, SR-124, SR-104, SR-26, SR-16, SR-36, SR-44, SR-70, SR-267, I-80, US-50, SR-4, SR-108, SR-120 &amp; US-395, checked 12:31 PM PT, Dec 14 · CHP CAD Traffic — Stockton center, read 12:32 PM PT, Dec 14</p></div>
+    <div class="item"><p><b>Weather — no alert in effect; sunny this afternoon, high near 56; clear tonight, low near 40.</b> At the midday check (12:30 PM), the National Weather Service alert feed carries <b>no watch, warning, or advisory for the Fiddletown point</b>. <b>This afternoon:</b> sunny, high near 56, temperatures falling to around 49 later, southwest wind around 3 mph. <b>Tonight:</b> clear, low near 40, east wind around 2 mph. <b>Tuesday:</b> mostly sunny, high near 58. A clear, dry week stands ahead in the forecast.</p><p class="meta">Source: National Weather Service Sacramento — alerts, forecast &amp; grid data for the Fiddletown point, checked 12:30 PM PT, Dec 14</p></div>
+    <div class="item"><p><b>Fire — quiet in the foothills at the midday check.</b> No fire incident in the beat appears on the CHP board at midday. Burn-day status: the paper does not state it — the recorded Burn Day Line (updated daily 4–5 PM) is the authority; call before lighting any outdoor fire (see the Burn Day Line in the rail).</p><p class="meta">Source: CHP CAD Traffic — Stockton center, read 12:32 PM PT, Dec 14</p></div>
+  '''
+html=replace_block(html,"safety-wire",safety)
+
+s,e=block_span(html,"today-events"); blk=html[s:e]
+blk=blk.replace('(524 published rows read this morning)','(524 published rows read at midday)')
+html=html[:s]+blk+html[e:]
+
+html=sub(r'<b>The wire is quiet at the morning check\.</b>','<b>The wire is quiet at the midday check.</b>',html,label="cw quiet")
+html=sub(r'No new post from the wire&#8217;s watch list has cleared the paper&#8217;s importance bar overnight\.','No new post from the wire&#8217;s watch list has cleared the paper&#8217;s importance bar this morning.',html,label="cw quiet2")
+
+html=sub(r'<p>The crest returns to its winter shape this morning:.*?</p>','<p>The crest reads the same winter shape at midday: <b>twelve crossings read fully open, seven are closed for the winter, and two are marked check before you go</b>. <b>SR-88 over Carson Pass stands open with no restrictions reported</b>, and no open crossing carries chain control; SR-4&#8217;s open lower stretch still requires chains on all vehicles except four-wheel-drive with snow tires, Cottage Springs to the Mt Reba Turnoff, below the winter closure — the crest&#8217;s only chain requirement. I-80 runs open at Donner Summit at midday, with the standing westbound truck brake check west of Nyack and dense-fog advisories far west. The winter closures hold on SR-4, SR-108, SR-120, Monitor Pass and the old Donner Pass road. On the Nevada side, Mount Rose Summit carries its last fresh read (Fri Dec 11, 12:11 PM, Nevada 511: open, no chain control) with the read time stated, and Spooner and Daggett carry their last known status the same way — no fresher NDOT read could be obtained at midday. This midday table is refreshed from today&#8217;s 12:31 PM Caltrans reads of every California crossing route. Elevations from <a href="https://davedellaquila.github.io/sierra-crest-passes/">Dave&#8217;s Sierra Crest Passes tracker</a>.</p>',html,flags=re.S,label="passes intro")
+html=html.replace("(Caltrans, 6:01 AM today)","(Caltrans, 12:31 PM today)")
+html=html.replace("no fresher NDOT read could be obtained this morning","no fresher NDOT read could be obtained at midday")
+html=html.replace("no fresher county read this morning","no fresher county read at midday")
+html=sub(r'<p class="meta">Sources: Caltrans road conditions for every California crossing route, read fresh Mon Dec 14, 2026, 6:01 AM PT for this Morning Edition.*?</p>','<p class="meta">Sources: Caltrans road conditions for every California crossing route, read fresh Mon Dec 14, 2026, 12:31 PM PT for this Midday Edition · CHP CAD Traffic — Stockton center, read 12:32 PM today (two incidents, both in the Stockton area, no chain-control posting) · Nevada 511 could not be freshly read at midday — the three Nevada-side rows carry their last known status with its read time stated in the row · Donner Pass Rd per CHP (Wed Nov 18) — a county road, carried with its read date stated. Statuses refresh every edition; an unread source carries its last known status with its read time.</p>',html,flags=re.S,label="passes source")
+
+open(p,"w",encoding="utf-8").write(html)
+print("midday build ok",len(html))
