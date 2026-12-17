@@ -11,6 +11,18 @@ subprocess.run([sys.executable, str(REPO / "tools" / "extract_articles.py")],
                check=True, capture_output=True)
 data = json.loads((REPO / "hidden_files" / "article-index.json").read_text(encoding="utf-8"))
 
+# Standing extras: pieces the paper points to that never ran in an edition
+# (standalone guides formerly in the Resources rail — Dave's ruling, Dec 17,
+# 2026). Hand-kept in hidden_files/archive-extras.json; merged by URL so a
+# rebuild never drops or duplicates them.
+_extras_path = REPO / "hidden_files" / "archive-extras.json"
+if _extras_path.exists():
+    _have = {a["u"] for a in data}
+    for _e in json.loads(_extras_path.read_text(encoding="utf-8")):
+        if _e["u"] not in _have:
+            data.append(_e)
+    data.sort(key=lambda a: a["d"], reverse=True)
+
 base = (REPO / "sightings.html").read_text(encoding="utf-8")
 head_end = base.index('<main style=')
 head = base[:head_end]
@@ -129,7 +141,7 @@ BODY = r"""
     listEl.innerHTML='';
     rows.slice(0, state.shown).forEach(function(a){
       var div=document.createElement('div'); div.className='aa-item';
-      var d=document.createElement('p'); d.className='d'; d.textContent=fmtD(a.d)+' · '+a.e+' Edition'; div.appendChild(d);
+      var d=document.createElement('p'); d.className='d'; d.textContent=fmtD(a.d)+' · '+a.e+(['Morning','Midday','Evening'].indexOf(a.e)>=0?' Edition':''); div.appendChild(d);
       var h=document.createElement('h3'); var link=document.createElement('a'); link.href=a.u; link.textContent=a.t; h.appendChild(link); div.appendChild(h);
       var x=document.createElement('p'); x.className='x'; x.textContent=a.x; div.appendChild(x);
       var m=document.createElement('p'); m.className='m';
