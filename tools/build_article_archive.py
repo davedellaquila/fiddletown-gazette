@@ -34,7 +34,7 @@ head = head.replace("The Sightings Archive</h1>", "The Article Archive</h1>")
 import re
 head = re.sub(r'<p class="dateline">.*?</p>',
               '<p class="dateline">Every article the paper has published, in one searchable place — '
-              'each entry links to the edition where it first ran, exactly as it printed.</p>',
+              'each entry links to the edition where it first ran, exactly as it printed — and the paper&#8217;s standalone guides stand here too.</p>',
               head, count=1, flags=re.S)
 tail_start = base.index("<footer>")
 tail = base[tail_start:]
