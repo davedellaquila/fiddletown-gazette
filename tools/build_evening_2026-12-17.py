@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+import re
+p="index.html"
+html=open(p,encoding="utf-8").read()
+def block_span(html,id_attr,tag="div"):
+    m=re.search(r'(<%s[^>]*id="%s"[^>]*>)'%(tag,re.escape(id_attr)),html)
+    if not m: raise SystemExit(f"not found {id_attr}")
+    start=m.end(); depth=1; pat=re.compile(r'</?%s\b[^>]*>'%tag)
+    for mm in pat.finditer(html,start):
+        if mm.group(0).startswith('</'):
+            depth-=1
+            if depth==0: return start,mm.start()
+        elif not mm.group(0).endswith('/>'): depth+=1
+    raise SystemExit("unbalanced")
+def replace_block(html,id_attr,new_inner,tag="div"):
+    s,e=block_span(html,id_attr,tag); return html[:s]+new_inner+html[e:]
+def sub(pattern,repl,html,flags=0,label=""):
+    new,n=re.subn(pattern,lambda _: repl,html,count=1,flags=flags)
+    if n==0: raise SystemExit(f"pattern not found: {label or pattern[:90]}")
+    return new
+
+html=sub(r'<meta name="fg-edition" content="2026-12-17-midday">','<meta name="fg-edition" content="2026-12-17-evening">',html,label="fg-edition")
+html=sub(r'<!-- EDITION:NAME -->.*?<!-- /EDITION:NAME -->','<!-- EDITION:NAME --> Evening Edition — published 5:30 PM PT <!-- /EDITION:NAME -->',html,flags=re.S,label="edition name")
+html=sub(r'<!-- WEATHER:BUG -->.*?<!-- /WEATHER:BUG -->','<!-- WEATHER:BUG --> 🌙 Mostly clear tonight, low near 37° — SR-88 tree work done for today, back Fri 8 AM for its final day; CHP board holds five incidents, none in the beat; no NWS alert (NWS / CHP / Caltrans) <!-- /WEATHER:BUG -->',html,flags=re.S,label="bug")
+html=sub(r'<!-- LEAD:HEADLINE -->.*?<!-- /LEAD:HEADLINE -->','<!-- LEAD:HEADLINE --> A calm day closes in the foothills — the SR-88 tree work is done until its final day Friday, the CHP board holds nothing in the beat, and Santa patrols Jackson on the green route tonight <!-- /LEAD:HEADLINE -->',html,flags=re.S,label="headline")
+
+lead='''<div><!-- LEAD:BODY --><p>The evening board stays calm.</p>
+<ul class="lead-board">
+<li><b>Roads —</b> Caltrans&#8217; tree work on SR-88 between Toyon Road and Volcano Pioneer Road is done for today; it returns Friday, Dec 18, 8:00 AM–4:00 PM for its final day, one-way control, delays of about ten minutes (Caltrans District 10&#8217;s weekly Amador advisory). Caltrans&#8217; 5:26 PM road report carries no restriction on SR-88 — as all week, the daytime work window does not appear in the road report, so drivers should still plan for the control the advisory posts during its hours.</li>
+<li><b>Weather —</b> The National Weather Service carries no alert for the Fiddletown point: mostly clear tonight, low near 37, then mostly sunny Friday, high near 59. No weather event ran today, so there are no storm or rain totals to close out.</li>
+<li><b>CHP —</b> The Stockton board (updated 5:26 PM) holds five incidents — an animal hazard on SR-88 at E Comstock Rd in the Stockton area, a no-injury collision on I-205 at MacArthur Dr in Tracy, an unknown-injury collision on southbound SR-99 at Jack Tone Rd, a minor-injury collision on the S 99 Frontage Rd in Stockton, and an unknown-injury collision at Patterson Pass Rd / Via Nicolo in Tracy — none in the beat, and no chain-control posting.</li>
+<li><b>Chains —</b> No open crossing carries chain control; SR-4&#8217;s open lower stretch still requires chains on all vehicles except four-wheel-drive with snow tires, below its winter closure.</li>
+<li><b>Still ahead today —</b> From the events database below: the Jackson Santa Patrol rolls its second evening — tonight is the green route — and Jackson&#8217;s Tunnel of Lights and Great Christmas Light Show burn on through Dec 31; the Volcano and Sutter Creek locals&#8217; hours that opened at 4 run to 6.</li>
+<li><b>Tonight —</b> The waxing gibbous Moon, about 56% lit, stays up until 1:08 AM, leaving the small hours dark for the tapering Geminids.</li>
+</ul><!-- /LEAD:BODY --></div>'''
+html=sub(r'<div><!-- LEAD:BODY -->.*?</div>',lead,html,flags=re.S,label="lead body")
+
+safety='''
+    <div class="item"><p><b>SR-88 — today&#8217;s one-way tree-work control has ended; Friday is the final day.</b> Caltrans District 10&#8217;s weekly Amador County advisory ran one-way control for tree work between Toyon Road and Volcano Pioneer Road <b>today until 4:00 PM</b>; the window returns <b>Fri Dec 18, 8:00 AM–4:00 PM</b> — the last day of the Tue–Fri run — with delays of about ten minutes; schedules can shift with weather and incidents. Caltrans&#8217; 5:26 PM road report for SR-88 carries no restriction this evening — as all week, the daytime work window does not appear in the road report, so drivers should still plan for the control the advisory posts during its hours.</p><p class="meta">Source: Caltrans District 10 traffic advisory for Amador County (week of Dec 15) · Caltrans SR-88 road report checked 5:26 PM PT, Dec 17</p></div>
+    <div class="item"><p><b>CHP board — five incidents at the evening read; none stands in the beat.</b> The Stockton center&#8217;s board, updated <b>5:26 PM</b>, holds <b>five incidents</b>: an animal hazard on SR-88 at E Comstock Rd in the Stockton area (5:21 PM — that stretch of SR-88 is in San Joaquin County, not the foothills), a no-injury collision on eastbound I-205 at the N MacArthur Dr off-ramp in Tracy (5:09 PM), an unknown-injury collision on southbound SR-99 at Jack Tone Rd (4:50 PM), a minor-injury collision on the S 99 Frontage Rd in Stockton (4:06 PM), and an unknown-injury collision at S Patterson Pass Rd / Via Nicolo in Tracy (3:58 PM). Midday&#8217;s three incidents have cleared. Nothing stands in Fiddletown, Plymouth, Jackson, Sutter Creek, Drytown, Ione or Volcano, nothing stands on SR-49, SR-88, SR-124, SR-104, SR-26 or SR-16 in the beat, and no chain-control posting stands on the board this evening.</p><p class="meta">Source: <a href="https://cad.chp.ca.gov/Traffic.aspx">CHP CAD Traffic — Stockton center</a>, read 5:26 PM PT, Dec 17 (board updated 5:26:43 PM)</p></div>
+    <div class="item"><p><b>Roads — Caltrans reports no restrictions on SR-88, SR-124, SR-104 or SR-16 in the beat at the evening read, and no open crossing carries chain control.</b> Caltrans&#8217; 5:26–5:27 PM reports carry <b>no traffic restrictions on SR-88 over Carson Pass</b> and <b>no restrictions on SR-124, SR-104 or SR-16</b>; SR-49&#8217;s only control is one-way traffic far north near Sierra City, outside the beat, and SR-26&#8217;s only control is one-way night construction far west in Stockton (SR-99 to Murray Rd, nights through Dec 18). <b>I-80</b> over Donner Summit runs open — no closure at the summit; all westbound trucks are still required to stop at the brake-check area 0.5 mi west of Nyack, and a dense-fog advisory stands far west at the Bay Bridge. <b>US-50</b> over Echo Summit stands open with no restrictions at the pass (its only closures are the nightly westbound connectors to I-5 and SR-99 in Sacramento), as do SR-89 over Luther Pass, SR-267, SR-70 and SR-44. <b>The winter closures hold</b> on SR-4, SR-108, SR-120 and Monitor Pass, and SR-4&#8217;s open lower stretch (Cottage Springs to the Mt Reba Turnoff) still requires chains on all vehicles except four-wheel-drive with snow tires — the crest&#8217;s only chain requirement. The full 21-crossing table stands below, refreshed this evening.</p><p class="meta">Source: Caltrans road reports for SR-88, SR-89, SR-49, SR-124, SR-104, SR-26, SR-16, SR-36, SR-44, SR-70, SR-267, SR-28, I-80, US-50, SR-4, SR-108, SR-120 &amp; US-395, checked 5:26–5:27 PM PT, Dec 17 · CHP CAD Traffic — Stockton center, read 5:26 PM PT, Dec 17</p></div>
+    <div class="item"><p><b>Weather — no alert in effect; mostly clear tonight, low near 37; Friday mostly sunny, high near 59.</b> At the evening check (5:26 PM), the National Weather Service alert feed carries <b>no watch, warning, or advisory for the Fiddletown point</b>. <b>Tonight:</b> mostly clear, low near 37, east-northeast wind around 2 mph. <b>Friday:</b> mostly sunny, high near 59. No weather event ran today, so there are no storm or rain totals to close out.</p><p class="meta">Source: National Weather Service Sacramento — alerts &amp; forecast for the Fiddletown point (grid STO 66,60), checked 5:26 PM PT, Dec 17</p></div>
+    <div class="item"><p><b>Fire — quiet in the foothills at the evening check.</b> No fire incident in the beat appears on the CHP board this evening. Burn-day status: the paper does not state it — the recorded Burn Day Line (updated daily 4–5 PM) is the authority; call before lighting any outdoor fire (see the Burn Day Line in the rail).</p><p class="meta">Source: CHP CAD Traffic — Stockton center, read 5:26 PM PT, Dec 17</p></div>
+  '''
+html=replace_block(html,"safety-wire",safety)
+
+s,e=block_span(html,"today-events"); blk=html[s:e]
+blk=blk.replace('(539 published rows read at midday)','(539 published rows read this evening)')
+blk=blk.replace('<b>A locals&#8217; Thursday — Volcano and Sutter Creek pour at 4, tamales at 4:30, and Santa back on patrol in Jackson.</b>','<b>A locals&#8217; Thursday evening — Volcano and Sutter Creek pour until 6, and Santa back on patrol in Jackson.</b>')
+html=html[:s]+blk+html[e:]
+
+html=sub(r'<b>The wire is quiet at the midday check\.</b>','<b>The wire is quiet at the evening check.</b>',html,label="cw quiet")
+html=sub(r'No new post from the wire&#8217;s watch list has cleared the paper&#8217;s importance bar this morning\.','No new post from the wire&#8217;s watch list has cleared the paper&#8217;s importance bar this afternoon.',html,label="cw quiet2")
+html=html.replace('Caltrans tree work on SR-88 under way until 4 PM, in the Safety Wire above.','Caltrans tree work on SR-88 done for today and back Friday at 8 AM for its final day, in the Safety Wire above.')
+
+html=sub(r'<p>The crest reads the same winter shape at midday:.*?</p>','<p>The crest reads the same winter shape this evening: <b>twelve crossings read fully open, seven are closed for the winter, and two are marked check before you go</b>. <b>SR-88 over Carson Pass stands open with no restrictions reported</b> — Caltrans&#8217; 5:26 PM report carries no restriction (the tree-work one-way control down the hill, between Toyon Road and Volcano Pioneer Road, ended at 4:00 PM today and returns Fri Dec 18, 8:00 AM–4:00 PM for its final day — see the Safety Wire) — and no open crossing carries chain control; SR-4&#8217;s open lower stretch still requires chains on all vehicles except four-wheel-drive with snow tires, Cottage Springs to the Mt Reba Turnoff, below the winter closure — the crest&#8217;s only chain requirement. I-80 runs open at Donner Summit this evening, with the standing westbound truck brake check west of Nyack and a dense-fog advisory far west. The winter closures hold on SR-4, SR-108, SR-120, Monitor Pass and the old Donner Pass road. On the Nevada side, Mount Rose Summit carries its last fresh read (Fri Dec 11, 12:11 PM, Nevada 511: open, no chain control) with the read time stated, and Spooner and Daggett carry their last known status the same way — no fresher NDOT read could be obtained this evening. This evening table is refreshed from today&#8217;s 5:26 PM Caltrans reads of every California crossing route. Elevations from <a href="https://davedellaquila.github.io/sierra-crest-passes/">Dave&#8217;s Sierra Crest Passes tracker</a>.</p>',html,flags=re.S,label="passes intro")
+html=html.replace("(Caltrans, 12:30 PM today)","(Caltrans, 5:26 PM today)")
+html=html.replace("no fresher NDOT read could be obtained at midday","no fresher NDOT read could be obtained this evening")
+html=sub(r'<p class="meta">Sources: Caltrans road conditions for every California crossing route, read fresh Thu Dec 17, 2026, 12:30 PM PT for this Midday Edition.*?</p>','<p class="meta">Sources: Caltrans road conditions for every California crossing route, read fresh Thu Dec 17, 2026, 5:26 PM PT for this Evening Edition · CHP CAD Traffic — Stockton center, read 5:26 PM today (five incidents, none in the beat, no chain-control posting) · Nevada 511 could not be freshly read this evening — the three Nevada-side rows carry their last known status with its read time stated in the row · Donner Pass Rd per CHP (Wed Nov 18) — a county road, carried with its read date stated. Statuses refresh every edition; an unread source carries its last known status with its read time.</p>',html,flags=re.S,label="passes source")
+
+open(p,"w",encoding="utf-8").write(html)
+print("evening build ok",len(html))
