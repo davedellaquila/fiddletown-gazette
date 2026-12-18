@@ -51,6 +51,9 @@ If any answer is wrong, the item does not print. This line is from Guardian Budd
 - **Set by the Morning Edition; carried forward by Midday/Evening** (Evening may refresh the viewing note). Always carry an honest viewing note tied to the actual forecast — if it's cloudy, say so; never oversell a sky nobody can see.
 - Staged research may live in `sky/YYYY-MM-DD.md`.
 
+## Lead board summary — bullet format (Dave's ruling, Thu Dec 17, 2026)
+The LEAD:BODY board summary is NEVER one long paragraph. It ships as a one-line intro plus a `<ul class="lead-board">` (style block `#lead-board-style` rides in the lead section) of short bullets, one per topic, in this order, each opening with a bold lead-in and NO other bolding in the bullet: **Roads —** (road work, closures, the road-report caveat) · **Weather —** (the NWS point forecast + alerts state) · **CHP —** (the board's incidents, named, with the in-beat verdict) · **Chains —** (chain control on the open crossings; SR-4's lower-stretch note) · **Still ahead today —** (the day's remaining events, from the database) · **Tonight —** (moon and sky). A topic with genuinely nothing to report is omitted rather than padded. Restructure only — the facts are the edition's own, exactly as the wires gave them. Dave's words (Dec 17, 2026): the run-together paragraph "is a wall of text"; bolding runs throughout the paragraph is half of what makes it read that way.
+
 ## Standing treatment — Weather Events (added Oct 31, 2026, Dave's word: "obviously the weather events")
 - Weather *events* are news, not just a forecast box: storm systems moving in, first rain/snow of the season, heat and freeze events, burn-day status changes, wind events.
 - When a weather event is in progress or credibly forecast, the edition carries it as a news item in the main flow (Lead or Around Town, as its importance earns) in addition to the Weather box.
