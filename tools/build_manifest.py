@@ -67,13 +67,30 @@ def section_entry(doc, sid):
         # Sections that lead with their content (Zen's saying, the Diversion's
         # title line) carry no h3/bold lead-in; the first sentence stands in.
         headline = re.split(r"(?<=[.!?]) ", essence_text)[0][:90]
-    inner = "".join(tostring(c, encoding="unicode") for c in el.iterchildren())
     img = el.xpath(".//img[1]")
     photo = alt = None
     if img:
         src = img[0].get("src", "")
         photo = src if src.startswith("http") else BASE + src.lstrip("/")
         alt = img[0].get("alt", "")
+    # essence_html must be email-safe at the source: drop style/script blocks
+    # (site CSS like the FCC banner is meaningless and broken in a mail
+    # client), absolutize relative URLs, and drop in-body <img> tags when the
+    # section's photo field already carries the picture (no duplicates).
+    frag = lh.fragment_fromstring(
+        "<div>" + "".join(tostring(c, encoding="unicode")
+                          for c in el.iterchildren()) + "</div>")
+    for bad in frag.xpath(".//style|.//script"):
+        bad.getparent().remove(bad)
+    for node in frag.xpath(".//*[@src or @href]"):
+        for attr in ("src", "href"):
+            v = node.get(attr)
+            if v and not v.startswith(("http://", "https://", "mailto:", "#")):
+                node.set(attr, BASE + v.lstrip("/"))
+    if photo:
+        for im in frag.xpath(".//img"):
+            im.getparent().remove(im)
+    inner = "".join(tostring(c, encoding="unicode") for c in frag.iterchildren())
     entry = {
         "id": sid,
         "headline": headline,
