@@ -326,3 +326,10 @@ honesty line stands while the Weekly digest is unbuilt: Weekly picks are
 recorded now and begin the first Sunday after the Weekly launches. The NEW
 badge in the section heading runs through Dec 23, 2026; remove the badge
 span (only) in the Dec 24 Morning build.
+
+The section-footer entry lines ("Get this section by email →") are standing
+page furniture, not per-build content: the #email-foot-script block before
+</body> appends the line at runtime to each bundle section present on the
+page and pre-ticks that bundle in the signup form on click. Builds carry
+the block forward like the lightbox; if a new bundle section is ever added,
+extend the script's MAP in the same change.

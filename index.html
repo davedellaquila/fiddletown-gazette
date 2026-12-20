@@ -1844,5 +1844,37 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
   expandForHash();
 })();
 </script>
+<style id="email-foot-style">
+.es-foot{margin:10px 0 0;text-align:right;font-size:.9rem}
+.es-foot a{color:#8a6d2f;text-decoration:none;font-weight:600}
+.es-foot a:hover{text-decoration:underline}
+</style>
+<script id="email-foot-script">
+(function () {
+  var MAP = { 'safety-wire': 'safety', 'today-events': 'today', 'week-events': 'week', 'community-center': 'week', 'featured-story': 'stories', 'vendor-spotlight': 'business', 'tasting-room': 'business', 'marker-of-the-day': 'roads', 'car-shows': 'roads', 'zen-today': 'reading', 'history': 'reading', 'book-club': 'reading', 'friday-diversion': 'levity', 'joke-of-the-day': 'levity' };
+  Object.keys(MAP).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el || el.querySelector('.es-foot')) return;
+    var p = document.createElement('p');
+    p.className = 'es-foot';
+    var a = document.createElement('a');
+    a.href = '#email-signup';
+    a.setAttribute('data-bundle', MAP[id]);
+    a.textContent = 'Get this section by email →';
+    p.appendChild(a);
+    el.appendChild(p);
+  });
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[data-bundle]') : null;
+    if (!a) return;
+    var box = document.querySelector('#gz-signup input[name="sections"][value="' + a.getAttribute('data-bundle') + '"]');
+    if (box && !box.checked) {
+      box.checked = true;
+      box.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
