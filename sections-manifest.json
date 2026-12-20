@@ -1,7 +1,7 @@
 {
  "date": "2026-12-20",
  "edition": "2026-12-20-morning",
- "generated_at": "2026-12-20T14:12:04+00:00",
+ "generated_at": "2026-12-20T15:45:36+00:00",
  "conditions_line": "No alert stands for the Fiddletown point: mostly cloudy this morning, high near 58 falling to about 52 this afternoon, rain after 4 PM (80% chance), south gusts to 35 mph; tonight rain is certain (100%), low near 36, gusts to 37. The Sierra above 3,500 feet is under a Winter Storm Warning, today 10:00 AM through Monday 4:00 PM — 2 to 10 inches above 3,500 feet, 10 to 20 above 5,000, over 2 feet at the higher peaks, winds gusting to 65 mph, the heaviest rates (1 to 3 inches an hour) tonight.",
  "bundles": {
   "safety": {
@@ -150,9 +150,9 @@
    "sections": [
     {
      "id": "featured-story",
-     "headline": "José María Amador.",
-     "essence_text": "José María Amador. He was born at the Presidio of San Francisco when California belonged to Spain, ran one of the great ranchos of Mexican California, and in the summer of 1848 walked into the Sierra foothills and dug gold from a creek that had no name. The creek took his name — then a city did, then a whole county, the only one in California named for a Californio. The full story is told on its own page. Read the full story: José María Amador → A Gazette feature · Published Dec 13, 2026",
-     "essence_html": "<p><b>José María Amador.</b> He was born at the Presidio of San Francisco when California belonged to Spain, ran one of the great ranchos of Mexican California, and in the summer of 1848 walked into the Sierra foothills and dug gold from a creek that had no name. The creek took his name — then a city did, then a whole county, the only one in California named for a Californio. The full story is told on its own page.</p> <p><a href=\"https://stories.fiddletowngazette.com/jose-maria-amador/\"><b>Read the full story: José María Amador →</b></a></p> <p class=\"meta\">A Gazette feature · Published Dec 13, 2026</p> ",
+     "headline": "Cook’s Station.",
+     "essence_text": "Cook’s Station. Dozens of inns once lined the wagon road over Carson Pass, and nearly all of them are gone — but at 5,000 feet on Highway 88, one cedar-shingled roadhouse is still pouring coffee, on a site that has fed travelers since Charley Stedham’s inn of 1852, through the toll-road era of the Amador–Nevada Wagon Road and Louis Cook’s tenure. It is the last station left on the Carson Pass road. The full story is told on its own page. Read the full story: Cook’s Station — The Inn That Outlived the Wagon Road → A Gazette feature · Published Dec 20, 2026",
+     "essence_html": "<p><b>Cook’s Station.</b> Dozens of inns once lined the wagon road over Carson Pass, and nearly all of them are gone — but at 5,000 feet on Highway 88, one cedar-shingled roadhouse is still pouring coffee, on a site that has fed travelers since Charley Stedham’s inn of 1852, through the toll-road era of the Amador–Nevada Wagon Road and Louis Cook’s tenure. It is the last station left on the Carson Pass road. The full story is told on its own page.</p> <p><a href=\"https://stories.fiddletowngazette.com/cook-s-station/\"><b>Read the full story: Cook’s Station — The Inn That Outlived the Wagon Road →</b></a></p> <p class=\"meta\">A Gazette feature · Published Dec 20, 2026</p> ",
      "link": "https://fiddletowngazette.com/#featured-story",
      "photo": null,
      "photo_alt": null
