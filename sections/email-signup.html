@@ -104,7 +104,7 @@
     fetch(form.action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, sections: p, frequency: freq(), source: 'front-page' })
+      body: JSON.stringify({ email: email, sections: p, frequency: freq(), source: form.getAttribute('data-src') || 'front-page' })
     }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (x) {
         if (x.j && x.j.ok) { show(x.j.already ? 'es-already' : 'es-done'); }

@@ -585,7 +585,7 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
     fetch(form.action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, sections: p, frequency: freq(), source: 'front-page' })
+      body: JSON.stringify({ email: email, sections: p, frequency: freq(), source: form.getAttribute('data-src') || 'front-page' })
     }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (x) {
         if (x.j && x.j.ok) { show(x.j.already ? 'es-already' : 'es-done'); }
@@ -1867,6 +1867,8 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a[data-bundle]') : null;
     if (!a) return;
+    var form = document.getElementById('gz-signup');
+    if (form) form.setAttribute('data-src', 'footer-' + a.getAttribute('data-bundle'));
     var box = document.querySelector('#gz-signup input[name="sections"][value="' + a.getAttribute('data-bundle') + '"]');
     if (box && !box.checked) {
       box.checked = true;
