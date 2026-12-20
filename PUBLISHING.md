@@ -311,3 +311,18 @@ build sets `data-urgent="1"` on the #safety-wire element. The manifest
 surfaces it as the safety bundle's `urgent` flag, which drives the one-line
 safety banner in every emailed edition that day. Ordinary wire items never
 set it.
+
+## Email signup card (Dec 19, 2026 — Email Delivery v1, Phase 4)
+
+The front page carries a standing signup section, #email-signup, between the
+Lead and the grid. Its canonical copy is `sections/email-signup.html`; every
+edition build installs that fragment verbatim at that position (if a build
+starts from the previous edition's page, the section is already there —
+verify its presence structurally, by its id, in the build's served checks).
+The form posts to buddy-server's gazetteSubscribe; do not rewire its fields
+(bundle keys safety/today/week/stories/business/roads/reading/levity;
+frequency daily/weekly/both) without Developer Buddy. The frequency note's
+honesty line stands while the Weekly digest is unbuilt: Weekly picks are
+recorded now and begin the first Sunday after the Weekly launches. The NEW
+badge in the section heading runs through Dec 23, 2026; remove the badge
+span (only) in the Dec 24 Morning build.
