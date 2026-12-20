@@ -339,3 +339,12 @@ dark override (warm dark panel, gold accents) — the card hard-codes its
 cream background, so without the override the site's dark text variables
 wash its labels out. Builds keep the dark block with the fragment; the
 section-footer .es-foot links carry their own dark override beside them.
+
+Stats page .stat rows: the .num cell carries a SHORT FIGURE ONLY — a
+count, a time, a temperature (about 10 characters at most, like the
+"7·0·12" passes tally). Never prose: a sentence in .num breaks the flex
+row and squeezes the .what text into a ribbon (Dec 19, 2026: "No
+restrictions in the beat at the evening read" ran as a .num and wrecked
+the Weather & the Roads card; the figure was 0). A prose finding goes in
+the .what label and span, with its count or short value in .num. The
+.stat .num CSS also carries max-width:220px as a safety net — keep it.
