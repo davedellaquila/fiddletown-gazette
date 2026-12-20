@@ -292,3 +292,22 @@ Dave flagged redundancy across the paper (road conditions were the example). Eve
 - **THIS DAY IN HISTORY MOVES UP (Dave's ruling, Tue Dec 15, 2026):** the History section now sits in the lead cluster — MAIN order runs Lead → Zen for Today → Safety Wire → **This Day in History** → Pass Cameras → Featured Story → Vendor Spotlight → Friday Diversion → Today in the Foothills → The Week Ahead → … (Star Chart keeps its own place further down; History no longer sits beside it). The ticker item moved with it (directly after the Safety Wire item). Edition builds preserve this order.
 - **FIRE SAFE FRONT-PAGE SECTION — RETIREMENT EXECUTED LATE (Dec 15, 2026):** the section was ordered retired in the Sat Dec 12 Morning build (it ran through Fri Dec 11) but never actually left — every snapshot from Dec 11 Evening onward still carries the full #fire-safe card, and the desk's Dec 12 spot-check wrongly reported it retired. The desk removed it Dec 15, 2026 while moving History up. The fire-safe.html PAGE stands, and the pointer to it remains where it lives. Builds must not restore the front-page section.
 - **EVENTS DATABASE NOW LIVES IN FIRESTORE (cutover Tue Dec 15, 2026, Dave's GO; Events Buddy's note):** the events database migrated from Supabase to Firestore — the delta sync reconciled exactly (575 events / 2,133 locations, ID-for-ID) and the public surfaces switched the same night: the events viewer and the homepage embed read events from Firestore, and both Places pages take their events feed from the Firestore-backed widget feed. **Edition builds now source Today in the Foothills and The Week Ahead from the WIDGET FEED: https://firebasestorage.googleapis.com/v0/b/fiddletown-events-files/o/widget%2Fevents.json?alt=media** — a JSON list of the published event records (same core fields: name, slug, dates/times, location, host_org, descriptions, status, website_url), regenerated on every database write. The widget feed carries NO source_label/source_url fields; card credits stay at feed level and per-event links stay slug-based, as they already render. The old Supabase REST feed stays live as the SOAK FALLBACK — read it only if the widget feed is unreachable, and say so in the report. Supabase is not cancelled; rollback is a repoint. Events Buddy's curation writes to Firestore from here on. **Locations still read from Supabase** (the deployed Firestore rules make locations signed-in-only; the rules fix is written up for Dave's next deploy — after it lands, Events Buddy switches locations over and tells the desk).
+
+## Email delivery manifest (Dec 19, 2026 — v1 Phase 1)
+
+Every edition build, after index.html is final and BEFORE the commit, runs
+`python3 tools/build_manifest.py index.html sections-manifest.json` and
+commits sections-manifest.json with the edition. The manifest is the email
+digest's source (Gazette Email Delivery v1): per-bundle sections with
+headline, essence (text + HTML), canonical link, photo, structured event
+items for Today/Week, the Safety Wire `urgent` flag, and the morning
+conditions line (from the lead board's Weather bullet). It is a BY-PRODUCT,
+never a dependency — if the manifest step fails, the edition still ships and
+the digest job simply skips that day; say so in the build report.
+
+Urgent flag (design brief Decision 5): when a Safety Wire item is
+editor-flagged urgent (evacuation notice, road closure, active fire), the
+build sets `data-urgent="1"` on the #safety-wire element. The manifest
+surfaces it as the safety bundle's `urgent` flag, which drives the one-line
+safety banner in every emailed edition that day. Ordinary wire items never
+set it.
