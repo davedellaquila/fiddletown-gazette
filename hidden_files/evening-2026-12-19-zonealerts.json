@@ -1,0 +1,387 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.98083d3b9ac2184c432f5a3bd8b8d7d614af10ae.002.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.98083d3b9ac2184c432f5a3bd8b8d7d614af10ae.002.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.98083d3b9ac2184c432f5a3bd8b8d7d614af10ae.002.1",
+                "areaDesc": "Mono",
+                "geocode": {
+                    "SAME": [
+                        "006051"
+                    ],
+                    "UGC": [
+                        "CAZ073"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ073"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.002.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-19T02:10:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.55a1c26cd7ee879306e5f431341c3b012de5a05c.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.55a1c26cd7ee879306e5f431341c3b012de5a05c.002.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-18T10:27:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-19T11:33:00-08:00",
+                "effective": "2026-12-19T11:33:00-08:00",
+                "onset": "2026-12-20T16:00:00-08:00",
+                "expires": "2026-12-20T15:00:00-08:00",
+                "ends": "2026-12-21T10:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Winter Storm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Reno NV",
+                "headline": "Winter Storm Warning issued December 19 at 11:33AM PST until December 21 at 10:00AM PST by NWS Reno NV",
+                "description": "* CHANGES...None.\n\n* WHAT...Heavy snow. Snow accumulations between 2 and 8 inches near\nand west of Highway 395, with 8 to 14 inches near the Sierra crest\nabove 8000 feet. Locally higher snowfall totals south and east of\nlarger lakes and in heavier snow bands. Winds gusting as high as 65\nmph, with ridge top gusts over 100 mph.\n\n* WHERE...Mono County.\n\n* WHEN...From 4 PM Sunday to 10 AM PST Monday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Monday morning commute. Strong winds could damage\ntrees and power lines. Visibilities may drop below 1/4 mile due to\nfalling and blowing snow. Whiteout conditions are expected and will\nmake travel treacherous and potentially life-threatening.\n\n* ADDITIONAL DETAILS...Prepare for rapidly worsening travel\nconditions by Sunday evening as snowfall rates of 2 to 3 inches per\nhour combine with strong winds. Much colder conditions will arrive\nSunday night, resulting in icy road conditions even after the snow\ndiminishes.",
+                "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "WSWREV"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS45 KREV 191933"
+                    ],
+                    "NWSheadline": [
+                        "WINTER STORM WARNING REMAINS IN EFFECT FROM 4 PM SUNDAY TO 10 AM PST MONDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KREV.WS.W.0006.261221T0000Z-261221T1800Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-21T10:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "WSW"
+                    ],
+                    "NationalWeatherService": [
+                        "WSW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.98083d3b9ac2184c432f5a3bd8b8d7d614af10ae.001.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.98083d3b9ac2184c432f5a3bd8b8d7d614af10ae.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.98083d3b9ac2184c432f5a3bd8b8d7d614af10ae.001.1",
+                "areaDesc": "Greater Lake Tahoe Area; Greater Lake Tahoe Area",
+                "geocode": {
+                    "SAME": [
+                        "006003",
+                        "006017",
+                        "006057",
+                        "006061",
+                        "032005",
+                        "032031",
+                        "032510"
+                    ],
+                    "UGC": [
+                        "CAZ072",
+                        "NVZ002"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ072",
+                    "https://api.weather.gov/zones/forecast/NVZ002"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-19T02:10:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.55a1c26cd7ee879306e5f431341c3b012de5a05c.001.2",
+                        "identifier": "urn:oid:2.49.0.1.840.0.55a1c26cd7ee879306e5f431341c3b012de5a05c.001.2",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-18T10:27:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-19T11:33:00-08:00",
+                "effective": "2026-12-19T11:33:00-08:00",
+                "onset": "2026-12-20T16:00:00-08:00",
+                "expires": "2026-12-20T15:00:00-08:00",
+                "ends": "2026-12-21T10:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Winter Storm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Reno NV",
+                "headline": "Winter Storm Warning issued December 19 at 11:33AM PST until December 21 at 10:00AM PST by NWS Reno NV",
+                "description": "* CHANGES...None.\n\n* WHAT...Heavy snow. Snow accumulations between 3 and 8 inches, with\n8 to 18 inches above 7000 feet. Locally higher snowfall totals\nsouth and east of Lake Tahoe and in heavier snow bands. Winds\ngusting as high as 65 mph, with ridge top gusts over 100 mph.\n\n* WHERE...Greater Lake Tahoe Area.\n\n* WHEN...From 4 PM Sunday to 10 AM PST Monday.\n\n* IMPACTS...Travel could be very difficult. The hazardous conditions\nwill impact the Monday morning commute. Strong winds could damage\ntrees and power lines. Visibilities may drop below 1/4 mile due to\nfalling and blowing snow. Whiteout conditions are expected and will\nmake travel treacherous and potentially life-threatening.\n\n* ADDITIONAL DETAILS...Prepare for rapidly worsening travel\nconditions by Sunday evening as snowfall rates of 2 to 3 inches per\nhour combine with strong winds. Much colder conditions will arrive\nSunday night, resulting in icy road conditions even after the snow\ndiminishes.",
+                "instruction": "If you must travel, keep an extra flashlight, food, and water in your\nvehicle in case of an emergency. The latest road conditions for the\nstate you are calling from can be obtained by calling 5 1 1.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "WSWREV"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS45 KREV 191933"
+                    ],
+                    "NWSheadline": [
+                        "WINTER STORM WARNING REMAINS IN EFFECT FROM 4 PM SUNDAY TO 10 AM PST MONDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KREV.WS.W.0006.261221T0000Z-261221T1800Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-21T10:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "WSW"
+                    ],
+                    "NationalWeatherService": [
+                        "WSW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bfa247c734d25041157c12305c29a1e0966d20d5.004.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bfa247c734d25041157c12305c29a1e0966d20d5.004.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.bfa247c734d25041157c12305c29a1e0966d20d5.004.1",
+                "areaDesc": "Mono",
+                "geocode": {
+                    "SAME": [
+                        "006051"
+                    ],
+                    "UGC": [
+                        "CAZ073"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ073"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.004.2",
+                        "identifier": "urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.004.2",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-18T01:35:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-19T11:21:00-08:00",
+                "effective": "2026-12-19T11:21:00-08:00",
+                "onset": "2026-12-20T07:00:00-08:00",
+                "expires": "2026-12-20T19:00:00-08:00",
+                "ends": "2026-12-20T19:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "High Wind Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Reno NV",
+                "headline": "High Wind Warning issued December 19 at 11:21AM PST until December 20 at 7:00PM PST by NWS Reno NV",
+                "description": "* CHANGES...Shortened the duration of the High Wind Warning, as the\nWinter Storm Warning will absorb the strong wind wording.\n\n* WHAT...Southwest winds 25 to 35 mph with gusts up to 65 mph. Wind\nprone canyons along Highway 395 could see wind gusts of 70-80 mph.\nRidge top gusts over 100 mph.\n\n* WHERE...Mono County.\n\n* WHEN...From 7 AM to 7 PM PST Sunday.\n\n* IMPACTS...Damaging winds could blow down trees and power lines.\nWidespread power outages are possible. Travel could be difficult,\nespecially for high profile vehicles.",
+                "instruction": "Now is the time to secure loose outdoor items such as patio\nfurniture, holiday decorations, and trash cans before winds increase\nwhich could blow these items away. The best thing to do is prepare\nahead of time by making sure you have extra food and water on hand,\nflashlights with spare batteries and/or candles in the event of a\npower outage.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "NPWREV"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS75 KREV 191921"
+                    ],
+                    "NWSheadline": [
+                        "HIGH WIND WARNING NOW IN EFFECT FROM 7 AM TO 7 PM PST SUNDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.EXT.KREV.HW.W.0002.261220T1500Z-261221T0300Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-20T19:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "HWW"
+                    ],
+                    "NationalWeatherService": [
+                        "HWW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bfa247c734d25041157c12305c29a1e0966d20d5.002.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bfa247c734d25041157c12305c29a1e0966d20d5.002.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.bfa247c734d25041157c12305c29a1e0966d20d5.002.1",
+                "areaDesc": "Greater Lake Tahoe Area; Greater Lake Tahoe Area",
+                "geocode": {
+                    "SAME": [
+                        "006003",
+                        "006017",
+                        "006057",
+                        "006061",
+                        "032005",
+                        "032031",
+                        "032510"
+                    ],
+                    "UGC": [
+                        "CAZ072",
+                        "NVZ002"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ072",
+                    "https://api.weather.gov/zones/forecast/NVZ002"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2",
+                        "identifier": "urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-18T01:35:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-19T11:21:00-08:00",
+                "effective": "2026-12-19T11:21:00-08:00",
+                "onset": "2026-12-20T04:00:00-08:00",
+                "expires": "2026-12-20T19:00:00-08:00",
+                "ends": "2026-12-20T19:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "High Wind Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Reno NV",
+                "headline": "High Wind Warning issued December 19 at 11:21AM PST until December 20 at 7:00PM PST by NWS Reno NV",
+                "description": "* CHANGES...Shortened the duration of the High Wind Warning, as the\nWinter Storm Warning will absorb the strong wind wording.\n\n* WHAT...Southwest winds 30 to 40 mph with gusts up to 65 mph. Waves\non Lake Tahoe 3 to 6 feet. Highest waves along northeastern shores.\nRidge top winds over 100 mph.\n\n* WHERE...Greater Lake Tahoe Area.\n\n* WHEN...From 4 AM to 7 PM PST Sunday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Strong\nwinds and rough waves on area lakes will create dangerous\nconditions for small craft. Tree limbs could be blown down and a\nfew power outages may result.",
+                "instruction": "Now is the time to secure loose outdoor items such as patio\nfurniture, holiday decorations, and trash cans before winds increase\nwhich could blow these items away. The best thing to do is prepare\nahead of time by making sure you have extra food and water on hand,\nflashlights with spare batteries and/or candles in the event of a\npower outage. Consider postponing boating activities on the lake\nuntil a day with less wind.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "NPWREV"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS75 KREV 191921"
+                    ],
+                    "NWSheadline": [
+                        "HIGH WIND WARNING NOW IN EFFECT FROM 4 AM TO 7 PM PST SUNDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.EXT.KREV.HW.W.0002.261220T1200Z-261221T0300Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-20T19:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "HWW"
+                    ],
+                    "NationalWeatherService": [
+                        "HWW"
+                    ]
+                }
+            }
+        }
+    ],
+    "title": "Current watches, warnings, and advisories",
+    "updated": "2026-12-20T01:25:48+00:00"
+}
