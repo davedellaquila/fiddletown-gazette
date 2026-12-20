@@ -333,3 +333,9 @@ page furniture, not per-build content: the #email-foot-script block before
 page and pre-ticks that bundle in the signup form on click. Builds carry
 the block forward like the lightbox; if a new bundle section is ever added,
 extend the script's MAP in the same change.
+
+Dark mode: the signup card's style block carries a prefers-color-scheme
+dark override (warm dark panel, gold accents) — the card hard-codes its
+cream background, so without the override the site's dark text variables
+wash its labels out. Builds keep the dark block with the fragment; the
+section-footer .es-foot links carry their own dark override beside them.
