@@ -537,6 +537,7 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
         <label><input type="checkbox" name="sections" value="business"> <span><b>Local Business &amp; the Tasting Room</b> — Spotlight + winery news</span></label>
         <label><input type="checkbox" name="sections" value="roads"> <span><b>Roads &amp; Wheels</b> — Marker of the Day + car shows</span></label>
         <label><input type="checkbox" name="sections" value="reading"> <span><b>Reading &amp; Reflection</b> — Zen, history, the Book Club</span></label>
+        <label><input type="checkbox" name="sections" value="nan"> <span><b>Nan&#8217;s Corner</b> — dispatches and recipes from Nan</span></label>
         <label><input type="checkbox" name="sections" value="levity"> <span><b>A Little Levity</b> — the Friday Diversion + the daily joke</span></label>
       </div>
     </fieldset>
@@ -568,7 +569,7 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
 (function () {
   var form = document.getElementById('gz-signup');
   if (!form) return;
-  var NAMES = { safety: 'Need to Know', today: 'Today in the Foothills', week: 'The Week Ahead', stories: 'Stories', business: 'Local Business & the Tasting Room', roads: 'Roads & Wheels', reading: 'Reading & Reflection', levity: 'A Little Levity' };
+  var NAMES = { safety: 'Need to Know', today: 'Today in the Foothills', week: 'The Week Ahead', stories: 'Stories', business: 'Local Business & the Tasting Room', roads: 'Roads & Wheels', reading: 'Reading & Reflection', nan: 'Nan\'s Corner', levity: 'A Little Levity' };
   var FREQ = { daily: 'Daily at 6:30 AM', weekly: 'Weekly on Sundays at 7 AM', both: 'Daily + the Sunday Weekly' };
   function picks() {
     var out = [];
@@ -1842,7 +1843,7 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
 </style>
 <script id="email-foot-script">
 (function () {
-  var MAP = { 'safety-wire': 'safety', 'today-events': 'today', 'week-events': 'week', 'community-center': 'week', 'featured-story': 'stories', 'vendor-spotlight': 'business', 'tasting-room': 'business', 'marker-of-the-day': 'roads', 'car-shows': 'roads', 'zen-today': 'reading', 'history': 'reading', 'book-club': 'reading', 'friday-diversion': 'levity', 'joke-of-the-day': 'levity' };
+  var MAP = { 'safety-wire': 'safety', 'today-events': 'today', 'week-events': 'week', 'community-center': 'week', 'featured-story': 'stories', 'vendor-spotlight': 'business', 'tasting-room': 'business', 'marker-of-the-day': 'roads', 'car-shows': 'roads', 'zen-today': 'reading', 'history': 'reading', 'book-club': 'reading', 'nans-corner': 'nan', 'friday-diversion': 'levity', 'joke-of-the-day': 'levity' };
   Object.keys(MAP).forEach(function (id) {
     var el = document.getElementById(id);
     if (!el || el.querySelector('.es-foot')) return;

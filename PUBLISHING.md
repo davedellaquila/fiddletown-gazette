@@ -322,7 +322,7 @@ edition build installs that fragment verbatim at that position (if a build
 starts from the previous edition's page, the section is already there —
 verify its presence structurally, by its id, in the build's served checks).
 The form posts to buddy-server's gazetteSubscribe; do not rewire its fields
-(bundle keys safety/today/week/stories/business/roads/reading/levity;
+(bundle keys safety/today/week/stories/business/roads/reading/nan/levity — the ninth, Nan's Corner, added Mon Dec 21, 2026 at Dave's direction as its own pickable bundle, opt-in only, never a default;
 frequency daily/weekly/both) without Developer Buddy. The frequency note's
 honesty line stands while the Weekly digest is unbuilt: Weekly picks are
 recorded now and begin the first Sunday after the Weekly launches. The NEW

@@ -41,6 +41,7 @@ BUNDLES = [
     ("business", "Local Business & the Tasting Room", ["vendor-spotlight", "tasting-room"]),
     ("roads",    "Roads & Wheels",                 ["marker-of-the-day", "car-shows"]),
     ("reading",  "Reading & Reflection",           ["zen-today", "history", "book-club"]),
+    ("nan",      "Nan's Corner",                   ["nans-corner"]),
     ("levity",   "A Little Levity",                ["friday-diversion", "joke-of-the-day"]),
 ]
 SEASONAL = {"gold-country-christmas": "today", "gift-ideas": "business"}

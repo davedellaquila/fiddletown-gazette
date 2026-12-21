@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
  "edition": "2026-12-21-morning",
- "generated_at": "2026-12-21T14:37:43+00:00",
+ "generated_at": "2026-12-21T14:50:47+00:00",
  "conditions_line": "No alert stands for the Fiddletown point: rain and areas of fog this morning, partly sunny, high near 43 falling to about 41; tonight clear, widespread frost and freezing fog, low near 27. The Sierra above 3,000 feet stays under a Winter Storm Warning through today 4:00 PM .",
  "bundles": {
   "safety": {
@@ -190,6 +190,20 @@
      "link": "https://fiddletowngazette.com/#book-club",
      "photo": "https://fiddletowngazette.com/media/book-club-wild-shore.jpg",
      "photo_alt": "The Fiddletown Book Club flyer for December’s Read of the Month: The Wild Shore by Kim Stanley Robinson, first book of the Three Californias trilogy"
+    }
+   ]
+  },
+  "nan": {
+   "name": "Nan's Corner",
+   "sections": [
+    {
+     "id": "nans-corner",
+     "headline": "Delicious Ham and Potato Soup",
+     "essence_text": "OUR FOUNDING CONTRIBUTOR The Gazette has a correspondent. Nan Dell'Aquila writes this corner — dispatches, notes, and observations from her side of the foothills — filed by email and printed under her byline, as she sends them. (Her recipes live in the Recipe Archive — this corner is for everything else.) By Nan Dell'Aquila · Tue Dec 15, 2026 Nan's newest filing is winter comfort in a bowl: Delicious Ham and Potato Soup , from her recipe card — diced potatoes simmered with ham, celery and onion, then finished with a butter-and-flour milk sauce until the pot turns creamy. Makes 8 cups. The full recipe runs right here, and the dish stands permanently in the Recipe Archive , photo included and tappable to her card, per her standing request. In the pot: 3½ cups peeled and diced potatoes · 3¼ cups water · ¾ cup diced cooked ham · ⅓ cup diced celery · ⅓ cup finely chopped onion · 2 tbsp chicken bouillon granules · 1 tsp ground white or black pepper, or to taste · ½ tsp salt, or to taste · 5 tbsp butter · 5 tbsp all-purpose flour · 2 cups milk Put the potatoes, water, ham, celery and onion in a stockpot, bring it to a boil, and simmer over medium heat until the potatoes are tender, 10 to",
+     "essence_html": "<p class=\"meta\" style=\"margin-bottom:6px\">OUR FOUNDING CONTRIBUTOR</p>\n    <p>The Gazette has a correspondent. <b>Nan Dell'Aquila</b> writes this corner — dispatches, notes, and observations from her side of the foothills — filed by email and printed under her byline, as she sends them. (Her recipes live in the Recipe Archive — this corner is for everything else.)</p>\n    <div id=\"nan-pieces\"><div class=\"item nan-piece\" id=\"nan-1a27ab7d\"><h3>Delicious Ham and Potato Soup</h3><p class=\"meta\">By Nan Dell'Aquila · Tue Dec 15, 2026</p><a class=\"fg-wrap\" href=\"https://recipekeeperonline.com/recipe/5EhF6TlhuE-s9Ojteqomzg\"/><p>Nan's newest filing is winter comfort in a bowl: <b>Delicious Ham and Potato Soup</b>, from her recipe card — diced potatoes simmered with ham, celery and onion, then finished with a butter-and-flour milk sauce until the pot turns creamy. Makes 8 cups. The full recipe runs right here, and the dish stands permanently in <a href=\"https://fiddletowngazette.com/recipes.html\">the Recipe Archive</a>, photo included and tappable to her card, per her standing request.</p><p style=\"margin-top:6px\"><b>In the pot:</b> 3½ cups peeled and diced potatoes · 3¼ cups water · ¾ cup diced cooked ham · ⅓ cup diced celery · ⅓ cup finely chopped onion · 2 tbsp chicken bouillon granules · 1 tsp ground white or black pepper, or to taste · ½ tsp salt, or to taste · 5 tbsp butter · 5 tbsp all-purpose flour · 2 cups milk</p><p style=\"margin-top:6px\">Put the potatoes, water, ham, celery and onion in a stockpot, bring it to a boil, and simmer over medium heat until the potatoes are tender, 10 to 15 minutes; stir in the bouillon, pepper and salt. In a separate saucepan, melt the butter over medium-low heat, stir in the flour and cook until thick, about a minute, then whisk in the milk and cook, stirring, until it thickens, 4 to 5 minutes. Pour the milk mixture into the stockpot and cook and stir until warmed through. Serve and enjoy.</p><p style=\"margin-top:6px\"><b>Nan's note, from her recipe card (Dec 15, 2026):</b> “Made this for dinner served with a baguette of crusty bread. Yum! I first cooked bacon in the soup pot, pulled it out when it was crispy and drained the fat from the pan, leaving about 2 tbl of the fat in the pot. I also used carrots along with the onion and celery. For the milk I used canned evaporated milk. It turned out absolutely delicious, perfect for a cold winter evening!”</p><p class=\"meta fg-clear\" style=\"margin-top:5px\">Filed by email · Her card: <a href=\"https://recipekeeperonline.com/recipe/5EhF6TlhuE-s9Ojteqomzg\">Recipe Keeper — Delicious Ham and Potato Soup</a> · Original recipe: <a href=\"https://www.allrecipes.com/recipe/56927/delicious-ham-and-potato-soup/\">Allrecipes</a></p></div></div>\n    \n    <p class=\"meta\" style=\"margin-top:8px\">Nan's Corner opened Oct 31, 2026</p>\n  ",
+     "link": "https://fiddletowngazette.com/#nans-corner",
+     "photo": "https://fiddletowngazette.com/media/ham-and-potato-soup.jpg",
+     "photo_alt": "A bowl of Delicious Ham and Potato Soup — creamy potato soup with pink ham cubes, topped with shredded Cheddar and snipped chives, small bowls of Cheddar and chives at the side"
     }
    ]
   },
