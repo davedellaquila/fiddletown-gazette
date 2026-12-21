@@ -203,6 +203,19 @@ def check(html, label):
                 break
     if re.search(r"\\g<\d+>", body):
         fails.append("literal \\g<N> regex replacement fragment(s) in body text — a splice ran markup through a replacement template")
+    # 6b. Album of the Day freshness — the ALBUM block's meta line must name the
+    # edition's own date. A silent carry of yesterday's pick is the failure this
+    # guards (Dec 21, 2026: the Morning edition printed Dec 20's Kaya with its
+    # Dec 20 meta line, undisclosed; Dave caught it). A build that cannot lift
+    # the day's pick fails here and must report the carry, per PUBLISHING.md.
+    _em0 = re.search(r'<meta name="fg-edition" content="(\d{4})-(\d{2})-(\d{2})-(morning|midday|evening)"', html)
+    _alb = re.search(r"<!-- ALBUM:BEGIN.*?Music Buddy's pick for [A-Za-z]+, ([A-Za-z]+) (\d{1,2}), (\d{4})", html, re.S)
+    if _em0 and _alb:
+        _months = {m: i + 1 for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"])}
+        _want = (int(_em0.group(1)), int(_em0.group(2)), int(_em0.group(3)))
+        _got = (int(_alb.group(3)), _months.get(_alb.group(1), 0), int(_alb.group(2)))
+        if _got != _want:
+            fails.append(f"Album of the Day is stale: the block's meta names {_alb.group(1)} {_alb.group(2)}, {_alb.group(3)} but the edition is {_want[0]}-{_want[1]:02d}-{_want[2]:02d} — lift today's pick from Music Buddy's homepage, or report the carry in the edition report (never carry silently)")
     # 7. RETIRED Dec 9, 2026 — the Daily Question closed by Dave's ruling (Dec 8, 2026); the box was removed in the Wed Dec 9 Morning build, so there is no freshness check to run. (The edition-meta read stays: check 8 uses it.)
     em = re.search(r'<meta name="fg-edition" content="(\d{4}-\d{2}-\d{2})-(morning|midday|evening)"', html)
     # 8. Joke / riddle / Zen full-history no-repeat (see docstring).
