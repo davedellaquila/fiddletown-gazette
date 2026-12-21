@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
  "edition": "2026-12-21-morning",
- "generated_at": "2026-12-21T14:36:04+00:00",
+ "generated_at": "2026-12-21T14:37:43+00:00",
  "conditions_line": "No alert stands for the Fiddletown point: rain and areas of fog this morning, partly sunny, high near 43 falling to about 41; tonight clear, widespread frost and freezing fog, low near 27. The Sierra above 3,000 feet stays under a Winter Storm Warning through today 4:00 PM .",
  "bundles": {
   "safety": {
@@ -144,17 +144,6 @@
      "link": "https://fiddletowngazette.com/#tasting-room",
      "photo": null,
      "photo_alt": null
-    },
-    {
-     "id": "gift-ideas",
-     "headline": "A bottle from the valley floor.",
-     "essence_text": "THE DESK’S ROUNDUP · LOCAL FIRST, MOSTLY Three weeks out, the desk offers its annual service: gift ideas with a foothills lean, for the people on your list who are hard to buy for — which is to say, everyone. A bottle from the valley floor. A Shenandoah Valley red from one of the wineries in From the Tasting Room travels well, needs no wrapping beyond a bow, and has never once been regifted in the history of Christmas. A dinner club membership. The Tin Roof Bistro Club in Jackson — two bottles of wine and two dinners, $70 a month, covered in Around Town this week — is a gift that keeps arriving all year. Something from the country store. Sizemore Country Store in Volcano (the Gazette’s first Vendor Spotlight, elsewhere in today’s paper) is the place for a basket of local goods put together by people who know what’s good. A book the neighbors are reading. The Fiddletown Book Club’s December pick is The Wild Shore by Kim Stanley Robinson — buy it for the reader on your list and they’ll have something to talk about at the next meeting. A box from the bakery. Baked in Amador, on Main Street in Volcano, does winter hours Friday through Sunday — a box of whatever’s fresh makes a better h",
-     "essence_html": "<p class=\"meta\" style=\"margin-bottom:6px\">THE DESK’S ROUNDUP · LOCAL FIRST, MOSTLY</p>\n  <p>Three weeks out, the desk offers its annual service: gift ideas with a foothills lean, for the people on your list who are hard to buy for — which is to say, everyone.</p>\n  <div class=\"item\"><p><b>A bottle from the valley floor.</b> A Shenandoah Valley red from one of the wineries in From the Tasting Room travels well, needs no wrapping beyond a bow, and has never once been regifted in the history of Christmas.</p></div>\n  <div class=\"item\"><p><b>A dinner club membership.</b> The Tin Roof Bistro Club in Jackson — two bottles of wine and two dinners, $70 a month, covered in Around Town this week — is a gift that keeps arriving all year.</p></div>\n  <div class=\"item\"><p><b>Something from the country store.</b> Sizemore Country Store in Volcano (the Gazette’s first Vendor Spotlight, elsewhere in today’s paper) is the place for a basket of local goods put together by people who know what’s good.</p></div>\n  <div class=\"item\"><p><b>A book the neighbors are reading.</b> The Fiddletown Book Club’s December pick is <i>The Wild Shore</i> by Kim Stanley Robinson — buy it for the reader on your list and they’ll have something to talk about at the next meeting.</p></div>\n  <div class=\"item\"><p><b>A box from the bakery.</b> Baked in Amador, on Main Street in Volcano, does winter hours Friday through Sunday — a box of whatever’s fresh makes a better hostess gift than another candle.</p></div>\n  <div class=\"item\"><p><b>For the Faithful.</b> A 49ers jersey or a good piece of fan gear is the right gift for a lot of this readership — red and gold wear well in the foothills, and game days at the neighbors’ are practically a section of this paper.</p></div>\n  <p style=\"margin-top:6px\"><b>A word of caution from the desk:</b> if a name-brand jersey turns up priced far below what the real thing sells for everywhere else, it is almost certainly a knockoff. Buy from sellers you can name — the real thing costs what it costs, and the Faithful deserve the genuine article.</p>\n  <div class=\"item\"><p><b>An evening out, promised.</b> A gift card to a foothills table — Giannini’s in Pine Grove, say, where dinner runs Thursday through Sunday — plus a note saying you’ll do the driving. The driving is the gift; the dinner is the wrapping.</p></div>\n  <p class=\"meta\" style=\"margin-top:6px\">The desk’s roundup runs with the Christmas section through Christmas Day</p>\n",
-     "link": "https://fiddletowngazette.com/#gift-ideas",
-     "photo": null,
-     "photo_alt": null,
-     "seasonal": true,
-     "parent_bundle": "business"
     }
    ]
   },
