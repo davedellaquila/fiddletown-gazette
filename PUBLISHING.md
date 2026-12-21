@@ -322,7 +322,7 @@ edition build installs that fragment verbatim at that position (if a build
 starts from the previous edition's page, the section is already there —
 verify its presence structurally, by its id, in the build's served checks).
 The form posts to buddy-server's gazetteSubscribe; do not rewire its fields
-(bundle keys, canonical order: lead/safety/today/week/stories/business/roads/passes/around/wild/stars/almanac/reading/album/listening/nerdy/trading/burn/nan/levity — the original eight of Dec 19, 2026, plus Nan's Corner and then EVERY remaining front-page editorial section, added Mon Dec 21, 2026 at Dave's direction, each its own pickable bundle, opt-in only, never a default; the page-furniture blocks (More from the Gazette, Resources, Free Stuff, Suggestion Box, Zen Vault join) are NOT bundles;
+(bundle keys, canonical order: lead/safety/today/week/stories/business/roads/passes/around/wild/stars/almanac/reading/album/listening/nerdy/trading/burn/nan/levity — the original eight of Dec 19, 2026, plus Nan's Corner and then EVERY remaining front-page editorial section, added Mon Dec 21, 2026 at Dave's direction, each its own pickable bundle, opt-in only, never a default; of the page-furniture blocks only Free Stuff joined them (Dave's ruling, Dec 21, 2026, 06:45) — More from the Gazette, Resources, the Suggestion Box, and the Zen Vault join card are NOT bundles and get no email option;
 frequency daily/weekly/both) without Developer Buddy. The frequency note's
 honesty line stands while the Weekly digest is unbuilt: Weekly picks are
 recorded now and begin the first Sunday after the Weekly launches. The NEW

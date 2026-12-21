@@ -51,6 +51,7 @@ BUNDLES = [
     ("listening", "What We're Listening To",       ["listening-to"]),
     ("nerdy",    "Nerdy Stuff",                    ["nerdy-stuff"]),
     ("trading",  "The Trading Post",               ["trading-post"]),
+    ("free",     "Free Stuff",                     ["free-stuff"]),
     ("burn",     "Burn Day Line",                  ["burn-line"]),
     ("nan",      "Nan's Corner",                   ["nans-corner"]),
     ("levity",   "A Little Levity",                ["friday-diversion", "joke-of-the-day"]),

@@ -555,6 +555,7 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
         <label><input type="checkbox" name="sections" value="listening"> <span><b>What We&#8217;re Listening To</b> — the paper's playlist card</span></label>
         <label><input type="checkbox" name="sections" value="nerdy"> <span><b>Nerdy Stuff</b> — the desk's nerdy corner</span></label>
         <label><input type="checkbox" name="sections" value="trading"> <span><b>The Trading Post</b> — reader ads + notices</span></label>
+        <label><input type="checkbox" name="sections" value="free"> <span><b>Free Stuff</b> — reader giveaways, free for the taking</span></label>
         <label><input type="checkbox" name="sections" value="levity"> <span><b>A Little Levity</b> — the Friday Diversion + the daily joke</span></label>
       </div>
     </fieldset>
@@ -586,7 +587,7 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
 (function () {
   var form = document.getElementById('gz-signup');
   if (!form) return;
-  var NAMES = { lead: 'The Lead', safety: 'Need to Know', today: 'Today in the Foothills', week: 'The Week Ahead', stories: 'Stories', business: 'Local Business & the Tasting Room', roads: 'Roads & Wheels', passes: 'Sierra Passes', around: 'Around Town', wild: 'The Wild Side', stars: 'Star Chart', almanac: 'The Almanac', reading: 'Reading & Reflection', album: 'Album of the Day', listening: "What We're Listening To", nerdy: 'Nerdy Stuff', trading: 'The Trading Post', burn: 'Burn Day Line', nan: 'Nan\'s Corner', levity: 'A Little Levity' };
+  var NAMES = { lead: 'The Lead', safety: 'Need to Know', today: 'Today in the Foothills', week: 'The Week Ahead', stories: 'Stories', business: 'Local Business & the Tasting Room', roads: 'Roads & Wheels', passes: 'Sierra Passes', around: 'Around Town', wild: 'The Wild Side', stars: 'Star Chart', almanac: 'The Almanac', reading: 'Reading & Reflection', album: 'Album of the Day', listening: "What We're Listening To", nerdy: 'Nerdy Stuff', trading: 'The Trading Post', free: 'Free Stuff', burn: 'Burn Day Line', nan: 'Nan\'s Corner', levity: 'A Little Levity' };
   var FREQ = { daily: 'Daily at 6:30 AM', weekly: 'Weekly on Sundays at 7 AM', both: 'Daily + the Sunday Weekly' };
   function picks() {
     var out = [];
@@ -1860,7 +1861,7 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
 </style>
 <script id="email-foot-script">
 (function () {
-  var MAP = { 'safety-wire': 'safety', 'today-events': 'today', 'week-events': 'week', 'community-center': 'week', 'featured-story': 'stories', 'vendor-spotlight': 'business', 'tasting-room': 'business', 'marker-of-the-day': 'roads', 'car-shows': 'roads', 'zen-today': 'reading', 'history': 'reading', 'book-club': 'reading', 'nans-corner': 'nan', 'friday-diversion': 'levity', 'joke-of-the-day': 'levity', 'around-town': 'around', 'star-chart': 'stars', 'critter-desk': 'wild', 'sierra-passes': 'passes', 'almanac': 'almanac', 'album-of-the-day': 'album', 'listening-to': 'listening', 'burn-line': 'burn', 'nerdy-stuff': 'nerdy', 'trading-post': 'trading' };
+  var MAP = { 'safety-wire': 'safety', 'today-events': 'today', 'week-events': 'week', 'community-center': 'week', 'featured-story': 'stories', 'vendor-spotlight': 'business', 'tasting-room': 'business', 'marker-of-the-day': 'roads', 'car-shows': 'roads', 'zen-today': 'reading', 'history': 'reading', 'book-club': 'reading', 'nans-corner': 'nan', 'friday-diversion': 'levity', 'joke-of-the-day': 'levity', 'around-town': 'around', 'star-chart': 'stars', 'critter-desk': 'wild', 'sierra-passes': 'passes', 'almanac': 'almanac', 'album-of-the-day': 'album', 'listening-to': 'listening', 'burn-line': 'burn', 'nerdy-stuff': 'nerdy', 'trading-post': 'trading', 'free-stuff': 'free' };
   Object.keys(MAP).forEach(function (id) {
     var el = document.getElementById(id);
     if (!el || el.querySelector('.es-foot')) return;

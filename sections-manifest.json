@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
  "edition": "2026-12-21-morning",
- "generated_at": "2026-12-21T14:54:39+00:00",
+ "generated_at": "2026-12-21T14:56:18+00:00",
  "conditions_line": "No alert stands for the Fiddletown point: rain and areas of fog this morning, partly sunny, high near 43 falling to about 41; tonight clear, widespread frost and freezing fog, low near 27. The Sierra above 3,000 feet stays under a Winter Storm Warning through today 4:00 PM .",
  "bundles": {
   "lead": {
@@ -330,6 +330,20 @@
      "link": "https://fiddletowngazette.com/#trading-post",
      "photo": null,
      "photo_alt": null
+    }
+   ]
+  },
+  "free": {
+   "name": "Free Stuff",
+   "sections": [
+    {
+     "id": "free-stuff",
+     "headline": "Own a piece of history — the Community Center’s wood stove needs a new home.",
+     "essence_text": "Own a piece of history — the Community Center’s wood stove needs a new home. The old (huge) woodburning stove at the Fiddletown Community Center has warmed the Hall for over 60 years, and it’s time for it to retire. Great for an outdoor space or a workshop, it’s free to anyone willing to haul it away — a small donation is appreciated. Tools included. It measures 33″ wide, 28″ long and 38″ high. Contact Susie at (530) 503-7507 . Fiddletown Community Center · listed Tue Dec 1 More free listings live in 🗂️ The Trading Post — the Gazette’s classifieds, in the main column. Giving something away? The note at the top of the Trading Post says how to list it.",
+     "essence_html": "<div class=\"item\">\n      <p><b>Own a piece of history — the Community Center’s wood stove needs a new home.</b> The old (huge) woodburning stove at the Fiddletown Community Center has warmed the Hall for over 60 years, and it’s time for it to retire. Great for an outdoor space or a workshop, it’s <b>free to anyone willing to haul it away</b> — a small donation is appreciated. Tools included. It measures 33″ wide, 28″ long and 38″ high. Contact Susie at <a href=\"https://fiddletowngazette.com/tel:+15305037507\">(530) 503-7507</a>.</p>\n      <figure><figcaption>The stove on its hearth at the Hall — the Center’s flyer photo.</figcaption></figure>\n      <p class=\"meta\">Fiddletown Community Center · listed Tue Dec 1</p>\n    </div>\n    <div class=\"item\">\n      <p>More free listings live in <b><a href=\"#trading-post\">🗂️ The Trading Post</a></b> — the Gazette’s classifieds, in the main column. Giving something away? The note at the top of the Trading Post says how to list it.</p>\n    </div>\n  ",
+     "link": "https://fiddletowngazette.com/#free-stuff",
+     "photo": "https://fiddletowngazette.com/media/free-stuff-stove.jpg",
+     "photo_alt": "The Community Center’s old woodburning stove on its brick hearth, kettle on top and fireplace tools alongside — the flyer photo"
     }
    ]
   },
