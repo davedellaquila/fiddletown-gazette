@@ -34,13 +34,24 @@ from lxml.etree import tostring
 
 BASE = "https://fiddletowngazette.com/"
 BUNDLES = [
+    ("lead",     "The Lead",                       ["the-lead"]),
     ("safety",   "Need to Know",                   ["safety-wire"]),
     ("today",    "Today in the Foothills",         ["today-events"]),
     ("week",     "The Week Ahead",                 ["week-events", "community-center"]),
     ("stories",  "Stories",                        ["featured-story"]),
     ("business", "Local Business & the Tasting Room", ["vendor-spotlight", "tasting-room"]),
     ("roads",    "Roads & Wheels",                 ["marker-of-the-day", "car-shows"]),
+    ("passes",   "Sierra Passes",                  ["sierra-passes"]),
+    ("around",   "Around Town",                    ["around-town"]),
+    ("wild",     "The Wild Side",                  ["critter-desk"]),
+    ("stars",    "Star Chart",                     ["star-chart"]),
+    ("almanac",  "The Almanac",                    ["almanac"]),
     ("reading",  "Reading & Reflection",           ["zen-today", "history", "book-club"]),
+    ("album",    "Album of the Day",               ["album-of-the-day"]),
+    ("listening", "What We're Listening To",       ["listening-to"]),
+    ("nerdy",    "Nerdy Stuff",                    ["nerdy-stuff"]),
+    ("trading",  "The Trading Post",               ["trading-post"]),
+    ("burn",     "Burn Day Line",                  ["burn-line"]),
     ("nan",      "Nan's Corner",                   ["nans-corner"]),
     ("levity",   "A Little Levity",                ["friday-diversion", "joke-of-the-day"]),
 ]

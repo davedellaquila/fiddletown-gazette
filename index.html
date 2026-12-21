@@ -517,11 +517,13 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
 #email-signup input[type="email"]{font-size:16px;padding:10px 12px;border:1px solid #8a6d2f;border-radius:6px;flex:1 1 240px;background:#fff}
 #email-signup button{font-size:16px;padding:10px 18px;border:0;border-radius:6px;background:#8a6d2f;color:#fff;cursor:pointer;font-weight:700}
 #email-signup .es-summary{font-weight:700;color:#6d5516;margin:8px 0 0}
+#email-signup .es-group{grid-column:1/-1;font-family:-apple-system,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6d5516;margin:10px 0 0}
+#email-signup .es-group:first-child{margin-top:0}
 #email-signup .es-micro{font-size:.85rem;color:#5a4a22;margin:6px 0 0}
 #email-signup .es-error{color:#9c1c1c;font-weight:700;margin:8px 0 0}
 #email-signup .es-done{font-size:1.05rem}
 @media (max-width:640px){#email-signup .es-grid{grid-template-columns:1fr}}
-@media (prefers-color-scheme: dark){#email-signup{background:#262019;border-color:#e3b341;color:#ece5d8}#email-signup .es-sub,#email-signup .es-note,#email-signup .es-micro{color:#a89f92}#email-signup .es-summary{color:#e3b341}#email-signup input[type="email"]{background:#141210;color:#ece5d8;border-color:#e3b341}#email-signup button{background:#e3b341;color:#221c14}#email-signup .es-error{color:#e0685f}#email-signup input[type="checkbox"],#email-signup input[type="radio"]{accent-color:#e3b341}}
+@media (prefers-color-scheme: dark){#email-signup{background:#262019;border-color:#e3b341;color:#ece5d8}#email-signup .es-sub,#email-signup .es-note,#email-signup .es-micro{color:#a89f92}#email-signup .es-summary{color:#e3b341}#email-signup .es-group{color:#e3b341}#email-signup input[type="email"]{background:#141210;color:#ece5d8;border-color:#e3b341}#email-signup button{background:#e3b341;color:#221c14}#email-signup .es-error{color:#e0685f}#email-signup input[type="checkbox"],#email-signup input[type="radio"]{accent-color:#e3b341}}
 </style>
 <section id="email-signup" aria-label="Get the Gazette by email">
   <h2>📬 Get the Gazette by email <span class="gz-new">NEW</span></h2>
@@ -530,14 +532,29 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
     <fieldset>
       <legend>1 · Your sections</legend>
       <div class="es-grid">
+        <p class="es-group">The headliners</p>
+        <label><input type="checkbox" name="sections" value="lead"> <span><b>The Lead</b> — the top story + the day's board</span></label>
+        <label><input type="checkbox" name="sections" value="nan"> <span><b>Nan&#8217;s Corner</b> — dispatches and recipes from Nan</span></label>
         <label><input type="checkbox" name="sections" value="safety" checked> <span><b>Need to Know</b> — the Safety Wire</span></label>
+        <p class="es-group">The day and the week</p>
         <label><input type="checkbox" name="sections" value="today" checked> <span><b>Today in the Foothills</b> — today's events</span></label>
         <label><input type="checkbox" name="sections" value="week"> <span><b>The Week Ahead</b> — the coming week + Community Center</span></label>
         <label><input type="checkbox" name="sections" value="stories"> <span><b>Stories</b> — the feature + Sunday Stories</span></label>
         <label><input type="checkbox" name="sections" value="business"> <span><b>Local Business &amp; the Tasting Room</b> — Spotlight + winery news</span></label>
+        <p class="es-group">Roads, sky, and country</p>
         <label><input type="checkbox" name="sections" value="roads"> <span><b>Roads &amp; Wheels</b> — Marker of the Day + car shows</span></label>
+        <label><input type="checkbox" name="sections" value="passes"> <span><b>Sierra Passes</b> — open, chained, or closed</span></label>
+        <label><input type="checkbox" name="sections" value="around"> <span><b>Around Town</b> — notes from around the foothills</span></label>
+        <label><input type="checkbox" name="sections" value="wild"> <span><b>The Wild Side</b> — the critter desk</span></label>
+        <label><input type="checkbox" name="sections" value="stars"> <span><b>Star Chart</b> — the night sky over the foothills</span></label>
+        <label><input type="checkbox" name="sections" value="almanac"> <span><b>The Almanac</b> — sun, moon, and the season's marks</span></label>
+        <label><input type="checkbox" name="sections" value="burn"> <span><b>Burn Day Line</b> — the day's burn call</span></label>
+        <p class="es-group">The back page</p>
         <label><input type="checkbox" name="sections" value="reading"> <span><b>Reading &amp; Reflection</b> — Zen, history, the Book Club</span></label>
-        <label><input type="checkbox" name="sections" value="nan"> <span><b>Nan&#8217;s Corner</b> — dispatches and recipes from Nan</span></label>
+        <label><input type="checkbox" name="sections" value="album"> <span><b>Album of the Day</b> — the Music Buddy's pick</span></label>
+        <label><input type="checkbox" name="sections" value="listening"> <span><b>What We&#8217;re Listening To</b> — the paper's playlist card</span></label>
+        <label><input type="checkbox" name="sections" value="nerdy"> <span><b>Nerdy Stuff</b> — the desk's nerdy corner</span></label>
+        <label><input type="checkbox" name="sections" value="trading"> <span><b>The Trading Post</b> — reader ads + notices</span></label>
         <label><input type="checkbox" name="sections" value="levity"> <span><b>A Little Levity</b> — the Friday Diversion + the daily joke</span></label>
       </div>
     </fieldset>
@@ -569,7 +586,7 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
 (function () {
   var form = document.getElementById('gz-signup');
   if (!form) return;
-  var NAMES = { safety: 'Need to Know', today: 'Today in the Foothills', week: 'The Week Ahead', stories: 'Stories', business: 'Local Business & the Tasting Room', roads: 'Roads & Wheels', reading: 'Reading & Reflection', nan: 'Nan\'s Corner', levity: 'A Little Levity' };
+  var NAMES = { lead: 'The Lead', safety: 'Need to Know', today: 'Today in the Foothills', week: 'The Week Ahead', stories: 'Stories', business: 'Local Business & the Tasting Room', roads: 'Roads & Wheels', passes: 'Sierra Passes', around: 'Around Town', wild: 'The Wild Side', stars: 'Star Chart', almanac: 'The Almanac', reading: 'Reading & Reflection', album: 'Album of the Day', listening: "What We're Listening To", nerdy: 'Nerdy Stuff', trading: 'The Trading Post', burn: 'Burn Day Line', nan: 'Nan\'s Corner', levity: 'A Little Levity' };
   var FREQ = { daily: 'Daily at 6:30 AM', weekly: 'Weekly on Sundays at 7 AM', both: 'Daily + the Sunday Weekly' };
   function picks() {
     var out = [];
@@ -1843,7 +1860,7 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
 </style>
 <script id="email-foot-script">
 (function () {
-  var MAP = { 'safety-wire': 'safety', 'today-events': 'today', 'week-events': 'week', 'community-center': 'week', 'featured-story': 'stories', 'vendor-spotlight': 'business', 'tasting-room': 'business', 'marker-of-the-day': 'roads', 'car-shows': 'roads', 'zen-today': 'reading', 'history': 'reading', 'book-club': 'reading', 'nans-corner': 'nan', 'friday-diversion': 'levity', 'joke-of-the-day': 'levity' };
+  var MAP = { 'safety-wire': 'safety', 'today-events': 'today', 'week-events': 'week', 'community-center': 'week', 'featured-story': 'stories', 'vendor-spotlight': 'business', 'tasting-room': 'business', 'marker-of-the-day': 'roads', 'car-shows': 'roads', 'zen-today': 'reading', 'history': 'reading', 'book-club': 'reading', 'nans-corner': 'nan', 'friday-diversion': 'levity', 'joke-of-the-day': 'levity', 'around-town': 'around', 'star-chart': 'stars', 'critter-desk': 'wild', 'sierra-passes': 'passes', 'almanac': 'almanac', 'album-of-the-day': 'album', 'listening-to': 'listening', 'burn-line': 'burn', 'nerdy-stuff': 'nerdy', 'trading-post': 'trading' };
   Object.keys(MAP).forEach(function (id) {
     var el = document.getElementById(id);
     if (!el || el.querySelector('.es-foot')) return;
