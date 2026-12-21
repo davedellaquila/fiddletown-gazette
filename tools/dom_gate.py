@@ -196,6 +196,11 @@ def check(html, label):
         trs = [n for n in walk(tables[0]) if n.tag == "tr"]
         if len(trs) != 22:
             fails.append(f"passes table holds {len(trs)} <tr>s, expected 22 (header + 21 crossings) — row markup missing or mangled")
+        for tr in trs[1:]:
+            tds = [n for n in walk(tr) if n.tag == "td"]
+            if len(tds) != 3:
+                fails.append(f"passes table data row holds {len(tds)} cells, expected 3 (name+elevation / road / status) — a merged row throws the status text into the 17% road column, where the road cell's nowrap spills it off the page (Dave's iPad catch, Dec 21, 2026)")
+                break
     if re.search(r"\\g<\d+>", body):
         fails.append("literal \\g<N> regex replacement fragment(s) in body text — a splice ran markup through a replacement template")
     # 7. RETIRED Dec 9, 2026 — the Daily Question closed by Dave's ruling (Dec 8, 2026); the box was removed in the Wed Dec 9 Morning build, so there is no freshness check to run. (The edition-meta read stays: check 8 uses it.)
