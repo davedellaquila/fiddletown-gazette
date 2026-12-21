@@ -18,6 +18,7 @@
 #email-signup input[type="email"]{font-size:16px;padding:10px 12px;border:1px solid #8a6d2f;border-radius:6px;flex:1 1 240px;background:#fff}
 #email-signup input[type="text"]{font-size:16px;padding:10px 12px;border:1px solid #8a6d2f;border-radius:6px;flex:1 1 180px;background:#fff}
 #email-signup button{font-size:16px;padding:10px 18px;border:0;border-radius:6px;background:#8a6d2f;color:#fff;cursor:pointer;font-weight:700}
+#email-signup .es-launch{font-size:14.5px;color:#6d5516;margin:2px 0 10px}
 #email-signup .es-summary{font-weight:700;color:#6d5516;margin:8px 0 0}
 #email-signup .es-group{grid-column:1/-1;font-family:-apple-system,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6d5516;margin:10px 0 0}
 #email-signup .es-group:first-child{margin-top:0}
@@ -25,11 +26,12 @@
 #email-signup .es-error{color:#9c1c1c;font-weight:700;margin:8px 0 0}
 #email-signup .es-done{font-size:1.05rem}
 @media (max-width:640px){#email-signup .es-grid{grid-template-columns:1fr}}
-@media (prefers-color-scheme: dark){#email-signup{background:#262019;border-color:#e3b341;color:#ece5d8}#email-signup .es-sub,#email-signup .es-note,#email-signup .es-micro{color:#a89f92}#email-signup .es-summary{color:#e3b341}#email-signup .es-group{color:#e3b341}#email-signup input[type="email"],#email-signup input[type="text"]{background:#141210;color:#ece5d8;border-color:#e3b341}#email-signup button{background:#e3b341;color:#221c14}#email-signup .es-error{color:#e0685f}#email-signup input[type="checkbox"],#email-signup input[type="radio"]{accent-color:#e3b341}}
+@media (prefers-color-scheme: dark){#email-signup{background:#262019;border-color:#e3b341;color:#ece5d8}#email-signup .es-sub,#email-signup .es-note,#email-signup .es-micro{color:#a89f92}#email-signup .es-summary{color:#e3b341}#email-signup .es-launch{color:#e3b341}#email-signup .es-group{color:#e3b341}#email-signup input[type="email"],#email-signup input[type="text"]{background:#141210;color:#ece5d8;border-color:#e3b341}#email-signup button{background:#e3b341;color:#221c14}#email-signup .es-error{color:#e0685f}#email-signup input[type="checkbox"],#email-signup input[type="radio"]{accent-color:#e3b341}}
 </style>
 <section id="email-signup" aria-label="Get the Gazette by email">
   <h2>📬 Get the Gazette by email <span class="gz-new">NEW</span></h2>
   <p class="es-sub">Pick your sections. Pick your rhythm. It's free, and leaving is one click.</p>
+  <p class="es-launch">The email edition launches shortly — get on the list now and the first edition comes to you.</p>
   <form id="gz-signup" action="https://us-central1-buddy-server-40a5a.cloudfunctions.net/gazetteSubscribe" method="POST">
     <fieldset>
       <legend>1 · Your sections</legend>
