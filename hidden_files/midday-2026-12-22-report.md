@@ -1,0 +1,22 @@
+# Midday Edition report — Tue Dec 22, 2026
+
+**Edition:** Midday Edition — published 12:30 PM PT, Tue Dec 22, 2026. https://davedellaquila.github.io/fiddletown-gazette/ · DOM gate PASS on the built index.html (fx-leaves per rotation, N=3×25+1).
+
+## Lead items
+- **NEW: Winter Storm Watch (NWS Sacramento, issued 12:20 PM today)** — Sierra above 4,000 ft, Thu Dec 24 10:00 AM – Sun Dec 27 10:00 AM: 1–3 ft above 5,000 ft, up to 1 ft at 4,000–5,000 ft, winds gusting 60 mph, holiday travel very difficult to impossible at times. Leads the Safety Wire and the Lead board. Fiddletown's point carries NO alert (point feed: 0 features at 12:30 PM).
+- **CHP board (7 postings, updated 12:31:44 PM, live browser read):** five collisions + an assist-with-construction, all Stockton/Tracy area; the Amador chain-control posting (0027, 5:38 AM) again prints NO DETAILS, so no R-level is printed and the chain picture rests on Caltrans. This morning's SR-88 / Previtali Rd traffic hazard has cleared the board. Nothing in the beat.
+- **Caltrans fresh reads 12:31 PM** (hidden_files/midday-2026-12-22-caltrans.json): SR-49/124/104/26 clear in the beat; SR-16 dense-fog advisory west of the beat; SR-26 overnight one-way controlled traffic near SR-99. Passes tally CHANGED: **7 closed · 9 chain · 3 open · 2 NV check-before-you-go** — I-80/Donner Summit came OFF chain control (midday report carries only the WB brake check west of Nyack), joining Fredonyer and Mount Rose as fully open. SR-88's chain line widened west: Dew Drop→Picketts Jct plus Ham's Station→3.5 mi E of Woodfords. US-50 chains 3 mi E of Kyburz→Meyers. All 21 rows rebuilt from the fresh reads (3-cell markup preserved; DOM gate PASS).
+- **Monitor Pass caveat:** the midday SR-89 Caltrans report no longer lists the Monitor Pass segment at all. The row keeps the winter closure from this morning's 6:06 AM read, with that read time and the reason stated in the row — not a silently stale row.
+- **Weather:** no alert for the Fiddletown point. This afternoon sunny, high near 45 falling to ~41; tonight clear, widespread frost, low near 29 (Morning had 28). Wed frost then sunny, 47. Rain chance Thu afternoon, rain Thu night (90%) as the watched storm arrives. Cold Weather Advisory stands for the Sacramento Valley/Delta (not the Fiddletown point) — printed with that scope stated.
+- **Events (DB only):** 541 published rows from the Firestore widget feed (hidden_files/midday-2026-12-22-events.json). Today unchanged: 4 cards — Coffee & Conversations (8 AM, done), Tapas Tuesday at Krissie Vineyards, Plymouth, 3:00 PM (still ahead), Tunnel of Lights + Great Christmas Light Show. Week Ahead unchanged, starts Wed Dec 23 (never today).
+- **Carried forward unchanged:** This Day in History (Dec 22), Star Chart (sky/2026-12-22.png), Zen, Road Marker No. 37, Album of the Day, Almanac, Burn Day Line.
+- **Forecast panel:** tools/forecast_panel.py ran clean (NWS generated Tue Dec 22, 12:30 PM PT); wx day pages refreshed through Dec 26.
+- **Stats:** refreshed via tools/build_stats_midday_2026-12-22.py + build_stats_charts.py (today=6 baked, cumulative=590 reader-days, 38 days); passes 7·9·3; CHP board 7; Today count 4; editions 157.
+- **Manifest:** build_manifest.py ran clean (edition=2026-12-22-midday, 22 bundles, today_items=4, urgent=False).
+- **Snapshot:** editions/2026-12-22-midday.html (links rebased, 42 attributes) + thumbnail rendered + archive.html entry added.
+
+## Flags / gaps
+- **Community Wire:** no separate Facebook watch-list sweep was run in this edition; the wire carries a quiet-at-midday-check item (same disclosure pattern as recent editions).
+- **FOR EVENTS BUDDY — not yet in the database (carried over, still open, re-verified against the midday feed):** (1) **Knight Foundry Open Saturday** — Sutter Creek, Sat Dec 26, 10:00 AM–2:00 PM, Knight Foundry, 81 Eureka St; the feed's Knight records are Dec 12 and older — no Dec 26 record. Source: https://www.explore-amador.com/blog/december-in-amador-county-2026 · https://www.dscvrmag.com/discover/county/amador-county-ca. (2) The standing Saturday Sourdough Breakfast at Baked in Amador still has NO record for Sat Dec 26, 2026 in the feed (last record Dec 19, next Jan 23, 2027).
+- Burn-day status not stated (no machine-readable authority confirmed) — standing Burn Day Line box carries the call-in number.
+- Sierra Passes full-fresh clause (Nov 30–Dec 6) has expired; CA routes were still re-read fresh this edition anyway. Nevada-side rows carry last-known status with read times stated.
