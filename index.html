@@ -1747,6 +1747,7 @@ else{el.classList.remove('on');el.style.transform='translate(-50%,-70px)';}});})
 })();
 </script>
 <style id="gz-collapse-style">
+h2.gz-collapsible{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gz-toggle{cursor:pointer;display:inline-block;border-radius:6px;transition:transform .15s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
 .gz-toggle:hover{transform:scale(1.18)}
 .gz-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -1845,6 +1846,11 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
     toggle.addEventListener("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); setCollapsed(sec, !sec.collapsed, true); });
     toggle.addEventListener("keydown", function(ev){
       if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setCollapsed(sec, !sec.collapsed, true); }
+    });
+    h2.classList.add("gz-collapsible");
+    h2.addEventListener("click", function(ev){
+      if (ev.target && ev.target.closest && ev.target.closest("a")) return;
+      setCollapsed(sec, !sec.collapsed, true);
     });
     var e = entry(sec.id);
     if (e && e.h === sec.hash) { apply(sec, !!e.c); }
