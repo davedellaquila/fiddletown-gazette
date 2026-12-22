@@ -306,6 +306,14 @@ items for Today/Week, the Safety Wire `urgent` flag, and the morning
 conditions line (from the lead board's Weather bullet). It is a BY-PRODUCT,
 never a dependency — if the manifest step fails, the edition still ships and
 the digest job simply skips that day; say so in the build report.
+**Timing pairing (Dave's ruling, Tue Dec 22, 2026): the Morning Edition job
+starts at 5:30 AM so the edition is live (~5:50) before the digest's 6:15 AM
+run — on Dec 22 the old 6:00 start landed at 6:21 and the digest's
+stale-edition guard correctly skipped the first email edition. The digest
+stays at 6:15 and the reader-facing "arrives at 6:30" copy stands. One
+consequence lives in the Morning job's ZEN TIMING passage: the briefing's
+Zen pick lands ~6:15 AM, after the build, so a missed pick is a FLAGGED
+carry plus a 6:40 AM one-shot catch-up swap — never a silent carry.**
 
 Urgent flag (design brief Decision 5): when a Safety Wire item is
 editor-flagged urgent (evacuation notice, road closure, active fire), the
