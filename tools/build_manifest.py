@@ -15,7 +15,8 @@ Bundle map (design brief §5):
   stories  Stories                         -> #featured-story
   business Local Business & Tasting Room   -> #vendor-spotlight, #tasting-room
   roads    Roads & Wheels                  -> #marker-of-the-day, #car-shows
-  reading  Reading & Reflection            -> #zen-today, #history, #book-club
+  reading  Reading & Reflection            -> #zen-today, #book-club
+  history  This Day in History             -> #history
   levity   A Little Levity                 -> #friday-diversion, #joke-of-the-day
 
 Seasonal fold-in (brief §5): #gold-country-christmas rides in `today`,
@@ -46,7 +47,8 @@ BUNDLES = [
     ("wild",     "The Wild Side",                  ["critter-desk"]),
     ("stars",    "Star Chart",                     ["star-chart"]),
     ("almanac",  "The Almanac",                    ["almanac"]),
-    ("reading",  "Reading & Reflection",           ["zen-today", "history", "book-club"]),
+    ("reading",  "Reading & Reflection",           ["zen-today", "book-club"]),
+    ("history",  "This Day in History",            ["history"]),
     ("album",    "Album of the Day",               ["album-of-the-day"]),
     ("listening", "What We're Listening To",       ["listening-to"]),
     ("nerdy",    "Nerdy Stuff",                    ["nerdy-stuff"]),
