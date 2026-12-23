@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "edition": "2026-12-23-morning",
- "generated_at": "2026-12-23T13:33:53+00:00",
+ "generated_at": "2026-12-23T14:42:40+00:00",
  "conditions_line": "No alert stands for the Fiddletown point: widespread frost before 9 AM, then sunny, high near 47; tonight mostly cloudy with areas of frost, low near 34. A Cold Weather Advisory covers western Amador’s low country until 9 AM. Rain arrives Christmas Eve, turning likely Thursday night.",
  "bundles": {
   "lead": {
@@ -250,9 +250,9 @@
    "sections": [
     {
      "id": "zen-today",
-     "headline": "“The present moment is the only time over which we have dominion.” A frost-morning saying,",
-     "essence_text": "“The present moment is the only time over which we have dominion.” A frost-morning saying, and a practical one. Thich Nhat Hanh is not asking anyone to seize the day in a grand way — only to notice that this moment, this coffee, this cold bright morning in the foothills, is the one actually in our hands. The rest of Christmas week will arrive on its own schedule; this morning is the part we get to steer. — Thich Nhat Hanh · From the Zen Master — Sayings archive",
-     "essence_html": "<p style=\"font-size:19px;font-style:italic\">“The present moment is the only time over which we have dominion.”</p>\n      <p>A frost-morning saying, and a practical one. Thich Nhat Hanh is not asking anyone to seize the day in a grand way — only to notice that this moment, this coffee, this cold bright morning in the foothills, is the one actually in our hands. The rest of Christmas week will arrive on its own schedule; this morning is the part we get to steer.</p>\n      <p class=\"meta\">— Thich Nhat Hanh · From the Zen Master — Sayings archive</p>\n    ",
+     "headline": "“Ordinary mind is the Way.” A Wednesday saying, and a settling one.",
+     "essence_text": "“Ordinary mind is the Way.” A Wednesday saying, and a settling one. It does not point somewhere else — no mountaintop, no special state of mind to chase — it says the way is right here in the ordinary work in front of us: coffee made, wood stacked, a neighbor checked on, Christmas Eve eve taken one plain task at a time. Nothing extra to find, and that is the relief in it. — Zen tradition · From the Zen Master — Sayings archive",
+     "essence_html": "<p style=\"font-size:19px;font-style:italic\">“Ordinary mind is the Way.”</p>\n      <p>A Wednesday saying, and a settling one. It does not point somewhere else — no mountaintop, no special state of mind to chase — it says the way is right here in the ordinary work in front of us: coffee made, wood stacked, a neighbor checked on, Christmas Eve eve taken one plain task at a time. Nothing extra to find, and that is the relief in it.</p>\n      <p class=\"meta\">— Zen tradition · From the Zen Master — Sayings archive</p>\n    ",
      "link": "https://fiddletowngazette.com/#zen-today",
      "photo": null,
      "photo_alt": null
