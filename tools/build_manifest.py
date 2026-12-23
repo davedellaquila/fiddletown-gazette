@@ -60,6 +60,39 @@ BUNDLES = [
 ]
 SEASONAL = {"gold-country-christmas": "today", "gift-ideas": "business"}
 
+# Curated outbound links for the digest email (Dave's ask, Dec 23, 2026):
+# where a section's subject has a canonical home on the web, the email
+# links to it instead of leaving the reader to hunt. ONE link per
+# section, chosen by the first matching rule below — a link a reader
+# would naturally tap, never a link farm. The digest renders these as
+# a small link line under the section, above "Read in the paper".
+# Rules are (needle, label) pairs matched against the section's hrefs
+# in document order; a rule list is tried in order, so an album link
+# beats an artist link for the Album of the Day.
+LINK_RULES = {
+    "album-of-the-day": [("/album/", "Listen on Apple Music"),
+                         ("music.apple.com", "Listen on Apple Music")],
+    "listening-to":     [("music.apple.com", "Listen on Apple Music")],
+    "featured-story":   [("stories.fiddletowngazette.com", "Read the full story")],
+    "nans-corner":      [("recipes.html", "See it in the Recipe Archive")],
+    "marker-of-the-day": [("marker-buddy/markers/", "The marker's own page")],
+    "trading-post":     [("trading-post.html", "All the listings")],
+    "critter-desk":     [("sightings.html", "The Sightings Archive")],
+}
+
+def curated_link(el, sid):
+    rules = LINK_RULES.get(sid)
+    if not rules:
+        return None
+    hrefs = [a.get("href") for a in el.xpath(".//a[@href]")]
+    hrefs = [h for h in hrefs if h and h.startswith(("http://", "https://", "/", "recipes.html", "trading-post.html", "sightings.html"))]
+    for needle, label in rules:
+        for h in hrefs:
+            if needle in h:
+                url = h if h.startswith("http") else BASE + h.lstrip("/")
+                return {"label": label, "url": url}
+    return None
+
 def clean(t):
     return re.sub(r"\s+", " ", t or "").strip()
 
@@ -115,6 +148,9 @@ def section_entry(doc, sid):
         "photo": photo,
         "photo_alt": alt,
     }
+    link = curated_link(el, sid)
+    if link:
+        entry["links"] = [link]
     if sid == "safety-wire":
         entry["urgent"] = el.get("data-urgent") == "1"
     if sid == "today-events":

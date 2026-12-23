@@ -295,6 +295,22 @@ Dave flagged redundancy across the paper (road conditions were the example). Eve
 - **FIRE SAFE FRONT-PAGE SECTION — RETIREMENT EXECUTED LATE (Dec 15, 2026):** the section was ordered retired in the Sat Dec 12 Morning build (it ran through Fri Dec 11) but never actually left — every snapshot from Dec 11 Evening onward still carries the full #fire-safe card, and the desk's Dec 12 spot-check wrongly reported it retired. The desk removed it Dec 15, 2026 while moving History up. The fire-safe.html PAGE stands, and the pointer to it remains where it lives. Builds must not restore the front-page section.
 - **EVENTS DATABASE NOW LIVES IN FIRESTORE (cutover Tue Dec 15, 2026, Dave's GO; Events Buddy's note):** the events database migrated from Supabase to Firestore — the delta sync reconciled exactly (575 events / 2,133 locations, ID-for-ID) and the public surfaces switched the same night: the events viewer and the homepage embed read events from Firestore, and both Places pages take their events feed from the Firestore-backed widget feed. **Edition builds now source Today in the Foothills and The Week Ahead from the WIDGET FEED: https://firebasestorage.googleapis.com/v0/b/fiddletown-events-files/o/widget%2Fevents.json?alt=media** — a JSON list of the published event records (same core fields: name, slug, dates/times, location, host_org, descriptions, status, website_url), regenerated on every database write. The widget feed carries NO source_label/source_url fields; card credits stay at feed level and per-event links stay slug-based, as they already render. The old Supabase REST feed stays live as the SOAK FALLBACK — read it only if the widget feed is unreachable, and say so in the report. Supabase is not cancelled; rollback is a repoint. Events Buddy's curation writes to Firestore from here on. **Locations still read from Supabase** (the deployed Firestore rules make locations signed-in-only; the rules fix is written up for Dave's next deploy — after it lands, Events Buddy switches locations over and tells the desk).
 
+**Curated digest links (Dave's ask, Wed Dec 23, 2026):** the manifest also
+carries ONE curated outbound link per section for the sections whose
+subject has a canonical home on the web — `links: [{label, url}]`, chosen
+by `LINK_RULES` in tools/build_manifest.py from the section's own hrefs:
+Album of the Day → its Apple Music album link ("Listen on Apple Music";
+the link comes from Music Buddy's verbatim block, so if their block ever
+drops the Apple Music link the email loses it too — the desk checks the
+manifest's album entry when the pick changes), What We're Listening To →
+Apple Music, Featured Story → the story's own page ("Read the full
+story"), Nan's Corner → the Recipe Archive (present only when the corner
+links it, i.e. when a recipe runs), Marker of the Day → the marker's own
+page, Trading Post → the full listings page, The Wild Side → the
+Sightings Archive. The digest renders each as a small link line under
+the section, above "Read in the paper →". One per section, never a link
+farm; sections not in LINK_RULES carry none.
+
 ## Email delivery manifest (Dec 19, 2026 — v1 Phase 1)
 
 Every edition build, after index.html is final and BEFORE the commit, runs
