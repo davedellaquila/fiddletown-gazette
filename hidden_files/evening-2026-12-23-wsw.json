@@ -1,0 +1,105 @@
+{
+ "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3721ed1a698b83951772035b36929e2f177c0d0c.002.2",
+ "type": "Feature",
+ "geometry": null,
+ "properties": {
+  "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3721ed1a698b83951772035b36929e2f177c0d0c.002.2",
+  "@type": "wx:Alert",
+  "id": "urn:oid:2.49.0.1.840.0.3721ed1a698b83951772035b36929e2f177c0d0c.002.2",
+  "areaDesc": "Lassen Volcanic National Park; Sierra Nevada of Tehama-Butte-Plumas Counties Above 3000 ft; Sierra Nevada of Yuba-Sierra-Nevada-Placer Counties Between 3000-5000 ft Including Interstate 80; Sierra Nevada of Sierra-Nevada-Placer Counties Above 5000 ft Including Interstate 80; Sierra Nevada of El Dorado and Amador Counties Between 3000-5000 ft Including Highway 50; Sierra Nevada of El Dorado-Amador-Northern Alpine Counties Above 5000 ft Including Highway 50; Sierra Nevada of Calaveras and Tuolumne Counties Between 3000-5000 ft; Sierra Nevada of Calaveras-Tuolumne-Southern Alpine Counties Above 5000 ft",
+  "geocode": {
+   "SAME": [
+    "006035",
+    "006103",
+    "006063",
+    "006089",
+    "006007",
+    "006091",
+    "006057",
+    "006061",
+    "006017",
+    "006005",
+    "006003",
+    "006009",
+    "006109"
+   ],
+   "UGC": [
+    "CAZ128",
+    "CAZ130",
+    "CAZ132",
+    "CAZ133",
+    "CAZ135",
+    "CAZ136",
+    "CAZ138",
+    "CAZ139"
+   ]
+  },
+  "affectedZones": [
+   "https://api.weather.gov/zones/forecast/CAZ128",
+   "https://api.weather.gov/zones/forecast/CAZ130",
+   "https://api.weather.gov/zones/forecast/CAZ132",
+   "https://api.weather.gov/zones/forecast/CAZ133",
+   "https://api.weather.gov/zones/forecast/CAZ135",
+   "https://api.weather.gov/zones/forecast/CAZ136",
+   "https://api.weather.gov/zones/forecast/CAZ138",
+   "https://api.weather.gov/zones/forecast/CAZ139"
+  ],
+  "references": [],
+  "sent": "2026-12-23T09:22:00-08:00",
+  "effective": "2026-12-23T09:22:00-08:00",
+  "onset": "2026-12-24T16:00:00-08:00",
+  "expires": "2026-12-24T16:00:00-08:00",
+  "ends": "2026-12-27T10:00:00-08:00",
+  "status": "Actual",
+  "messageType": "Alert",
+  "category": "Met",
+  "severity": "Severe",
+  "certainty": "Likely",
+  "urgency": "Expected",
+  "event": "Winter Storm Warning",
+  "sender": "w-nws.webmaster@noaa.gov",
+  "senderName": "NWS Sacramento CA",
+  "headline": "Winter Storm Warning issued December 23 at 9:22AM PST until December 27 at 10:00AM PST by NWS Sacramento CA",
+  "description": "* WHAT...Heavy snow expected. For the Sierra and southern Cascades,\ntotal snow accumulations of 1 to 3 feet above 5000' and up to 1\nfoot between 4000 to 5000 feet through Sunday morning. Minor\naccumulations possible down to 3500 ft. Southwest wind gusts could\ngust as high as 60 mph.\n\n* WHERE...Northern Sierra and Southern Cascades above 4000 feet,\nincluding Highway 50 and Interstate 80.\n\n* WHEN...From 4 PM Thursday to 10 AM PST Sunday.\n\n* IMPACTS...Travel could be very difficult to impossible. The\nhazardous conditions could impact holiday travel. Strong winds\ncould cause reduced visibilities as well as damage to trees and\npower lines. Snow covered roads, chain controls and travel delays\npossible.\n\n* ADDITIONAL DETAILS...Snow levels 3500 to 4500 feet along the Sierra\nThursday, rising to 4000 to 5000 feet by Friday morning. Periods of\nsnowfall rates 1 to 2 inches per hour at times during the heaviest\nperiod Thursday evening into the overnight. Brief lull in snowfall\nFriday afternoon into early Saturday morning. Next round of heavy\nsnow Saturday with higher snow levels initially around 4000 to 5000\nfeet, rising to around 5500 feet Saturday afternoon. Strongest\nwinds expected on Saturday with second wave.",
+  "instruction": "Check the latest road conditions from Caltrans online at\nquickmap.dot.ca.gov or dial 5 1 1.",
+  "response": "Prepare",
+  "note": null,
+  "parameters": {
+   "AWIPSidentifier": [
+    "WSWSTO"
+   ],
+   "WMOidentifier": [
+    "WWUS46 KSTO 231722"
+   ],
+   "NWSheadline": [
+    "WINTER STORM WARNING IN EFFECT FROM 4 PM THURSDAY TO 10 AM PST SUNDAY"
+   ],
+   "BLOCKCHANNEL": [
+    "EAS",
+    "NWEM",
+    "CMAS"
+   ],
+   "EAS-ORG": [
+    "WXR"
+   ],
+   "VTEC": [
+    "/O.NEW.KSTO.WS.W.0008.261225T0000Z-261227T1800Z/"
+   ],
+   "eventEndingTime": [
+    "2026-12-27T10:00:00-08:00"
+   ]
+  },
+  "scope": "Public",
+  "code": "IPAWSv1.0",
+  "language": "en-US",
+  "web": "http://www.weather.gov",
+  "eventCode": {
+   "SAME": [
+    "WSW"
+   ],
+   "NationalWeatherService": [
+    "WSW"
+   ]
+  }
+ }
+}
