@@ -323,6 +323,13 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
 #pass-cams .pc-fig figcaption{font-size:12px;line-height:1.45;margin-top:4px;opacity:.85}
 </style>
 <style id="phone-strip">@media (max-width:640px){.topbar{position:static}#toc{position:sticky;top:0}}</style>
+<script>
+/* Reader section arrangement (Jonny's spec, built Dec 23, 2026): read the
+   reader's saved section order before first paint; the apply script right
+   after the grid puts the sections in that order during parsing, so the
+   paper never visibly shuffles. Key: fg-section-order (per-device). */
+try{ window.__fgOrder = JSON.parse(localStorage.getItem('fg-section-order') || 'null'); }catch(e){ window.__fgOrder = null; }
+</script>
 </head>
 <body>
 <div id="fg-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -337,7 +344,7 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
   <div id="fg-lb-hint">Tap outside the photo, or the ✕, to go back · ‹ › for more photos in the piece</div>
 </div>
 
-<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="background:none;border:none;font:inherit;color:inherit;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">🗞️ The Fiddletown Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="archive.html">Editions Archive</a><a href="#colophon">About</a></nav><span class="tb-tools"><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 3" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><a class="tb-readers" href="https://fiddletowngazette.com/stats.html" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today>8</span> / <span data-rc-total>606</span></a><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></span></div>
+<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="background:none;border:none;font:inherit;color:inherit;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">🗞️ The Fiddletown Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="archive.html">Editions Archive</a><a href="#colophon">About</a></nav><span class="tb-tools"><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 3" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><button type="button" id="fg-arrange-btn" class="fg-arrange-btn" aria-haspopup="dialog">Arrange the paper <span class="gz-new">NEW</span></button><a class="tb-readers" href="https://fiddletowngazette.com/stats.html" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today>8</span> / <span data-rc-total>606</span></a><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></span></div>
 
 <header class="masthead fx-leaves">
 <!-- ============================================================
@@ -1235,6 +1242,104 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
   </div>
 </aside>
 </div>
+<script id="fg-arrange-apply">
+/* Reader section arrangement — apply (Jonny's spec, Dec 23, 2026).
+   A section is its <h2> plus the siblings that follow it up to the next
+   <h2> (script/style elements stay anchored, the collapse feature's own
+   convention). The Lead (outside the grid) and the Safety Wire are
+   PINNED: the wire's group is re-anchored at the head of the main column
+   on every apply and never appears in the reader's list. More from the
+   Gazette and Resources are house furniture and never move. Everything
+   else is the reader's: applying an order gathers the movable groups
+   into the main column in that order. With no saved order this script
+   changes nothing. Section ids are load-bearing — a renamed id falls
+   back to its editorial position in saved orders. */
+(function(){
+  "use strict";
+  var KEY = 'fg-section-order';
+  var PINNED = { 'safety-wire': 1 };
+  var FURNITURE = { 'more-gazette': 1, 'resources': 1 };
+  var DESC = {
+    'zen-today': 'The morning\u2019s Zen saying, with the desk\u2019s short reflection.',
+    'history': 'What happened on this day, near and far.',
+    'pass-cams': 'Live cameras on the high-country passes.',
+    'featured-story': 'The paper\u2019s featured long read.',
+    'vendor-spotlight': 'One local maker or shop, in depth, each week.',
+    'friday-diversion': 'A weekly detour \u2014 a subject to wander into.',
+    'today-events': 'Today\u2019s events in the foothills, from the events database.',
+    'week-events': 'The week ahead, day by day, from the events database.',
+    'talk-of-the-table': 'The table\u2019s basket of conversation topics.',
+    'community-center': 'News and the next events at the Community Center hall.',
+    'tasting-room': 'The winery desk \u2014 Shenandoah Valley news and events.',
+    'gold-country-christmas': 'The season across the old Gold Rush towns.',
+    'marker-of-the-day': 'One historic road marker, and the story behind it.',
+    'star-chart': 'Tonight\u2019s sky over Fiddletown.',
+    'critter-desk': 'Wildlife sightings and critter news.',
+    'nans-corner': 'Nan\u2019s recipes and notes from the kitchen.',
+    'book-club': 'The Fiddletown Book Club\u2019s current read.',
+    'from-our-readers': 'Letters and pieces from Gazette readers.',
+    'nerdy-stuff': 'The editor\u2019s pieces on how this paper gets built.',
+    'trading-post': 'Classifieds \u2014 for sale, free, wanted, services.',
+    'sierra-passes': 'Every Sierra crossing: open, chained, or closed.',
+    'almanac': 'Sun, moon, and the day\u2019s numbers.',
+    'album-of-the-day': 'One album a day, from the music desk.',
+    'listening-to': 'What the desk is playing.',
+    'burn-line': 'Whether burning is allowed today, and the rules.',
+    'joke-of-the-day': 'The daily joke \u2014 and yesterday\u2019s riddle, answered.',
+    'around-town': 'Short items from around town.',
+    'community-wire': 'Notes from the community\u2019s public pages.',
+    'editors-desk': 'Notes and notices from the editor.',
+    'free-stuff': 'Things neighbors are giving away.'
+  };
+  function groupsIn(parent){
+    var groups = [], cur = null, el;
+    if (!parent) return groups;
+    for (var i = 0; i < parent.children.length; i++){
+      el = parent.children[i];
+      if (el.tagName === 'H2'){ cur = { h2: el, body: [], id: null }; groups.push(cur); }
+      else if (cur && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE'){
+        cur.body.push(el);
+        if (!cur.id && el.id) cur.id = el.id;
+      }
+    }
+    return groups.filter(function(g){ return !!g.id; });
+  }
+  function collect(){
+    var main = document.querySelector('main'), aside = document.querySelector('aside');
+    var all = groupsIn(main).concat(groupsIn(aside));
+    var pinned = null, movable = [];
+    all.forEach(function(g){
+      if (PINNED[g.id]) pinned = g;
+      else if (!FURNITURE[g.id]) movable.push(g);
+    });
+    return { main: main, pinned: pinned, movable: movable,
+             editorial: movable.map(function(g){ return g.id; }) };
+  }
+  function mergeOrder(saved, editorial, exists){
+    var final = (saved || []).filter(function(id){ return exists[id]; });
+    editorial.forEach(function(id){
+      if (!exists[id] || final.indexOf(id) !== -1) return;
+      var idx = editorial.indexOf(id), pos = -1, k, q;
+      for (k = idx - 1; k >= 0; k--){ q = final.indexOf(editorial[k]); if (q !== -1){ pos = q + 1; break; } }
+      if (pos === -1){ for (k = idx + 1; k < editorial.length; k++){ q = final.indexOf(editorial[k]); if (q !== -1){ pos = q; break; } } }
+      if (pos === -1) pos = final.length;
+      final.splice(pos, 0, id);
+    });
+    return final;
+  }
+  function applyOrder(order){
+    var c = collect(); if (!c.main) return [];
+    var exists = {}; c.movable.forEach(function(g){ exists[g.id] = g; });
+    var final = mergeOrder(order, c.editorial, exists);
+    if (c.pinned){ c.main.appendChild(c.pinned.h2); c.pinned.body.forEach(function(el){ c.main.appendChild(el); }); }
+    final.forEach(function(id){ var g = exists[id]; c.main.appendChild(g.h2); g.body.forEach(function(el){ c.main.appendChild(el); }); });
+    return final;
+  }
+  var editorial = collect().editorial;
+  if (window.__fgOrder && window.__fgOrder.length) applyOrder(window.__fgOrder);
+  window.__fgArrange = { key: KEY, desc: DESC, editorial: editorial, collect: collect, applyOrder: applyOrder, mergeOrder: mergeOrder };
+})();
+</script>
 
   <h2>📬 The Suggestion Box</h2>
   <div class="card sugg" id="suggestion-box">
@@ -1999,5 +2104,110 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
 })();
 </script>
 
+<style id="fg-arrange-style">
+.fg-arrange-btn{font-family:Inter,system-ui,sans-serif;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+.fg-arrange-btn:hover{border-color:var(--gold)}
+@media (max-width:640px){.tb-tools{flex-wrap:wrap}.fg-arrange-btn{font-size:12px;padding:5px 9px}}
+#fg-arrange{position:fixed;inset:0;z-index:200;background:rgba(22,15,5,.55);overflow-y:auto;padding:20px 12px 40px}
+#fg-arrange[hidden]{display:none}
+.fga-panel{background:var(--bg);color:var(--ink);max-width:620px;margin:0 auto;border-radius:14px;padding:20px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.fga-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fga-head h2{font-family:"Playfair Display",Georgia,serif;font-size:26px;margin:0}
+.fga-done{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;background:var(--accent);color:#fff8ea;border:none;border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
+.fga-pin{font-size:14.5px;background:var(--gold-bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:14px 0 6px}
+.fga-note{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.fga-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.fga-txt{flex:1;min-width:0}
+.fga-txt b{display:block;font-size:16px;line-height:1.3}
+.fga-txt span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:1px}
+.fga-btns{display:flex;gap:6px;flex:none}
+.fga-btns button{width:44px;height:44px;font-size:18px;line-height:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;cursor:pointer}
+.fga-btns button:disabled{opacity:.32;cursor:default}
+.fga-reset{margin-top:16px;font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--rust);cursor:pointer;padding:10px 4px;text-decoration:underline;min-height:44px}
+</style>
+<div id="fg-arrange" hidden role="dialog" aria-modal="true" aria-labelledby="fga-title">
+  <div class="fga-panel">
+    <div class="fga-head"><h2 id="fga-title">Arrange the paper</h2><button type="button" class="fga-done" id="fga-done">Done</button></div>
+    <p class="fga-pin">📌 <b>Always first: the day&#8217;s lead and the safety wire.</b> Everything below them is yours to arrange.</p>
+    <p class="fga-note">Changes save on the spot. Your arrangement lives on this device &#8212; a new device starts from the paper&#8217;s own order.</p>
+    <div id="fga-list"></div>
+    <button type="button" class="fga-reset" id="fga-reset">Reset to the paper&#8217;s order</button>
+  </div>
+</div>
+<script id="fg-arrange-script">
+(function(){
+  "use strict";
+  var A = window.__fgArrange; if (!A) return;
+  var KEY = A.key;
+  var door = document.getElementById('fg-arrange-btn');
+  var overlay = document.getElementById('fg-arrange');
+  var list = document.getElementById('fga-list');
+  if (!door || !overlay || !list) return;
+  var working = null;
+  function stored(){ try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return (v && v.length) ? v : null; } catch(e){ return null; } }
+  function save(){
+    var saved = stored() || [];
+    var merged = working.slice();
+    saved.forEach(function(id, idx){
+      if (merged.indexOf(id) !== -1) return;
+      var pos = -1, k, q;
+      for (k = idx - 1; k >= 0; k--){ q = merged.indexOf(saved[k]); if (q !== -1){ pos = q + 1; break; } }
+      if (pos === -1){ for (k = idx + 1; k < saved.length; k++){ q = merged.indexOf(saved[k]); if (q !== -1){ pos = q; break; } } }
+      if (pos === -1) pos = merged.length;
+      merged.splice(pos, 0, id);
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch(e){}
+  }
+  function cleanTitle(h2){
+    var c = h2.cloneNode(true);
+    c.querySelectorAll('.gz-toggle,.gz-chevron,.gz-new,.fg-vote').forEach(function(n){ n.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function render(){
+    var byId = {};
+    A.collect().movable.forEach(function(g){ byId[g.id] = g; });
+    list.innerHTML = '';
+    working.forEach(function(id, i){
+      var g = byId[id]; if (!g) return;
+      var title = cleanTitle(g.h2);
+      var row = document.createElement('div'); row.className = 'fga-row';
+      var txt = document.createElement('div'); txt.className = 'fga-txt';
+      var b = document.createElement('b'); b.textContent = title; txt.appendChild(b);
+      if (A.desc[id]){ var sp = document.createElement('span'); sp.textContent = A.desc[id]; txt.appendChild(sp); }
+      var btns = document.createElement('div'); btns.className = 'fga-btns';
+      var up = document.createElement('button'); up.type = 'button'; up.textContent = '\u2191'; up.setAttribute('aria-label', 'Move ' + title + ' up'); up.disabled = (i === 0);
+      var dn = document.createElement('button'); dn.type = 'button'; dn.textContent = '\u2193'; dn.setAttribute('aria-label', 'Move ' + title + ' down'); dn.disabled = (i === working.length - 1);
+      up.addEventListener('click', function(){ if (i > 0){ var t = working[i-1]; working[i-1] = working[i]; working[i] = t; A.applyOrder(working); save(); render(); } });
+      dn.addEventListener('click', function(){ if (i < working.length - 1){ var t = working[i+1]; working[i+1] = working[i]; working[i] = t; A.applyOrder(working); save(); render(); } });
+      btns.appendChild(up); btns.appendChild(dn);
+      row.appendChild(txt); row.appendChild(btns);
+      list.appendChild(row);
+    });
+  }
+  function open(){
+    var cur = A.collect().movable.map(function(g){ return g.id; });
+    var exists = {}; cur.forEach(function(id){ exists[id] = 1; });
+    var st = stored();
+    working = st ? A.mergeOrder(st, A.editorial, exists) : cur;
+    render();
+    overlay.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.getElementById('fga-done').focus();
+  }
+  function close(){
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    door.focus();
+  }
+  door.addEventListener('click', open);
+  document.getElementById('fga-done').addEventListener('click', close);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !overlay.hidden) close(); });
+  document.getElementById('fga-reset').addEventListener('click', function(){
+    try { localStorage.removeItem(KEY); } catch(e){}
+    location.reload();
+  });
+})();
+</script>
 </body>
 </html>
