@@ -2127,12 +2127,22 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
 .fga-fixed{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
 .fga-row-fixed .fga-txt b{color:var(--muted)}
 .fga-reset{margin-top:16px;font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--rust);cursor:pointer;padding:10px 4px;text-decoration:underline;min-height:44px}
+.fga-dragtip{font-size:13.5px;color:var(--ink);margin:2px 0 4px}
+.fga-grip{flex:none;width:34px;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--muted);cursor:grab;touch-action:none;border-radius:8px;-webkit-user-select:none;user-select:none}
+.fga-grip:active{cursor:grabbing}
+.fga-row{transition:transform .18s ease}
+.fga-row.dragging{transition:none;position:relative;z-index:5;background:var(--paper);box-shadow:0 10px 28px rgba(30,18,4,.30);border-radius:8px;opacity:.97}
+body.fga-dragging,body.fga-dragging *{cursor:grabbing!important}
+body.fga-dragging{-webkit-user-select:none;user-select:none}
+@keyframes fgaSettle{from{background:rgba(183,121,31,.22)}to{background:transparent}}
+.fga-row.settled{animation:fgaSettle .9s ease}
 </style>
 <div id="fg-arrange" hidden role="dialog" aria-modal="true" aria-labelledby="fga-title">
   <div class="fga-panel">
     <div class="fga-head"><h2 id="fga-title">Arrange the paper</h2><button type="button" class="fga-done" id="fga-done">Done</button></div>
     <p class="fga-pin">📌 <b>Always first: the day&#8217;s lead and the safety wire.</b> Everything below them is yours to arrange.</p>
     <p class="fga-note">Changes save on the spot. Your arrangement lives on this device &#8212; a new device starts from the paper&#8217;s own order.</p>
+    <p class="fga-dragtip">&#10495; Drag a section by its handle, or use the arrows.</p>
     <div id="fga-list"></div>
     <button type="button" class="fga-reset" id="fga-reset">Reset to the paper&#8217;s order</button>
   </div>
@@ -2173,7 +2183,9 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
     working.forEach(function(id, i){
       var g = byId[id]; if (!g) return;
       var title = cleanTitle(g.h2);
-      var row = document.createElement('div'); row.className = 'fga-row';
+      var row = document.createElement('div'); row.className = 'fga-row'; row.setAttribute('data-id', id);
+      var grip = document.createElement('span'); grip.className = 'fga-grip'; grip.setAttribute('aria-hidden', 'true'); grip.title = 'Drag to reorder'; grip.textContent = '\u283f';
+      row.appendChild(grip);
       var txt = document.createElement('div'); txt.className = 'fga-txt';
       var b = document.createElement('b'); b.textContent = title; txt.appendChild(b);
       if (A.desc[id]){ var sp = document.createElement('span'); sp.textContent = A.desc[id]; txt.appendChild(sp); }
@@ -2222,6 +2234,73 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
     try { localStorage.removeItem(KEY); } catch(e){}
     location.reload();
   });
+  /* Drag (ported from the Lenwood desk's build, Dave's direction, Dec 23, 2026):
+     drag starts ONLY from the grip handle (touch-action:none lives on the handle
+     alone, so the list still scrolls from anywhere else). The dragged row follows
+     the pointer with a lifted shadow; siblings ease aside to open the gap; the
+     overlay auto-scrolls near its edges. The fixed rail rows carry no handle and
+     never drag. Buttons remain the accessible verb and the fallback. */
+  var drag = null, scrollRAF = null;
+  function dragRows(){ return Array.prototype.slice.call(list.querySelectorAll('.fga-row:not(.fga-row-fixed)')); }
+  function endDrag(commit){
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (scrollRAF){ cancelAnimationFrame(scrollRAF); scrollRAF = null; }
+    document.body.classList.remove('fga-dragging');
+    d.rows.forEach(function(r){ r.style.transform = ''; r.classList.remove('dragging'); });
+    if (commit && d.target !== d.idx){
+      var keys = d.rows.map(function(r){ return r.getAttribute('data-id'); });
+      var moved = keys.splice(d.idx, 1)[0];
+      keys.splice(d.target, 0, moved);
+      working = keys;
+      A.applyOrder(working); save(); render();
+      var row = list.querySelector('.fga-row[data-id="' + moved + '"]');
+      if (row){ row.classList.add('settled'); setTimeout(function(){ row.classList.remove('settled'); }, 950); }
+    }
+  }
+  function autoScrollStep(){
+    if (!drag) return;
+    var r = overlay.getBoundingClientRect();
+    var y = drag.lastY;
+    if (y < r.top + 64) overlay.scrollTop -= 9;
+    else if (y > r.bottom - 64) overlay.scrollTop += 9;
+    scrollRAF = requestAnimationFrame(autoScrollStep);
+  }
+  list.addEventListener('pointerdown', function(ev){
+    var grip = ev.target.closest ? ev.target.closest('.fga-grip') : null;
+    if (!grip || drag) return;
+    var row = grip.closest('.fga-row');
+    if (!row || row.classList.contains('fga-row-fixed')) return;
+    ev.preventDefault();
+    var rows = dragRows();
+    var tops = rows.map(function(r){ return r.getBoundingClientRect().top; });
+    var heights = rows.map(function(r){ return r.offsetHeight; });
+    drag = { row: row, rows: rows, idx: rows.indexOf(row), target: rows.indexOf(row), startY: ev.clientY, startScroll: overlay.scrollTop, tops: tops, heights: heights, h: row.offsetHeight, lastY: ev.clientY };
+    row.classList.add('dragging');
+    row.style.transform = 'translateY(0px) scale(1.02)';
+    document.body.classList.add('fga-dragging');
+    try { grip.setPointerCapture(ev.pointerId); } catch(e){}
+    scrollRAF = requestAnimationFrame(autoScrollStep);
+  });
+  list.addEventListener('pointermove', function(ev){
+    if (!drag) return;
+    drag.lastY = ev.clientY;
+    var totalDy = (ev.clientY - drag.startY) + (overlay.scrollTop - drag.startScroll);
+    drag.row.style.transform = 'translateY(' + totalDy + 'px) scale(1.02)';
+    var center = (drag.tops[drag.idx] + drag.h / 2) + totalDy;
+    var target = 0;
+    drag.rows.forEach(function(r, i){ if (i === drag.idx) return; var c = drag.tops[i] + drag.heights[i] / 2; if (c < center) target++; });
+    drag.target = target;
+    drag.rows.forEach(function(r, i){
+      if (i === drag.idx) return;
+      var shift = 0;
+      if (drag.idx < target && i > drag.idx && i <= target) shift = -drag.h;
+      else if (target < drag.idx && i < drag.idx && i >= target) shift = drag.h;
+      r.style.transform = shift ? ('translateY(' + shift + 'px)') : '';
+    });
+  });
+  list.addEventListener('pointerup', function(){ endDrag(true); });
+  list.addEventListener('pointercancel', function(){ endDrag(false); });
 })();
 </script>
 </body>
