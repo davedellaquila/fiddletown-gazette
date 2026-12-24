@@ -1307,12 +1307,13 @@ try{ window.__fgOrder = JSON.parse(localStorage.getItem('fg-section-order') || '
   function collect(){
     var main = document.querySelector('main'), aside = document.querySelector('aside');
     var all = groupsIn(main).concat(groupsIn(aside));
-    var pinned = null, movable = [];
+    var pinned = null, movable = [], furniture = [];
     all.forEach(function(g){
       if (PINNED[g.id]) pinned = g;
-      else if (!FURNITURE[g.id]) movable.push(g);
+      else if (FURNITURE[g.id]) furniture.push(g);
+      else movable.push(g);
     });
-    return { main: main, pinned: pinned, movable: movable,
+    return { main: main, pinned: pinned, movable: movable, furniture: furniture,
              editorial: movable.map(function(g){ return g.id; }) };
   }
   function mergeOrder(saved, editorial, exists){
@@ -2123,6 +2124,8 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
 .fga-btns{display:flex;gap:6px;flex:none}
 .fga-btns button{width:44px;height:44px;font-size:18px;line-height:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;cursor:pointer}
 .fga-btns button:disabled{opacity:.32;cursor:default}
+.fga-fixed{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.fga-row-fixed .fga-txt b{color:var(--muted)}
 .fga-reset{margin-top:16px;font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--rust);cursor:pointer;padding:10px 4px;text-decoration:underline;min-height:44px}
 </style>
 <div id="fg-arrange" hidden role="dialog" aria-modal="true" aria-labelledby="fga-title">
@@ -2181,6 +2184,18 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
       dn.addEventListener('click', function(){ if (i < working.length - 1){ var t = working[i+1]; working[i+1] = working[i]; working[i] = t; A.applyOrder(working); save(); render(); } });
       btns.appendChild(up); btns.appendChild(dn);
       row.appendChild(txt); row.appendChild(btns);
+      list.appendChild(row);
+    });
+    A.collect().furniture.forEach(function(g){
+      var title = cleanTitle(g.h2);
+      var row = document.createElement('div'); row.className = 'fga-row fga-row-fixed';
+      var txt = document.createElement('div'); txt.className = 'fga-txt';
+      var b = document.createElement('b'); b.textContent = title; txt.appendChild(b);
+      var sp = document.createElement('span'); sp.textContent = 'House furniture \u2014 it stays in the side rail, at the foot of the paper.'; txt.appendChild(sp);
+      var tag = document.createElement('div'); tag.className = 'fga-btns';
+      var lab = document.createElement('span'); lab.className = 'fga-fixed'; lab.textContent = 'Fixed in the rail';
+      tag.appendChild(lab);
+      row.appendChild(txt); row.appendChild(tag);
       list.appendChild(row);
     });
   }
