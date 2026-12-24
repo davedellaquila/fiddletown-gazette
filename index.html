@@ -2197,10 +2197,10 @@ body.fga-dragging{-webkit-user-select:none;user-select:none}
       var b = document.createElement('b'); b.textContent = title; txt.appendChild(b);
       if (A.desc[id]){ var sp = document.createElement('span'); sp.textContent = A.desc[id]; txt.appendChild(sp); }
       var btns = document.createElement('div'); btns.className = 'fga-btns';
-      var jt = document.createElement('button'); jt.type = 'button'; jt.textContent = '\u21c8'; jt.setAttribute('aria-label', 'Move ' + title + ' to the top'); jt.disabled = (i === 0);
+      var jt = document.createElement('button'); jt.type = 'button'; jt.textContent = '\u2912'; jt.setAttribute('aria-label', 'Move ' + title + ' to the top'); jt.disabled = (i === 0);
       var up = document.createElement('button'); up.type = 'button'; up.textContent = '\u2191'; up.setAttribute('aria-label', 'Move ' + title + ' up'); up.disabled = (i === 0);
       var dn = document.createElement('button'); dn.type = 'button'; dn.textContent = '\u2193'; dn.setAttribute('aria-label', 'Move ' + title + ' down'); dn.disabled = (i === working.length - 1);
-      var jb = document.createElement('button'); jb.type = 'button'; jb.textContent = '\u21ca'; jb.setAttribute('aria-label', 'Move ' + title + ' to the bottom'); jb.disabled = (i === working.length - 1);
+      var jb = document.createElement('button'); jb.type = 'button'; jb.textContent = '\u2913'; jb.setAttribute('aria-label', 'Move ' + title + ' to the bottom'); jb.disabled = (i === working.length - 1);
       jt.addEventListener('click', function(){ if (i > 0){ working.splice(i, 1); working.unshift(id); A.applyOrder(working); save(); render(); } });
       up.addEventListener('click', function(){ if (i > 0){ var t = working[i-1]; working[i-1] = working[i]; working[i] = t; A.applyOrder(working); save(); render(); } });
       dn.addEventListener('click', function(){ if (i < working.length - 1){ var t = working[i+1]; working[i+1] = working[i]; working[i] = t; A.applyOrder(working); save(); render(); } });
