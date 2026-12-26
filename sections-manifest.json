@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "edition": "2026-12-26-morning",
- "generated_at": "2026-12-26T13:32:37+00:00",
+ "generated_at": "2026-12-26T13:34:56+00:00",
  "conditions_line": "No alert stands for the Fiddletown point. Today: rain before 1 PM, then showers and thunderstorms, high near 50 falling to about 47, gusts to 35 mph. Tonight a chance of rain before 8 PM, then partly cloudy, low near 38. The Sierra above 4,000 feet remains under a Winter Storm Warning through tonight 10 PM , and a Backcountry Avalanche Warning (Sierra Avalanche Center, issued 5:15 AM today) covers the central Sierra backcountry between Yuba Pass and Ebbetts Pass through Sunday 5 AM — backcountry only, not ski areas or highways.",
  "bundles": {
   "lead": {
@@ -314,26 +314,6 @@
       {
        "label": "Listen on Apple Music",
        "url": "https://music.apple.com/us/album/burnin-remastered-2001/1440821911"
-      }
-     ]
-    }
-   ]
-  },
-  "listening": {
-   "name": "What We're Listening To",
-   "sections": [
-    {
-     "id": "listening-to",
-     "headline": "Dave’s Christmas Essentials",
-     "essence_text": "One playlist is doing the season’s work around here: Dave’s Christmas Essentials — the editor’s own Christmas rotation on Apple Music, playing from now through Christmas Day. Put it on while the tree goes up. A standing seasonal listen, today through Christmas Day.",
-     "essence_html": "<p>One playlist is doing the season’s work around here: <a href=\"https://music.apple.com/us/playlist/daves-christmas-essentials/pl.u-aZWaDIzo43b\"><b>Dave’s Christmas Essentials</b></a> — the editor’s own Christmas rotation on Apple Music, playing from now through Christmas Day. Put it on while the tree goes up.</p> <p class=\"meta\" style=\"margin-top:8px\">A standing seasonal listen, today through Christmas Day.</p> ",
-     "link": "https://fiddletowngazette.com/#listening-to",
-     "photo": null,
-     "photo_alt": null,
-     "links": [
-      {
-       "label": "Listen on Apple Music",
-       "url": "https://music.apple.com/us/playlist/daves-christmas-essentials/pl.u-aZWaDIzo43b"
       }
      ]
     }
