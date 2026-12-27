@@ -1,0 +1,780 @@
+{
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1991c1fe7340876bed47b547fb6337307dd4c229.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1991c1fe7340876bed47b547fb6337307dd4c229.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.1991c1fe7340876bed47b547fb6337307dd4c229.001.1",
+    "areaDesc": "South-Central Shasta County Including Redding Metro; Eastern Shasta County Foothills Between 1000-3000 ft; Sierra Nevada of Tehama-Butte-Plumas Counties Between 1000-3000 ft; Northern Motherlode Between 1000-3000 ft; Central Motherlode Between 1000-3000 ft; Southern Motherlode Between 1000-3000 ft; Northern Sacramento Valley in Tehama County; Central Glenn County Including Interstate 5; Eastern Glenn County; Butte County Below 1000 ft; Western Glenn and Colusa County Foothills Between 1000-3000 ft; Central Colusa County Including Interstate 5; Eastern Colusa County; Sutter and Yuba Counties Below 1000 ft; Capay Hills of Yolo County and Vaca Hills of Solano County; Western Yolo County Including Capay Valley and Interstate 505; Central Yolo and Northeast Solano Counties Including Woodland and Davis; Sacramento Metro and Western El Dorado and Amador Counties; Central Solano County Including Fairfield and Vacaville; Southwestern Solano County Including Vallejo; Sacramento County Delta; San Joaquin County Delta; Central San Joaquin County Including Stockton Metro; Tracy Triangle Below 1000 ft; Northeastern San Joaquin Valley Below 1000 ft; Eastern Diablo Range Above 1000 ft; Western Stanislaus County Below 1000 ft Including Interstate 5; Central Stanislaus County Including Modesto Metro",
+    "geocode": {
+     "SAME": [
+      "006089",
+      "006103",
+      "006063",
+      "006007",
+      "006115",
+      "006057",
+      "006061",
+      "006017",
+      "006005",
+      "006009",
+      "006109",
+      "006021",
+      "006011",
+      "006101",
+      "006113",
+      "006095",
+      "006067",
+      "006077",
+      "006099"
+     ],
+     "UGC": [
+      "CAZ124",
+      "CAZ125",
+      "CAZ129",
+      "CAZ131",
+      "CAZ134",
+      "CAZ137",
+      "CAZ142",
+      "CAZ144",
+      "CAZ145",
+      "CAZ146",
+      "CAZ147",
+      "CAZ148",
+      "CAZ149",
+      "CAZ150",
+      "CAZ151",
+      "CAZ152",
+      "CAZ153",
+      "CAZ154",
+      "CAZ155",
+      "CAZ156",
+      "CAZ157",
+      "CAZ158",
+      "CAZ159",
+      "CAZ160",
+      "CAZ161",
+      "CAZ162",
+      "CAZ163",
+      "CAZ164"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ124",
+     "https://api.weather.gov/zones/forecast/CAZ125",
+     "https://api.weather.gov/zones/forecast/CAZ129",
+     "https://api.weather.gov/zones/forecast/CAZ131",
+     "https://api.weather.gov/zones/forecast/CAZ134",
+     "https://api.weather.gov/zones/forecast/CAZ137",
+     "https://api.weather.gov/zones/forecast/CAZ142",
+     "https://api.weather.gov/zones/forecast/CAZ144",
+     "https://api.weather.gov/zones/forecast/CAZ145",
+     "https://api.weather.gov/zones/forecast/CAZ146",
+     "https://api.weather.gov/zones/forecast/CAZ147",
+     "https://api.weather.gov/zones/forecast/CAZ148",
+     "https://api.weather.gov/zones/forecast/CAZ149",
+     "https://api.weather.gov/zones/forecast/CAZ150",
+     "https://api.weather.gov/zones/forecast/CAZ151",
+     "https://api.weather.gov/zones/forecast/CAZ152",
+     "https://api.weather.gov/zones/forecast/CAZ153",
+     "https://api.weather.gov/zones/forecast/CAZ154",
+     "https://api.weather.gov/zones/forecast/CAZ155",
+     "https://api.weather.gov/zones/forecast/CAZ156",
+     "https://api.weather.gov/zones/forecast/CAZ157",
+     "https://api.weather.gov/zones/forecast/CAZ158",
+     "https://api.weather.gov/zones/forecast/CAZ159",
+     "https://api.weather.gov/zones/forecast/CAZ160",
+     "https://api.weather.gov/zones/forecast/CAZ161",
+     "https://api.weather.gov/zones/forecast/CAZ162",
+     "https://api.weather.gov/zones/forecast/CAZ163",
+     "https://api.weather.gov/zones/forecast/CAZ164"
+    ],
+    "references": [],
+    "sent": "2026-12-27T01:28:00-08:00",
+    "effective": "2026-12-27T01:28:00-08:00",
+    "onset": "2026-12-29T13:00:00-08:00",
+    "expires": "2026-12-27T16:00:00-08:00",
+    "ends": "2026-12-30T19:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "High Wind Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Sacramento CA",
+    "headline": "High Wind Watch issued December 27 at 1:28AM PST until December 30 at 7:00PM PST by NWS Sacramento CA",
+    "description": "* WHAT...Southeast winds 25 to 40 mph with gusts up to 60 mph\npossible.\n\n* WHERE...Carquinez Strait and Delta, Sacramento Valley, Northeast\nFoothills, Motherlode and Northern San Joaquin Valley.\n\n* WHEN...From Tuesday afternoon through Wednesday evening.\n\n* IMPACTS...Damaging winds with saturated soils could blow down trees\nand power lines. Widespread power outages are possible. Strong\nwinds could cause impacts to unsecured items, such as holiday\ndecorations. Travel could be difficult, especially for high profile\nvehicles.\n\n* ADDITIONAL DETAILS...Strongest winds expected Tuesday night into\nmid-day Wednesday.",
+    "instruction": "Monitor the latest forecasts and warnings for updates.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWSTO"
+     ],
+     "WMOidentifier": [
+      "WWUS76 KSTO 270928"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WATCH IN EFFECT FROM TUESDAY AFTERNOON THROUGH WEDNESDAY EVENING"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KSTO.HW.A.0001.261229T2100Z-261231T0300Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T19:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWA"
+     ],
+     "NationalWeatherService": [
+      "HWA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ab153ea2f0d2ddb8c15c1789cc35edb47facfeb8.001.2",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ab153ea2f0d2ddb8c15c1789cc35edb47facfeb8.001.2",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.ab153ea2f0d2ddb8c15c1789cc35edb47facfeb8.001.2",
+    "areaDesc": "Central Siskiyou County",
+    "geocode": {
+     "SAME": [
+      "006093"
+     ],
+     "UGC": [
+      "CAZ081"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ081"
+    ],
+    "references": [],
+    "sent": "2026-12-27T01:25:00-08:00",
+    "effective": "2026-12-27T01:25:00-08:00",
+    "onset": "2026-12-27T16:00:00-08:00",
+    "expires": "2026-12-27T13:00:00-08:00",
+    "ends": "2026-12-28T10:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "High Wind Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Medford OR",
+    "headline": "High Wind Warning issued December 27 at 1:25AM PST until December 28 at 10:00AM PST by NWS Medford OR",
+    "description": "* WHAT...South winds 30 to 45 mph with gusts up to 65 mph.\n\n* WHERE...Shasta Valley in Central Siskiyou County. This includes the\ncommunities of Yreka, Montague, Gazelle, and Weed, as well as\nportions of Interstate 5 and Highway 97.\n\n* WHEN...From 4 PM this afternoon to 10 AM PST Monday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines.\nWidespread power outages are expected. Travel will be difficult,\nespecially for high profile vehicles.\n\n* ADDITIONAL DETAILS...The strongest winds are expected late tonight\ninto Monday morning.",
+    "instruction": "People are urged to secure loose objects that could be blown around\nor damaged by the wind.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWMFR"
+     ],
+     "WMOidentifier": [
+      "WWUS76 KMFR 270925"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WARNING IN EFFECT FROM 4 PM THIS AFTERNOON TO 10 AM PST MONDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KMFR.HW.W.0013.261228T0000Z-261228T1800Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-28T10:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWW"
+     ],
+     "NationalWeatherService": [
+      "HWW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.364bbb873e960d1cfdfba3554872a3914d068bad.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.364bbb873e960d1cfdfba3554872a3914d068bad.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.364bbb873e960d1cfdfba3554872a3914d068bad.001.1",
+    "areaDesc": "Los Banos - Dos Palos; Merced - Madera - Mendota; Planada - Le Grand - Snelling; West Side of Fresno and Kings Counties",
+    "geocode": {
+     "SAME": [
+      "006019",
+      "006047",
+      "006039",
+      "006043",
+      "006031"
+     ],
+     "UGC": [
+      "CAZ301",
+      "CAZ302",
+      "CAZ303",
+      "CAZ305"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ301",
+     "https://api.weather.gov/zones/forecast/CAZ302",
+     "https://api.weather.gov/zones/forecast/CAZ303",
+     "https://api.weather.gov/zones/forecast/CAZ305"
+    ],
+    "references": [],
+    "sent": "2026-12-27T01:21:00-08:00",
+    "effective": "2026-12-27T01:21:00-08:00",
+    "onset": "2026-12-29T13:00:00-08:00",
+    "expires": "2026-12-27T14:00:00-08:00",
+    "ends": "2026-12-30T19:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "High Wind Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Hanford CA",
+    "headline": "High Wind Watch issued December 27 at 1:21AM PST until December 30 at 7:00PM PST by NWS Hanford CA",
+    "description": "* WHAT...For the first Dense Fog Advisory, visibility one quarter\nmile or less in dense fog. For the second Dense Fog Advisory,\nvisibility one quarter mile or less in dense fog. For the High Wind\nWatch, southeast winds 20 to 35 mph with gusts up to 60 mph\npossible.\n\n* WHERE...Los Banos - Dos Palos, Merced - Madera - Mendota, Planada -\nLe Grand - Snelling, and West Side of Fresno and Kings Counties.\n\n* WHEN...For the first Dense Fog Advisory, until 10 AM PST this\nmorning. For the second Dense Fog Advisory, from midnight tonight\nto 10 AM PST Monday. For the High Wind Watch, from Tuesday\nafternoon through Wednesday evening.\n\n* IMPACTS...In Dense Fog, low visibility could make driving\nconditions hazardous.\n\nDamaging winds could blow down trees and power lines. Widespread\npower outages are possible. Travel could be difficult, especially for\nhigh profile vehicles.",
+    "instruction": "If driving in Dense Fog, slow down, switch to manual low beam\nheadlights. Automatic daytime lights did not come on in dense fog.\nLeave plenty of breaking distance ahead of you.\n\nMonitor the latest forecasts and warnings for updates.\n\nFasten loose objects or shelter objects in a safe location prior to\nthe onset of winds.\n\nIf driving, slow down, use your headlights, and leave plenty of\ndistance ahead of you.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWHNX"
+     ],
+     "WMOidentifier": [
+      "WWUS76 KHNX 270921"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WATCH IN EFFECT FROM TUESDAY AFTERNOON THROUGH WEDNESDAY EVENING... ...DENSE FOG ADVISORY REMAINS IN EFFECT UNTIL 10 AM PST THIS MORNING... ...DENSE FOG ADVISORY REMAINS IN EFFECT FROM MIDNIGHT TONIGHT TO 10 AM PST MONDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KHNX.HW.A.0004.261229T2100Z-261231T0300Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T19:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWA"
+     ],
+     "NationalWeatherService": [
+      "HWA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.364bbb873e960d1cfdfba3554872a3914d068bad.003.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.364bbb873e960d1cfdfba3554872a3914d068bad.003.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.364bbb873e960d1cfdfba3554872a3914d068bad.003.1",
+    "areaDesc": "West Side Mountains north of 198; Coalinga - Avenal; West Side Mountains South of 198; Mariposa Madera Foothills",
+    "geocode": {
+     "SAME": [
+      "006019",
+      "006047",
+      "006031",
+      "006029",
+      "006039",
+      "006043"
+     ],
+     "UGC": [
+      "CAZ300",
+      "CAZ304",
+      "CAZ308",
+      "CAZ317"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ300",
+     "https://api.weather.gov/zones/forecast/CAZ304",
+     "https://api.weather.gov/zones/forecast/CAZ308",
+     "https://api.weather.gov/zones/forecast/CAZ317"
+    ],
+    "references": [],
+    "sent": "2026-12-27T01:21:00-08:00",
+    "effective": "2026-12-27T01:21:00-08:00",
+    "onset": "2026-12-29T13:00:00-08:00",
+    "expires": "2026-12-27T14:00:00-08:00",
+    "ends": "2026-12-30T19:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "High Wind Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Hanford CA",
+    "headline": "High Wind Watch issued December 27 at 1:21AM PST until December 30 at 7:00PM PST by NWS Hanford CA",
+    "description": "* WHAT...South winds 20 to 35 mph with gusts up to 60 mph possible.\n\n* WHERE...Coalinga - Avenal, Mariposa Madera Foothills, West Side\nMountains South of 198, and West Side Mountains north of 198.\n\n* WHEN...From Tuesday afternoon through Wednesday evening.\n\n* IMPACTS...Damaging winds could blow down trees and power lines.\nWidespread power outages are possible. Travel could be difficult,\nespecially for high profile vehicles.",
+    "instruction": "Monitor the latest forecasts and warnings for updates.\n\nFasten loose objects or shelter objects in a safe location prior to\nthe onset of winds.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWHNX"
+     ],
+     "WMOidentifier": [
+      "WWUS76 KHNX 270921"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WATCH IN EFFECT FROM TUESDAY AFTERNOON THROUGH WEDNESDAY EVENING"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KHNX.HW.A.0004.261229T2100Z-261231T0300Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T19:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWA"
+     ],
+     "NationalWeatherService": [
+      "HWA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.002.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.002.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.002.1",
+    "areaDesc": "San Francisco; San Francisco Bay Shoreline; Southern Salinas Valley/Arroyo Seco and Lake San Antonio; Northern Salinas Valley/Hollister Valley and Carmel Valley; Southern Monterey Bay and Big Sur Coast",
+    "geocode": {
+     "SAME": [
+      "006075",
+      "006001",
+      "006013",
+      "006081",
+      "006085",
+      "006053",
+      "006069"
+     ],
+     "UGC": [
+      "CAZ006",
+      "CAZ508",
+      "CAZ516",
+      "CAZ528",
+      "CAZ530"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ006",
+     "https://api.weather.gov/zones/forecast/CAZ508",
+     "https://api.weather.gov/zones/forecast/CAZ516",
+     "https://api.weather.gov/zones/forecast/CAZ528",
+     "https://api.weather.gov/zones/forecast/CAZ530"
+    ],
+    "references": [],
+    "sent": "2026-12-27T01:01:00-08:00",
+    "effective": "2026-12-27T01:01:00-08:00",
+    "onset": "2026-12-29T13:00:00-08:00",
+    "expires": "2026-12-27T10:15:00-08:00",
+    "ends": "2026-12-30T16:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "High Wind Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS San Francisco CA",
+    "headline": "High Wind Watch issued December 27 at 1:01AM PST until December 30 at 4:00PM PST by NWS San Francisco CA",
+    "description": "* WHAT...For the Dense Fog Advisory, visibility one quarter mile or\nless in dense fog. For the High Wind Watch, south winds 30 to 40\nmph with gusts up to 60 mph possible.\n\n* WHERE...The Salinas and Carmel Valleys and Hollister Area, Southern\nMonterey Bay and the Big Sur Coast, San Francisco, and San\nFrancisco Bay Shoreline.\n\n* WHEN...For the Dense Fog Advisory, until 10 AM PST this morning.\nFor the High Wind Watch, from 1 PM PST Tuesday through 4 PM PST\nWednesday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines,\ncausing property damage and widespread power outages. Travel will\nbecome hazardous, especially for high-profile vehicles. The\ncombination of wind and moist soils will increase the risk for\ndowned trees. Low visibility could make driving conditions\nhazardous.",
+    "instruction": "Monitor the latest forecasts and warnings for updates.\n\nWinds this strong can make driving extremely difficult, especially\nfor high profile vehicles such as tractor trailers or RVs. Use extra\ncaution and consider delaying unnecessary travel until winds subside.\n\nSecure loose outdoor objects that could be blown around or damaged by\nthe wind.\n\nIf driving, slow down, use your headlights, and leave plenty of\ndistance ahead of you.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWMTR"
+     ],
+     "WMOidentifier": [
+      "WWUS76 KMTR 270901"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WATCH IN EFFECT FROM TUESDAY AFTERNOON THROUGH WEDNESDAY AFTERNOON... ...DENSE FOG ADVISORY REMAINS IN EFFECT UNTIL 10 AM PST THIS MORNING"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KMTR.HW.A.0001.261229T2100Z-261231T0000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T16:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWA"
+     ],
+     "NationalWeatherService": [
+      "HWA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.001.1",
+    "areaDesc": "North Bay Interior Valleys; East Bay Interior Valleys; Santa Clara Valley Including San Jose",
+    "geocode": {
+     "SAME": [
+      "006041",
+      "006055",
+      "006097",
+      "006001",
+      "006013",
+      "006085"
+     ],
+     "UGC": [
+      "CAZ506",
+      "CAZ510",
+      "CAZ513"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ506",
+     "https://api.weather.gov/zones/forecast/CAZ510",
+     "https://api.weather.gov/zones/forecast/CAZ513"
+    ],
+    "references": [],
+    "sent": "2026-12-27T01:01:00-08:00",
+    "effective": "2026-12-27T01:01:00-08:00",
+    "onset": "2026-12-29T13:00:00-08:00",
+    "expires": "2026-12-27T10:15:00-08:00",
+    "ends": "2026-12-30T16:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "High Wind Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS San Francisco CA",
+    "headline": "High Wind Watch issued December 27 at 1:01AM PST until December 30 at 4:00PM PST by NWS San Francisco CA",
+    "description": "* WHAT...For the Dense Fog Advisory, visibility one quarter mile or\nless in dense fog. For the Cold Weather Advisory, cold conditions\nwith temperatures in the low to mid 30s. For the High Wind Watch,\nsouth winds 30 to 40 mph with gusts up to 60 mph possible.\n\n* WHERE...The Santa Clara Valley, North Bay Interior Valleys, and\nEast Bay Interior Valleys.\n\n* WHEN...For the Dense Fog Advisory and Cold Weather Advisory, until\n10 AM PST this morning. For the High Wind Watch, from 1 PM PST\nTuesday through 4 PM PST Wednesday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines,\ncausing property damage and widespread power outages. Travel will\nbecome hazardous, especially for high-profile vehicles. The\ncombination of wind and moist soils will increase the risk for\ndowned trees. Cold conditions will be hazardous, especially for\nvulnerable populations. Prolonged exposure will lead to hypothermia\nfor people and animals. Low visibility could make driving\nconditions hazardous.",
+    "instruction": "Monitor the latest forecasts and warnings for updates.\n\nWinds this strong can make driving extremely difficult, especially\nfor high profile vehicles such as tractor trailers or RVs. Use extra\ncaution and consider delaying unnecessary travel until winds subside.\n\nSecure loose outdoor objects that could be blown around or damaged by\nthe wind.\n\nEnsure portable heaters are working properly and are used correctly\nto avoid sparking a fire indoors. Do not use generators or grills\ninside as carbon monoxide poisoning can result.\n\nBe sure to dress in layers if outdoors. Make sure that pets and\nlivestock have adequate food, unfrozen water, and warmth. Cover or\ntend to sensitive crops, plants, and vegetation.\n\nIf driving, slow down, use your headlights, and leave plenty of\ndistance ahead of you.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWMTR"
+     ],
+     "WMOidentifier": [
+      "WWUS76 KMTR 270901"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WATCH IN EFFECT FROM TUESDAY AFTERNOON THROUGH WEDNESDAY AFTERNOON... ...COLD WEATHER ADVISORY NOW IN EFFECT UNTIL 10 AM PST THIS MORNING... ...DENSE FOG ADVISORY REMAINS IN EFFECT UNTIL 10 AM PST THIS MORNING"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KMTR.HW.A.0001.261229T2100Z-261231T0000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T16:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWA"
+     ],
+     "NationalWeatherService": [
+      "HWA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.003.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.003.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.1baaa0ea2227d8e8662f77948ea94b7344ad690d.003.1",
+    "areaDesc": "Marin Coastal Range; Sonoma Coastal Range; North Bay Interior Mountains; Coastal North Bay Including Point Reyes National Seashore; San Francisco Peninsula Coast; Santa Cruz Mountains; Eastern Santa Clara Hills; East Bay Hills; Santa Lucia Mountains and Los Padres National Forest; Mountains Of San Benito County And Interior Monterey County Including Pinnacles National Park; Northern Monterey Bay",
+    "geocode": {
+     "SAME": [
+      "006041",
+      "006097",
+      "006055",
+      "006081",
+      "006087",
+      "006085",
+      "006001",
+      "006013",
+      "006053",
+      "006069"
+     ],
+     "UGC": [
+      "CAZ502",
+      "CAZ503",
+      "CAZ504",
+      "CAZ505",
+      "CAZ509",
+      "CAZ512",
+      "CAZ514",
+      "CAZ515",
+      "CAZ517",
+      "CAZ518",
+      "CAZ529"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ502",
+     "https://api.weather.gov/zones/forecast/CAZ503",
+     "https://api.weather.gov/zones/forecast/CAZ504",
+     "https://api.weather.gov/zones/forecast/CAZ505",
+     "https://api.weather.gov/zones/forecast/CAZ509",
+     "https://api.weather.gov/zones/forecast/CAZ512",
+     "https://api.weather.gov/zones/forecast/CAZ514",
+     "https://api.weather.gov/zones/forecast/CAZ515",
+     "https://api.weather.gov/zones/forecast/CAZ517",
+     "https://api.weather.gov/zones/forecast/CAZ518",
+     "https://api.weather.gov/zones/forecast/CAZ529"
+    ],
+    "references": [],
+    "sent": "2026-12-27T01:01:00-08:00",
+    "effective": "2026-12-27T01:01:00-08:00",
+    "onset": "2026-12-29T13:00:00-08:00",
+    "expires": "2026-12-27T10:15:00-08:00",
+    "ends": "2026-12-30T16:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "High Wind Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS San Francisco CA",
+    "headline": "High Wind Watch issued December 27 at 1:01AM PST until December 30 at 4:00PM PST by NWS San Francisco CA",
+    "description": "* WHAT...South winds 30 to 40 mph with gusts up to 60 mph possible.\n\n* WHERE...The Marin Hills, Western Sonoma County Hills, Northern\nMonterey Bay, The Santa Cruz Mountains, Interior Monterey County\nand the Santa Lucia Range, Most of San Benito County and the\nCholame Hills in Southeast Monterey County, North Bay Interior\nMountains, Coastal North Bay Including Point Reyes National\nSeashore, San Francisco Peninsula Coast, Eastern Santa Clara Hills,\nand East Bay Hills.\n\n* WHEN...From 1 PM PST Tuesday through 4 PM PST Wednesday.\n\n* IMPACTS...Damaging winds will blow down trees and power lines,\ncausing property damage and widespread power outages. Travel will\nbecome hazardous, especially for high-profile vehicles. The\ncombination of wind and moist soils will increase the risk for\ndowned trees.",
+    "instruction": "Monitor the latest forecasts and warnings for updates.\n\nWinds this strong can make driving extremely difficult, especially\nfor high profile vehicles such as tractor trailers or RVs. Use extra\ncaution and consider delaying unnecessary travel until winds subside.\n\nSecure loose outdoor objects that could be blown around or damaged by\nthe wind.",
+    "response": "Prepare",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "NPWMTR"
+     ],
+     "WMOidentifier": [
+      "WWUS76 KMTR 270901"
+     ],
+     "NWSheadline": [
+      "HIGH WIND WATCH IN EFFECT FROM TUESDAY AFTERNOON THROUGH WEDNESDAY AFTERNOON"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KMTR.HW.A.0001.261229T2100Z-261231T0000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-30T16:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "HWA"
+     ],
+     "NationalWeatherService": [
+      "HWA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.112e835c3c2caafe10a950cb651b2e735be44381.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.112e835c3c2caafe10a950cb651b2e735be44381.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.112e835c3c2caafe10a950cb651b2e735be44381.001.1",
+    "areaDesc": "Greater Lake Tahoe Area; Greater Lake Tahoe Area",
+    "geocode": {
+     "SAME": [
+      "006003",
+      "006017",
+      "006057",
+      "006061",
+      "032005",
+      "032031",
+      "032510"
+     ],
+     "UGC": [
+      "CAZ072",
+      "NVZ002"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ072",
+     "https://api.weather.gov/zones/forecast/NVZ002"
+    ],
+    "references": [],
+    "sent": "2026-12-26T05:22:00-08:00",
+    "effective": "2026-12-26T05:22:00-08:00",
+    "onset": "2026-12-26T05:22:00-08:00",
+    "expires": "2026-12-27T05:30:00-08:00",
+    "ends": null,
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Unknown",
+    "certainty": "Unknown",
+    "urgency": "Unknown",
+    "event": "Avalanche Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Reno NV",
+    "headline": "Avalanche Warning issued December 26 at 5:22AM PST by NWS Reno NV",
+    "description": "AVWREV\n\nThe following message is transmitted at the request of the U.S.\nForest Service Sierra Avalanche Center.\n\nBACKCOUNTRY AVALANCHE WARNING\n\nIMMEDIATE BROADCAST REQUESTED\n\n05:15 PST Sat Dec 26 2026\n\nThe Sierra Avalanche Center in Truckee has issued a BACKCOUNTRY\nAVALANCHE WARNING for the following areas:\nNWS Reno NV - NVZ002 (Greater Lake Tahoe)...CAZ072 (Greater Lake Tahoe (CA))\n\n* WHAT...HIGH avalanche danger exists for the backcountry Saturday\nand Saturday night.\n\n* WHERE...Central Sierra Nevada Mountains between Yuba Pass (Hwy\n49) on the north and Ebbetts Pass (Hwy 4) on the south, including\nthe greater Lake Tahoe area. This applies only to backcountry\nareas, not to ski areas and highways where avalanche mitigation\nprograms exist.\n\n* WHEN...In effect from Sat 05:15 PST to Sun 05:00 PST.\n\n* IMPACTS...High intensity snowfall combined with gale force winds\nis expected to cause widespread avalanche activity in the\nmountains. Large avalanches capable of burying or injuring\npeople could occur in backcountry areas.\n\n* PRECAUTIONARY / PREPAREDNESS ACTIONS...Very dangerous avalanche\nconditions could occur in the backcountry. Traveling in, near,\nor below backcountry avalanche terrain during HIGH avalanche\ndanger is not recommended.\n\nConsult https://www.sierraavalanchecenter.org/ or www.avalanche.org for more detailed information.\n\nSimilar avalanche danger may exist at locations outside the coverage area of this or any avalanche center.",
+    "instruction": null,
+    "response": "Monitor",
+    "note": "Non-Weather Emergency Message. Not sent to IPAWS.",
+    "parameters": {
+     "AWIPSidentifier": [
+      "AVWREV"
+     ],
+     "WMOidentifier": [
+      "WOUS45 KREV 261322"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "CIV"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "AVW"
+     ],
+     "NationalWeatherService": [
+      "AVW"
+     ]
+    }
+   }
+  }
+ ]
+}
