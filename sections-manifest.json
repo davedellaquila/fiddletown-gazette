@@ -1,7 +1,7 @@
 {
  "date": "2026-12-27",
  "edition": "2026-12-27-morning",
- "generated_at": "2026-12-27T14:42:52+00:00",
+ "generated_at": "2026-12-27T15:46:06+00:00",
  "conditions_line": "No warning stands for the Fiddletown point today. Areas of fog this morning, then sunny, high near 57 falling to about 50 in the afternoon. Tonight mostly clear, low near 42. Rain returns Monday afternoon (chance 100%). A High Wind Watch (NWS Sacramento, issued 1:28 AM today) covers the Motherlode and western Amador County from Tuesday afternoon through Wednesday evening : southeast winds 25 to 40 mph, gusts to 60 possible, on saturated soils — trees and power lines the concern. The backcountry Avalanche Warning expired at 5:30 AM this morning.",
  "bundles": {
   "lead": {
@@ -123,16 +123,16 @@
    "sections": [
     {
      "id": "featured-story",
-     "headline": "Cook’s Station.",
-     "essence_text": "Cook’s Station. Dozens of inns once lined the wagon road over Carson Pass, and nearly all of them are gone — but at 5,000 feet on Highway 88, one cedar-shingled roadhouse is still pouring coffee, on a site that has fed travelers since Charley Stedham’s inn of 1852, through the toll-road era of the Amador–Nevada Wagon Road and Louis Cook’s tenure. It is the last station left on the Carson Pass road. The full story is told on its own page. Read the full story: Cook’s Station — The Inn That Outlived the Wagon Road → A Gazette feature · Published Dec 20, 2026",
-     "essence_html": "<p><b>Cook’s Station.</b> Dozens of inns once lined the wagon road over Carson Pass, and nearly all of them are gone — but at 5,000 feet on Highway 88, one cedar-shingled roadhouse is still pouring coffee, on a site that has fed travelers since Charley Stedham’s inn of 1852, through the toll-road era of the Amador–Nevada Wagon Road and Louis Cook’s tenure. It is the last station left on the Carson Pass road. The full story is told on its own page.</p> <p><a href=\"https://stories.fiddletowngazette.com/cook-s-station/\"><b>Read the full story: Cook’s Station — The Inn That Outlived the Wagon Road →</b></a></p> <p class=\"meta\">A Gazette feature · Published Dec 20, 2026</p> ",
+     "headline": "Ham’s Station.",
+     "essence_text": "Ham’s Station. Every winter driver on Highway 88 knows the name — chain-control and closure notices are still posted from it — but the green house behind the name began as Foster’s Trading Post, became Smith’s Hotel with its carpeted parlor, and came into its own as Alonzo Ham’s 640-acre way station on the Amador–Nevada Wagon Road. Of the many stations that sprang up on the Carson Pass road in the 1860s, only Cook’s and Ham’s survive. The full story is told on its own page. Read the full story: Ham’s Station — The Green House at 6,000 Feet → A Gazette feature · Published Dec 27, 2026",
+     "essence_html": "<p><b>Ham’s Station.</b> Every winter driver on Highway 88 knows the name — chain-control and closure notices are still posted from it — but the green house behind the name began as Foster’s Trading Post, became Smith’s Hotel with its carpeted parlor, and came into its own as Alonzo Ham’s 640-acre way station on the Amador–Nevada Wagon Road. Of the many stations that sprang up on the Carson Pass road in the 1860s, only Cook’s and Ham’s survive. The full story is told on its own page.</p> <p><a href=\"https://stories.fiddletowngazette.com/ham-s-station/\"><b>Read the full story: Ham’s Station — The Green House at 6,000 Feet →</b></a></p> <p class=\"meta\">A Gazette feature · Published Dec 27, 2026</p> ",
      "link": "https://fiddletowngazette.com/#featured-story",
      "photo": null,
      "photo_alt": null,
      "links": [
       {
        "label": "Read the full story",
-       "url": "https://stories.fiddletowngazette.com/cook-s-station/"
+       "url": "https://stories.fiddletowngazette.com/ham-s-station/"
       }
      ]
     }
