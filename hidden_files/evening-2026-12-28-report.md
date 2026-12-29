@@ -1,0 +1,23 @@
+# Evening Edition — Mon Dec 28, 2026 (published 5:30 PM PT)
+
+Lead: Evening: SR-70 reopens west of Beckwourth Pass, the crest reshuffles its chains, and tonight's rain sets up Tuesday's wind warning.
+
+Live: https://davedellaquila.github.io/fiddletown-gazette/
+
+Sources read fresh this evening:
+- NWS point forecast/alerts for 38.5035,-120.7574 (grid STO 66,60), checked 5:26 PM PT: two alerts, unchanged in issuance from midday — High Wind WARNING (issued 11:11 AM today; Tue Dec 29 1 PM – Wed Dec 30 7 PM; south winds 20–30 mph, gusts 50–60, strongest Tue night into early Wed) and Flood Watch (reissued 10:26 AM today; Tue Dec 29 afternoon – Sat Jan 2, 4:00 AM). Tonight: rain, low near 41 rising to ~44, gusts to 18, 0.5–0.75 in possible. Tuesday: rain, high near 49, gusts to 40; Tue night gusts to 47, 1–2 in possible. No measured rain total claimed (no sourced gauge read).
+- Forecast panel regenerated via tools/forecast_panel.py (NWS generated Mon Dec 28, 5:26 PM PT); wx day pages 2026-12-28..2027-01-01 regenerated.
+- Caltrans roads.dot.ca.gov per-route reads at 5:26 PM PT for SR-36, 44, 70, 49, 89, I-80, US-50, SR-267, SR-28, SR-88, SR-4, SR-108, SR-120, US-395, SR-16, SR-26, SR-104, SR-124 (saved hidden_files/evening-2026-12-28-caltrans-*.html + caltrans.json). CHANGES from midday: SR-70 rock-slide closure (Jarbo Gap–Greenville Wye) LIFTED — no restrictions, Beckwourth Pass open; SR-36/SR-44 Fredonyer chain lines LIFTED — Fredonyer open; SR-36 Mineral stretch (/Morgan Summit/) NEWLY chained — Morgan Summit chain control; SR-28 north-shore R-2 LIFTED; US-50 reopened to normal traffic east of Kyburz at 2:49 PM — Echo open, W Johnson Pass one-way cleared; I-80 Donner open with truck screening both ways (max chains in possession). Chain control remains at Little Truckee (SR-89 R-2; SR-89 also closed Emerald Bay–Bliss Park for snow) and Conway (US-395 Bridgeport–3 mi north). Passes tally recounted from the new table: 7 closed · 3 chain · 9 open · 2 check-before-you-go. NDOT/Nevada 511 not freshly readable — Nevada rows carry last known status with read times stated, per rule.
+- CHP CAD Traffic (Stockton center, via live browser, read 5:26 PM PT; board updated 5:26:35 PM): 1 incident — traffic collision, unknown injuries, at 15000–15749 E River Rd, Stockton area (5:23 PM). None in the beat towns. Its printed location description carried only a partial coordinate fragment, so no map pin was printed for it. Legacy CHP XML feed not used.
+- The hourly safety poll's banner (High Wind Warning + Flood Watch) was preserved as the poll left it; its contents remain accurate this evening.
+- Events: Firestore widget feed read fresh (547 published rows, saved hidden_files/evening-2026-12-28-events.json) — identical for the beat to midday's read. Today in the Foothills = 3 cards (Tunnel of Lights; Great Christmas Light Show; Miracle on Main; no timed in-beat event today). Week Ahead carried unchanged (starts tomorrow: Tapas Tuesday Dec 29; Amador All Stars Dec 30; Hotel Sutter NYE + Taste NYE Dec 31). Out-of-beat feed row (Holiday Magic Train, Fish Camp, Dec 28–30) not printed, per the beat filter.
+- History and Star Chart carried forward unchanged from the Morning Edition (history/2026-12-28.md; sky/2026-12-28.png); the Star Chart's viewing note already states tonight's rain — left as written. Zen, Album of the Day and Marker No. 43 (Mountain House) carried unchanged. Talk of the Table stayed retired per Dave's Dec 28 Morning ruling. Christmas section stayed retired (ended Dec 25).
+- Community Wire: quiet at the evening check — no watch-list post cleared the importance bar.
+- Stats for Nerds refreshed from this edition (stamp 5:30 PM, editions 176, CHP 1, passes 7·3·9, restrictions 0, chain routes updated, Today count 3) and charts rebuilt via tools/build_stats_charts.py (today=12, cumulative=666).
+- DOM gate: PASS (masthead fx rotated to fx-snow per the gate's formula for this edition).
+- Snapshot editions/2026-12-28-evening.html (50 attributes rebased) + thumbnail, archive.html entry added, article archive regenerated (1,329 articles), sections manifest rebuilt (today_items=3).
+- Lead follows the Dec 28 thin-the-top ruling: headline + one summary paragraph + Outlook panel, no lead-board.
+
+## FOR EVENTS BUDDY — not yet in the database (discovery sweep only; NOT printed)
+- Holiday Magic Train — Yosemite Mountain Sugar Pine Railroad, Fish Camp, Dec 28–30, 4:00 PM — IS in the database feed but out of beat (Fish Camp); not printed, no action needed.
+- No new in-beat discovery finds this evening; the public-calendar sweep found nothing in the beat that is not already in the database.
