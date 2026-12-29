@@ -1,0 +1,22 @@
+# Midday Edition — Tue Dec 29, 2026 (published 12:30 PM PT)
+
+Lead: Midday Tuesday: the wind warning is in force at 1 PM, SR-88 chain control now starts at Ham's Station, and Tapas Tuesday pours at 3 PM in Plymouth.
+
+Live: https://davedellaquila.github.io/fiddletown-gazette/
+
+Sources read fresh at midday:
+- NWS point alerts/forecast for 38.5035,-120.7574 (grid STO 66,60), checked 12:30 PM PT: High Wind Warning REISSUED 10:59 AM Dec 29 (in effect 1 PM today – 7 PM Wed Dec 30; south winds 25–35 mph, gusts up to 70 mph per the warning's foothills zone / safety poll; strongest tonight into early Wed) and Flood Watch REISSUED 10:54 AM Dec 29 (now from 4 PM today through late Fri night, ends Sat Jan 2 4:00 AM). This afternoon: rain, high near 49 falling to ~46, gusts to 49, 0.5–0.75" possible. Tonight: rain then showers/thunderstorms, low ~43 rising to ~48, gusts to 53, 1–2" possible.
+- Forecast panel regenerated via tools/forecast_panel.py (NWS generated Tue Dec 29, 12:30 PM PT); wx day pages 2026-12-29..2027-01-02 generated.
+- Caltrans per-route reads at 12:30 PM PT for SR-36, 44, 70, 49, 89, I-80, US-50, SR-267, SR-28, SR-88, SR-4, SR-108, SR-120, US-395, SR-16, SR-26, SR-104, SR-124 (saved hidden_files/midday-2026-12-29-caltrans.json). SR-88 chain control EXTENDED WEST to Ham's Station → 1 mi west of Woodfords. Beckwourth Pass (SR-70) cleared — no restrictions. SR-28 north shore picked up R-2 chain control. Passes tally recounted from the new table: 7 closed · 9 chain · 3 open · 2 check-before-you-go. NDOT/Nevada 511 not freshly readable — Nevada rows carry last known status with read times stated, per rule. (The task body's full-fresh-read clause for all 21 crossings was dated through Sun Dec 6, 2026 and expired; the desk nevertheless re-read every California crossing route fresh at 12:30 PM for this edition.)
+- CHP CAD Traffic (Stockton center, via live browser, read 12:30–12:32 PM PT; board updated 12:30:50 PM): 4 incidents — two standing Amador chain-control postings (SR-88/Shake Ridge, moving to SR-88 & Panther Creek Rd; Amador/Calaveras posting, SR-88 R-2 both directions), a two-vehicle collision SB I-5 at Roth Rd, Stockton (12:24 PM, ambulance en route), and a no-injury collision NB SR-99 at Arch Rd, Stockton (11:39 AM). Nothing in the beat towns; morning's New York Ranch Rd collision has cleared the board. Legacy CHP XML feed not used.
+- Events: Firestore widget feed read fresh (547 published rows, saved hidden_files/midday-2026-12-29-events.json). Today in the Foothills cards unchanged from Morning (Tapas Tuesday 3 PM + Tunnel of Lights, Great Christmas Light Show, Miracle on Main through Dec 31) — intro refreshed to midday wording. Week Ahead unchanged (Amador All Stars Dec 30; Hotel Sutter NYE + Taste NYE Dinner Dec 31). Out-of-beat Holiday Magic Train (Fish Camp) not printed.
+- History and Star Chart carried forward from the Morning Edition unchanged (Dec 29 history box; sky/2026-12-29.png, Moon waning gibbous 60%, moonrise 11:49 PM, storm viewing note).
+- Community Wire: quiet at the midday check — no watch-list post cleared the importance bar.
+- Stats for Nerds refreshed from this edition (stamp 12:30 PM, editions 178, CHP 4, passes 7·9·3, restrictions 1, chain routes updated incl. SR-28, collisions in beat 0) and charts rebuilt via tools/build_stats_charts.py (today=3 at build time per the live counter route, cumulative=672).
+- DOM gate: PASS (masthead fx set to fx-snow per the rotation formula for this edition).
+- Snapshot editions/2026-12-29-midday.html (42 attributes rebased) + thumbnail, archive.html entry added, article archive regenerated, sections manifest rebuilt (today_items=4).
+
+## FOR EVENTS BUDDY — not yet in the database (discovery sweep only; NOT printed)
+- New Year's Eve: The Tropicali Two and The Truckaderos — Thu Dec 31, 7:00 PM — Feist Wines at the Drytown Social Club, Drytown — host: Feist Wines — found on TownWild's Jackson calendar (https://townwild.com/jackson-ca) during the midday discovery sweep; not in the events database feed, so NOT printed in The Week Ahead.
+- Holiday Magic Train — Yosemite Mountain Sugar Pine Railroad, Fish Camp, Dec 29–30 — IS in the database feed but out of beat; not printed, no action needed.
+- No other new in-beat discovery finds at midday; the public-calendar sweep (incl. events.lodedown.com Amador) found nothing else in the beat that is not already in the database.
