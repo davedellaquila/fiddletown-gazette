@@ -332,7 +332,11 @@ html.fs-2 #zen-today>p:first-of-type{font-size:30.0px !important}
    reader's saved section order before first paint; the apply script right
    after the grid puts the sections in that order during parsing, so the
    paper never visibly shuffles. Key: fg-section-order (per-device). */
-try{ window.__fgOrder = JSON.parse(localStorage.getItem('fg-section-order') || 'null'); }catch(e){ window.__fgOrder = null; }
+try{ var __fgv = JSON.parse(localStorage.getItem('fg-section-order') || 'null');
+  if (Array.isArray(__fgv)) { window.__fgOrder = __fgv.length ? __fgv : null; window.__fgOff = []; }
+  else if (__fgv && typeof __fgv === 'object') { window.__fgOrder = (__fgv.order && __fgv.order.length) ? __fgv.order : null; window.__fgOff = Array.isArray(__fgv.off) ? __fgv.off : []; }
+  else { window.__fgOrder = null; window.__fgOff = []; }
+}catch(e){ window.__fgOrder = null; window.__fgOff = []; }
 </script>
 </head>
 <body>
@@ -1215,9 +1219,24 @@ try{ window.__fgOrder = JSON.parse(localStorage.getItem('fg-section-order') || '
     final.forEach(function(id){ var g = exists[id]; c.main.appendChild(g.h2); g.body.forEach(function(el){ c.main.appendChild(el); }); });
     return final;
   }
+  function setGroupOff(g, off){
+    g.h2.style.display = off ? 'none' : '';
+    if (off) g.h2.setAttribute('data-fga-off', '1'); else g.h2.removeAttribute('data-fga-off');
+    g.body.forEach(function(el){ el.style.display = off ? 'none' : ''; });
+  }
+  function applyOffs(offs){
+    var set = {}; (offs || []).forEach(function(id){ set[id] = 1; });
+    var c = collect();
+    c.movable.concat(c.furniture).forEach(function(g){ setGroupOff(g, !!set[g.id]); });
+  }
+  function setOff(id, off){
+    var c = collect();
+    c.movable.concat(c.furniture).forEach(function(g){ if (g.id === id) setGroupOff(g, off); });
+  }
   var editorial = collect().editorial;
   if (window.__fgOrder && window.__fgOrder.length) applyOrder(window.__fgOrder);
-  window.__fgArrange = { key: KEY, desc: DESC, editorial: editorial, collect: collect, applyOrder: applyOrder, mergeOrder: mergeOrder };
+  applyOffs(window.__fgOff || []);
+  window.__fgArrange = { key: KEY, desc: DESC, editorial: editorial, collect: collect, applyOrder: applyOrder, mergeOrder: mergeOrder, applyOffs: applyOffs, setOff: setOff };
 })();
 </script>
 
@@ -1364,6 +1383,7 @@ document.getElementById('sugg-send').addEventListener('click', function(){
   var list=document.getElementById('toc-list'); if(!list) return;
   var seen={}, chips=[];
   document.querySelectorAll('h2').forEach(function(h2){
+    if (h2.getAttribute('data-fga-off')) return;
     var host=h2.closest('section[id],div[id],article[id]');
     var id=h2.id||(host&&host.id)||(h2.nextElementSibling&&h2.nextElementSibling.id)||'';
     if(!id||seen[id]) return; seen[id]=1;
@@ -1779,6 +1799,7 @@ else{el.classList.remove('on');el.style.transform='translate(-50%,-70px)';}});})
   var EMO={'the-lead':'📰','today-events':'📅','week-events':'🗓️','around-town':'🏘️','community-wire':'📣','weather':'🌦️','more-gazette':'🗞️','history':'📜','star-chart':'🔭'};
   var seen={}, items=[];
   document.querySelectorAll('h2').forEach(function(h2){
+    if (h2.getAttribute('data-fga-off')) return;
     var host=h2.closest('section[id],div[id],article[id]');
     var id=h2.id||(host&&host.id)||(h2.nextElementSibling&&h2.nextElementSibling.id)||'';
     if(!id||seen[id]) return; seen[id]=1;
@@ -2023,15 +2044,58 @@ body.fga-dragging,body.fga-dragging *{cursor:grabbing!important}
 body.fga-dragging{-webkit-user-select:none;user-select:none}
 @keyframes fgaSettle{from{background:rgba(183,121,31,.22)}to{background:transparent}}
 .fga-row.settled{animation:fgaSettle .9s ease}
+.fga-master{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 2px}
+.fga-master-lab{font-size:14.5px;font-weight:700}
+.fga-master-btns{display:flex;gap:8px}
+.fga-master-btns button{font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:700;border:1px solid var(--border);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.fga-toggle{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:700;border-radius:999px;padding:8px 13px;cursor:pointer;min-height:44px;white-space:nowrap;flex:none}
+.fga-toggle[aria-pressed="true"]{background:var(--paper);color:var(--ink);border:1px solid var(--gold)}
+.fga-toggle[aria-pressed="false"]{background:none;color:var(--muted);border:1px dashed var(--border)}
+.fga-row.fga-off .fga-txt{opacity:.48}
+.fga-mail{border-top:2px solid var(--border);margin-top:18px;padding-top:14px}
+.fga-mail-h{font-family:"Playfair Display",Georgia,serif;font-size:21px;margin:0;border-bottom:0;padding-bottom:0}
+.fga-mail-sub{font-size:13.5px;color:var(--muted);margin:4px 0 10px;line-height:1.45}
+.fga-field{display:block;font-size:13px;font-weight:700;margin:0 0 10px}
+.fga-field input{display:block;width:100%;box-sizing:border-box;font-size:16px;font-weight:400;padding:10px 12px;margin-top:4px;border:1.5px solid var(--gold);border-radius:10px;background:#fffdf6;color:#1c1917}
+.fga-mail fieldset{border:1px solid var(--border);border-radius:10px;padding:10px 14px 12px;margin:0 0 12px}
+.fga-mail legend{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6d5516;padding:0 4px}
+.fga-mail .es-group{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6d5516;margin:10px 0 0}
+.fga-mail label{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.4;padding:5px 0;cursor:pointer}
+.fga-mail input[type="checkbox"],.fga-mail input[type="radio"]{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#b8860b}
+.fga-m-submit{font-family:Inter,system-ui,sans-serif;font-size:15.5px;font-weight:700;background:var(--accent);color:#fff8ea;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:48px;width:100%}
+.fga-m-status{font-size:14px;margin:10px 0 0;line-height:1.45}
+.fga-m-status.err{color:#9c1c1c;font-weight:700}
+.fga-m-done{font-size:15px;line-height:1.5;background:var(--gold-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.fga-field input:-webkit-autofill,.fga-field input:-webkit-autofill:hover,.fga-field input:-webkit-autofill:focus{-webkit-text-fill-color:#1c1917;-webkit-box-shadow:0 0 0 1000px #fffdf6 inset;caret-color:#1c1917}
+@media (prefers-color-scheme: dark){
+.fga-toggle[aria-pressed="true"]{background:#1e1b18;color:#ece5d8;border-color:#e3b341}
+.fga-field input{background:#141210;color:#ece5d8;border-color:#e3b341}
+.fga-field input:-webkit-autofill,.fga-field input:-webkit-autofill:hover,.fga-field input:-webkit-autofill:focus{-webkit-text-fill-color:#ece5d8;-webkit-box-shadow:0 0 0 1000px #141210 inset;caret-color:#ece5d8}
+.fga-mail legend,.fga-mail .es-group{color:#e3b341}
+.fga-m-status.err{color:#e0685f}
+}
 </style>
 <div id="fg-arrange" hidden role="dialog" aria-modal="true" aria-labelledby="fga-title">
   <div class="fga-panel">
     <div class="fga-head"><h2 id="fga-title">Arrange the paper</h2><button type="button" class="fga-done" id="fga-done">Done</button></div>
     <p class="fga-pin">📌 <b>Always first: the day&#8217;s lead and the safety wire.</b> Everything below them is yours to arrange.</p>
-    <p class="fga-note">Changes save on the spot. Your arrangement lives on this device &#8212; a new device starts from the paper&#8217;s own order.</p>
+    <p class="fga-note">Changes save on the spot. Your arrangement and section choices live on this device &#8212; a new device starts from the paper&#8217;s own order.</p>
     <p class="fga-dragtip">&#10495; Drag a section by its handle, or use the arrows.</p>
+    <div class="fga-master"><span class="fga-master-lab">Show or hide sections <span class="gz-new">NEW</span></span><span class="fga-master-btns"><button type="button" id="fga-show-all">Show all</button><button type="button" id="fga-hide-all">Hide all</button></span></div>
     <div id="fga-list"></div>
-    <button type="button" class="fga-reset" id="fga-reset">Reset to the paper&#8217;s order</button>
+    <div class="fga-mail" id="fga-mail">
+      <h3 class="fga-mail-h">📬 Get the Gazette by email <span class="gz-new">NEW</span></h3>
+      <p class="fga-mail-sub">The very same subscription as the card on the front page &#8212; set it up here and both stay in step. One list, one subscription.</p>
+      <p class="fga-m-done" id="fga-m-done" hidden></p>
+      <div id="fga-m-form-area">
+        <label class="fga-field">Your name (optional)<input type="text" id="fga-m-name" autocomplete="name" placeholder="Your name"></label>
+        <label class="fga-field">Email address<input type="email" id="fga-m-email" autocomplete="email" placeholder="you@example.com"></label>
+        <div id="fga-m-groups"></div>
+        <button type="button" class="fga-m-submit" id="fga-m-submit">Subscribe</button>
+        <p class="fga-m-status" id="fga-m-status" hidden></p>
+      </div>
+    </div>
+    <button type="button" class="fga-reset" id="fga-reset">Reset to the paper&#8217;s own arrangement</button>
   </div>
 </div>
 <script id="fg-arrange-script">
@@ -2044,9 +2108,18 @@ body.fga-dragging{-webkit-user-select:none;user-select:none}
   var list = document.getElementById('fga-list');
   if (!door || !overlay || !list) return;
   var working = null;
-  function stored(){ try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return (v && v.length) ? v : null; } catch(e){ return null; } }
+  var offSet = {};
+  function stored(){
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!v) return null;
+      if (Array.isArray(v)) return { order: (v.length ? v : null), off: [] };
+      return { order: (v.order && v.order.length) ? v.order : null, off: (v.off || []) };
+    } catch(e){ return null; }
+  }
   function save(){
-    var saved = stored() || [];
+    var st0 = stored();
+    var saved = (st0 && st0.order) || [];
     var merged = working.slice();
     saved.forEach(function(id, idx){
       if (merged.indexOf(id) !== -1) return;
@@ -2056,12 +2129,34 @@ body.fga-dragging{-webkit-user-select:none;user-select:none}
       if (pos === -1) pos = merged.length;
       merged.splice(pos, 0, id);
     });
-    try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch(e){}
+    var offArr = Object.keys(offSet).filter(function(id){ return offSet[id]; });
+    try { localStorage.setItem(KEY, JSON.stringify({ order: merged, off: offArr })); } catch(e){}
   }
   function cleanTitle(h2){
     var c = h2.cloneNode(true);
     c.querySelectorAll('.gz-toggle,.gz-chevron,.gz-new,.fg-vote').forEach(function(n){ n.remove(); });
     return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function reflectMenus(id, off){
+    document.querySelectorAll('#toc-list a[href="#' + id + '"], #brand-menu a[href="#' + id + '"]').forEach(function(a){ a.style.display = off ? 'none' : ''; });
+  }
+  function makeToggle(id){
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'fga-toggle';
+    var off = !!offSet[id];
+    t.setAttribute('aria-pressed', off ? 'false' : 'true');
+    t.textContent = off ? 'Hidden' : 'Shown';
+    t.setAttribute('aria-label', 'Show or hide this section in your paper');
+    t.addEventListener('click', function(){
+      var nowOff = !offSet[id];
+      if (nowOff) offSet[id] = 1; else delete offSet[id];
+      A.setOff(id, nowOff); reflectMenus(id, nowOff); save();
+      t.setAttribute('aria-pressed', nowOff ? 'false' : 'true');
+      t.textContent = nowOff ? 'Hidden' : 'Shown';
+      var row = t.closest ? t.closest('.fga-row') : null;
+      if (row) row.classList.toggle('fga-off', nowOff);
+    });
+    return t;
   }
   function render(){
     var byId = {};
@@ -2082,22 +2177,24 @@ body.fga-dragging{-webkit-user-select:none;user-select:none}
       var dn = document.createElement('button'); dn.type = 'button'; dn.textContent = '\u2193'; dn.setAttribute('aria-label', 'Move ' + title + ' down'); dn.disabled = (i === working.length - 1);
       var jb = document.createElement('button'); jb.type = 'button'; jb.textContent = '\u2913'; jb.setAttribute('aria-label', 'Move ' + title + ' to the bottom'); jb.disabled = (i === working.length - 1);
       jt.addEventListener('click', function(){ if (i > 0){ working.splice(i, 1); working.unshift(id); A.applyOrder(working); save(); render(); } });
+      if (offSet[id]) row.classList.add('fga-off');
       up.addEventListener('click', function(){ if (i > 0){ var t = working[i-1]; working[i-1] = working[i]; working[i] = t; A.applyOrder(working); save(); render(); } });
       dn.addEventListener('click', function(){ if (i < working.length - 1){ var t = working[i+1]; working[i+1] = working[i]; working[i] = t; A.applyOrder(working); save(); render(); } });
       jb.addEventListener('click', function(){ if (i < working.length - 1){ working.splice(i, 1); working.push(id); A.applyOrder(working); save(); render(); } });
       btns.appendChild(jt); btns.appendChild(up); btns.appendChild(dn); btns.appendChild(jb);
-      row.appendChild(txt); row.appendChild(btns);
+      row.appendChild(txt); row.appendChild(makeToggle(id)); row.appendChild(btns);
       list.appendChild(row);
     });
     A.collect().furniture.forEach(function(g){
       var title = cleanTitle(g.h2);
-      var row = document.createElement('div'); row.className = 'fga-row fga-row-fixed';
+      var row = document.createElement('div'); row.className = 'fga-row fga-row-fixed'; row.setAttribute('data-id', g.id);
+      if (offSet[g.id]) row.classList.add('fga-off');
       var txt = document.createElement('div'); txt.className = 'fga-txt';
       var b = document.createElement('b'); b.textContent = title; txt.appendChild(b);
       var sp = document.createElement('span'); sp.textContent = 'House furniture \u2014 it stays in the side rail, at the foot of the paper.'; txt.appendChild(sp);
       var tag = document.createElement('div'); tag.className = 'fga-btns';
       var lab = document.createElement('span'); lab.className = 'fga-fixed'; lab.textContent = 'Fixed in the rail';
-      tag.appendChild(lab);
+      tag.appendChild(lab); tag.appendChild(makeToggle(g.id));
       row.appendChild(txt); row.appendChild(tag);
       list.appendChild(row);
     });
@@ -2106,8 +2203,11 @@ body.fga-dragging{-webkit-user-select:none;user-select:none}
     var cur = A.collect().movable.map(function(g){ return g.id; });
     var exists = {}; cur.forEach(function(id){ exists[id] = 1; });
     var st = stored();
-    working = st ? A.mergeOrder(st, A.editorial, exists) : cur;
+    offSet = {};
+    (st && st.off ? st.off : []).forEach(function(id){ offSet[id] = 1; });
+    working = (st && st.order) ? A.mergeOrder(st.order, A.editorial, exists) : cur;
     render();
+    initMail();
     overlay.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     document.getElementById('fga-done').focus();
@@ -2124,6 +2224,107 @@ body.fga-dragging{-webkit-user-select:none;user-select:none}
   document.getElementById('fga-reset').addEventListener('click', function(){
     try { localStorage.removeItem(KEY); } catch(e){}
     location.reload();
+  });
+  document.getElementById('fga-show-all').addEventListener('click', function(){
+    offSet = {}; A.applyOffs([]);
+    document.querySelectorAll('#toc-list a, #brand-menu a').forEach(function(a){ a.style.display = ''; });
+    save(); render();
+  });
+  document.getElementById('fga-hide-all').addEventListener('click', function(){
+    var c = A.collect();
+    offSet = {};
+    c.movable.concat(c.furniture).forEach(function(g){ offSet[g.id] = 1; reflectMenus(g.id, true); });
+    A.applyOffs(Object.keys(offSet));
+    save(); render();
+  });
+  /* Email opt-in inside the panel (Dave's direction, Dec 30, 2026): the panel
+     is a second door to the ONE signup form on the front page. Its fields are
+     clones of the card's own fieldsets, kept in step with the card both ways;
+     subscribing from the panel drives the card's own form and its own submit
+     handler, so there is exactly one submission path and one state. */
+  function buildMail(){
+    var form = document.getElementById('gz-signup'); if (!form) return;
+    var holder = document.getElementById('fga-m-groups'); if (!holder) return;
+    holder.innerHTML = '';
+    var sets = form.querySelectorAll('fieldset');
+    [0, 1].forEach(function(n){
+      if (!sets[n]) return;
+      var cl = sets[n].cloneNode(true);
+      cl.removeAttribute('id');
+      cl.querySelectorAll('input[name="sections"]').forEach(function(inp){ inp.name = 'fga-sections'; inp.removeAttribute('id'); });
+      cl.querySelectorAll('input[name="frequency"]').forEach(function(inp){ inp.name = 'fga-frequency'; inp.removeAttribute('id'); });
+      holder.appendChild(cl);
+    });
+  }
+  function syncMail(fromCard){
+    var form = document.getElementById('gz-signup'); if (!form) return;
+    var nm = document.getElementById('fga-m-name'), em = document.getElementById('fga-m-email');
+    var cn = form.querySelector('input[name="name"]'), ce = form.querySelector('input[name="email"]');
+    if (fromCard){
+      if (nm && cn) nm.value = cn.value;
+      if (em && ce) em.value = ce.value;
+      form.querySelectorAll('input[name="sections"]').forEach(function(c){
+        var p = document.querySelector('#fga-m-groups input[name="fga-sections"][value="' + c.value + '"]');
+        if (p) p.checked = c.checked;
+      });
+      var fr = form.querySelector('input[name="frequency"]:checked');
+      if (fr){ var pr = document.querySelector('#fga-m-groups input[name="fga-frequency"][value="' + fr.value + '"]'); if (pr) pr.checked = true; }
+    } else {
+      if (nm && cn) cn.value = nm.value;
+      if (em && ce) ce.value = em.value;
+      document.querySelectorAll('#fga-m-groups input[name="fga-sections"]').forEach(function(p){
+        var c = form.querySelector('input[name="sections"][value="' + p.value + '"]');
+        if (c) c.checked = p.checked;
+      });
+      var pr2 = document.querySelector('#fga-m-groups input[name="fga-frequency"]:checked');
+      if (pr2){ var cr = form.querySelector('input[name="frequency"][value="' + pr2.value + '"]'); if (cr) cr.checked = true; }
+      form.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+  function initMail(){
+    buildMail(); syncMail(true);
+    var form = document.getElementById('gz-signup');
+    var doneEl = document.getElementById('fga-m-done'), area = document.getElementById('fga-m-form-area');
+    var status = document.getElementById('fga-m-status');
+    if (status) status.hidden = true;
+    if (form && form.hidden){
+      var d = document.getElementById('es-done'), a = document.getElementById('es-already');
+      var src = (d && !d.hidden) ? d : ((a && !a.hidden) ? a : null);
+      if (src && doneEl && area){ doneEl.textContent = src.textContent.replace(/\s+/g, ' ').trim(); doneEl.hidden = false; area.hidden = true; return; }
+    }
+    if (doneEl) doneEl.hidden = true;
+    if (area) area.hidden = false;
+  }
+  var mailEl = document.getElementById('fga-mail');
+  if (mailEl){
+    mailEl.addEventListener('change', function(){ syncMail(false); });
+    mailEl.addEventListener('input', function(e){ if (e.target && (e.target.id === 'fga-m-name' || e.target.id === 'fga-m-email')) syncMail(false); });
+  }
+  var mSubmit = document.getElementById('fga-m-submit');
+  if (mSubmit) mSubmit.addEventListener('click', function(){
+    var status = document.getElementById('fga-m-status');
+    function fail(msg){ status.textContent = msg; status.className = 'fga-m-status err'; status.hidden = false; }
+    var picks = document.querySelectorAll('#fga-m-groups input[name="fga-sections"]:checked');
+    if (!picks.length){ fail('Pick at least one section first.'); return; }
+    var addr = (document.getElementById('fga-m-email').value || '').trim();
+    if (!addr || addr.indexOf('@') === -1){ fail('Enter the email address the paper should go to.'); return; }
+    syncMail(false);
+    var form = document.getElementById('gz-signup'); if (!form) return;
+    form.setAttribute('data-src', 'arrange-panel');
+    status.textContent = 'Sending this to the subscription desk\u2026'; status.className = 'fga-m-status'; status.hidden = false;
+    var done = false;
+    var obs = new MutationObserver(function(){
+      if (done) return;
+      var d = document.getElementById('es-done'), a = document.getElementById('es-already'), er = document.getElementById('es-error');
+      if (d && !d.hidden){ done = true; obs.disconnect(); initMail(); }
+      else if (a && !a.hidden){ done = true; obs.disconnect(); initMail(); }
+      else if (er && !er.hidden && er.textContent){ done = true; obs.disconnect(); fail(er.textContent); }
+    });
+    var card = document.getElementById('email-signup');
+    if (card) obs.observe(card, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+    setTimeout(function(){ if (!done){ obs.disconnect(); status.textContent = 'The desk is taking a while \u2014 the email card on the front page will show the result.'; } }, 12000);
+    if (form.requestSubmit) form.requestSubmit();
+    else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
   });
   /* Drag (ported from the Lenwood desk's build, Dave's direction, Dec 23, 2026):
      drag starts ONLY from the grip handle (touch-action:none lives on the handle
