@@ -367,6 +367,21 @@ recorded now and begin the first Sunday after the Weekly launches. The NEW
 badge in the section heading runs through Dec 23, 2026; remove the badge
 span (only) in the Dec 24 Morning build.
 
+**Collapsed by default (Dave's direction, Wed Dec 30, 2026):** the card renders
+COLLAPSED — heading visible, form and bundle checkboxes hidden — with a
+"Click to expand" affordance under the heading (the hint word flips to
+"Click to collapse" while open, chevron beside it). It rides the paper's own
+heading-collapse machinery (#gz-collapse-script): the heading carries
+`id="email-signup-head"` + `data-gz-default-collapsed`, which the collapse
+script now honors as the starting state for a section with no saved reader
+choice (a reader's own open/closed choice then persists, like every other
+section). The fresh heading id also gives the section a clean collapse-store
+key. The "Get this section by email →" footer links open the card:
+expandForHash matches a section whose PARENT carries the linked id
+(#email-signup). The hint word is synced by #es-hint-script in the fragment.
+The form itself is unchanged. Builds carry all of it forward with the
+fragment and the collapse script — do not re-expand the card.
+
 The section-footer entry lines ("Get this section by email →") are standing
 page furniture, not per-build content: the #email-foot-script block before
 </body> appends the line at runtime to each bundle section present on the
