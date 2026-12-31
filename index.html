@@ -2038,8 +2038,8 @@ h2.gz-is-collapsed .gz-chevron:hover{transform:rotate(-90deg) scale(1.18)}
 .fga-txt b{display:block;font-size:16px;line-height:1.3}
 .fga-txt span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:1px}
 .fga-btns{display:flex;gap:6px;flex:none}
-.fga-btns button{width:44px;height:44px;font-size:18px;line-height:1;border:1px solid var(--border);background:var(--paper);color:var(--ink);border-radius:10px;cursor:pointer}
-.fga-btns button:disabled{opacity:.32;cursor:default}
+.fga-btns button:not(.fga-toggle){width:44px;height:44px;font-size:18px;line-height:1;border:1px solid var(--border);background:var(--paper);color:var(--ink);border-radius:10px;cursor:pointer}
+.fga-btns button:not(.fga-toggle):disabled{opacity:.32;cursor:default}
 .fga-fixed{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--border);border-radius:999px;padding:6px 10px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fga-row-fixed .fga-txt b{color:var(--muted)}
 .fga-reset{margin-top:16px;font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;background:none;border:none;color:var(--rust);cursor:pointer;padding:10px 4px;text-decoration:underline;min-height:44px}
@@ -2056,7 +2056,7 @@ body.fga-dragging{-webkit-user-select:none;user-select:none}
 .fga-master-lab{font-size:14.5px;font-weight:700}
 .fga-master-btns{display:flex;gap:8px}
 .fga-master-btns button{font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:700;border:1px solid var(--border);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
-@media (max-width:480px){.fga-row{gap:8px}.fga-grip{width:30px}.fga-toggle{padding:8px 10px}}
+@media (max-width:480px){.fga-row{gap:8px;flex-wrap:wrap}.fga-grip{width:30px}.fga-toggle{padding:8px 10px}.fga-row:not(.fga-row-fixed) .fga-btns{order:3;width:100%;justify-content:flex-end}.fga-row-fixed .fga-btns{flex-wrap:nowrap}}
 .fga-toggle{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:700;border-radius:999px;padding:8px 13px;cursor:pointer;min-height:44px;white-space:nowrap;flex:none}
 .fga-toggle[aria-pressed="true"]{background:var(--paper);color:var(--ink);border:1px solid var(--gold)}
 .fga-toggle[aria-pressed="false"]{background:none;color:var(--muted);border:1px dashed var(--border)}
