@@ -11,6 +11,11 @@ subprocess.run([sys.executable, str(REPO / "tools" / "extract_articles.py")],
                check=True, capture_output=True)
 data = json.loads((REPO / "hidden_files" / "article-index.json").read_text(encoding="utf-8"))
 
+# Dave's ruling, Sat Jan 2, 2027: the Nerdy Stuff section is REMOVED from
+# the Gazette — its pieces no longer index in the Article Archive (the
+# frozen edition snapshots they ran in stand as they ran).
+data = [a for a in data if a.get("s") != "Nerdy Stuff"]
+
 # Standing extras: pieces the paper points to that never ran in an edition
 # (standalone guides formerly in the Resources rail — Dave's ruling, Dec 17,
 # 2026). Hand-kept in hidden_files/archive-extras.json; merged by URL so a

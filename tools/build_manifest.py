@@ -51,7 +51,6 @@ BUNDLES = [
     ("history",  "This Day in History",            ["history"]),
     ("album",    "Album of the Day",               ["album-of-the-day"]),
     ("listening", "What We're Listening To",       ["listening-to"]),
-    ("nerdy",    "Nerdy Stuff",                    ["nerdy-stuff"]),
     ("trading",  "The Trading Post",               ["trading-post"]),
     ("free",     "Free Stuff",                     ["free-stuff"]),
     ("burn",     "Burn Day Line",                  ["burn-line"]),
