@@ -76,6 +76,7 @@ BODY = r"""
 .aa-tag{display:inline-block;border:1px solid #d8cdb4;border-radius:5px;padding:0 6px;font-size:12px;color:#6b5f45;margin-right:6px}
 .aa-empty{border:1px dashed #b9ab8a;border-radius:12px;padding:18px;text-align:center;color:#6b5f45}
 .aa-empty button{margin:4px;border:1px solid #7d2a1e;background:#fff;color:#7d2a1e;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.aa-more[hidden]{display:none}
 .aa-more{display:block;margin:16px auto;border:1px solid #7d2a1e;background:#7d2a1e;color:#fff;border-radius:999px;padding:9px 22px;font-size:15px;cursor:pointer}
 @media (prefers-color-scheme: dark){.aa-panel{background:#221d16}.aa-search input{background:#171310;color:#eee}.aa-pill{background:#171310;color:#ddd;border-color:#5c5138}.aa-item .x{color:#ccc}}
 </style>
